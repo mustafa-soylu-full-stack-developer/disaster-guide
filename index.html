@@ -1,578 +1,905 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang-key="disaster-guide-lang">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads. No tracking.">
-<meta name="keywords" content="disaster guide, earthquake safety, flood preparedness, fire safety, first aid, emergency kit, offline, multilingual, humanitarian, open source">
+<meta name="description" content="Offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads.">
+<meta name="keywords" content="disaster guide, earthquake, flood, fire, first aid, emergency kit, offline, multilingual, humanitarian">
 <meta name="author" content="Mustafa SOYLU">
 <meta property="og:title" content="Disaster Preparedness Guide">
-<meta property="og:description" content="Offline disaster guide in 10 languages. No ads. No tracking. For humanity.">
-<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-<meta name="theme-color" content="#000000">
+<meta property="og:description" content="Offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads.">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
 <title>Disaster Preparedness Guide</title>
 <style>
-  :root {
-    --bg: #000;
-    --surface: #0d0d0d;
-    --border: #1a1a1a;
-    --text: #e8e8e8;
-    --muted: #888;
-    --accent: #e63946;
-    --accent2: #2a9d8f;
-    --warn: #f4a261;
-    --radius: 10px;
-    --max: 860px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 16px;
-  }
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: var(--max);
-    margin: 0 auto 12px;
-  }
-  .site-title { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
-  .offline-badge {
-    font-size: 0.75rem;
-    background: #1a1a1a;
-    border: 1px solid var(--accent2);
-    color: var(--accent2);
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-  .lang-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-  .lang-btn {
-    background: var(--border);
-    border: 1px solid #2a2a2a;
-    color: var(--text);
-    padding: 5px 12px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.82rem;
-    transition: all 0.2s;
-  }
-  .lang-btn:hover { background: #222; border-color: var(--accent2); }
-  .lang-btn.active { background: var(--accent2); border-color: var(--accent2); color: #000; font-weight: 600; }
-  main {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 24px 20px 60px;
-  }
-  .hero {
-    text-align: center;
-    padding: 40px 0 32px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 32px;
-  }
-  .hero h1 {
-    font-size: clamp(1.6rem, 5vw, 2.4rem);
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-  .subtitle {
-    font-size: 1.1rem;
-    color: var(--warn);
-    margin-bottom: 14px;
-    font-weight: 500;
-  }
-  .intro {
-    color: var(--muted);
-    font-size: 0.95rem;
-    max-width: 620px;
-    margin: 0 auto;
-  }
-  .section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    margin-bottom: 18px;
-  }
-  .section h2 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: var(--warn);
-  }
-  .section ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .section li {
-    padding: 8px 12px 8px 32px;
-    background: var(--bg);
-    border-radius: 6px;
-    border-left: 3px solid var(--accent2);
-    font-size: 0.93rem;
-    position: relative;
-  }
-  .section li::before {
-    content: '▸';
-    position: absolute;
-    left: 10px;
-    color: var(--accent2);
-  }
-  footer {
-    text-align: center;
-    padding: 32px 0 0;
-    border-top: 1px solid var(--border);
-    margin-top: 32px;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-  .credit { margin-top: 10px; }
-  .credit a { color: var(--accent2); text-decoration: none; }
-  .credit a:hover { text-decoration: underline; }
-  @media (max-width: 600px) {
-    .section { padding: 16px; }
-    .header-top { flex-direction: column; gap: 8px; align-items: flex-start; }
-  }
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --surface:#111;
+  --surface2:#161616;
+  --border:#222;
+  --border2:#2a2a2a;
+  --text:#e2e2e2;
+  --muted:#777;
+  --muted2:#555;
+  --radius:8px;
+  --max:900px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15px;
+}
+a{color:inherit;text-decoration:none}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:200;
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  gap:12px;
+}
+.site-logo{
+  font-size:1rem;font-weight:700;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.offline-pill{
+  font-size:.72rem;font-weight:600;
+  border:1px solid;
+  padding:3px 11px;border-radius:20px;
+  white-space:nowrap;flex-shrink:0;
+}
+
+/* ── LANG BAR ── */
+.lang-bar{
+  background:var(--surface2);
+  border-bottom:1px solid var(--border);
+  padding:10px 24px;
+}
+.lang-bar-inner{
+  max-width:var(--max);margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.lang-btn{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  color:var(--muted);
+  padding:5px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:.8rem;
+  font-weight:500;
+  transition:all .18s;
+  line-height:1.4;
+}
+.lang-btn:hover{color:var(--text);border-color:#444;background:#1a1a1a}
+.lang-btn.active{
+  color:#fff;
+  font-weight:600;
+  border-color:transparent;
+}
+
+/* ── LANG CONTENT ── */
+.lang-content{display:none}
+.lang-content.active{display:block}
+
+/* ── MAIN ── */
+main{max-width:var(--max);margin:0 auto;padding:40px 24px 80px}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;
+  padding:52px 24px 44px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:36px;
+}
+.hero-tag{
+  display:inline-block;
+  font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid;
+  padding:4px 14px;border-radius:20px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  font-weight:800;
+  line-height:1.2;
+  margin-bottom:14px;
+  letter-spacing:-.02em;
+}
+.hero .subtitle{
+  font-size:1.05rem;
+  font-weight:500;
+  margin-bottom:14px;
+}
+.hero .intro{
+  font-size:.93rem;
+  color:var(--muted);
+  max-width:620px;
+  margin:0 auto;
+  line-height:1.8;
+}
+.hero-actions{
+  display:flex;gap:12px;justify-content:center;
+  flex-wrap:wrap;margin-top:28px;
+}
+.btn-gh{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#1a1a1a;border:1px solid #333;
+  color:#e2e2e2;
+  padding:10px 22px;border-radius:var(--radius);
+  font-size:.88rem;font-weight:600;
+  transition:all .18s;
+  text-decoration:none;
+}
+.btn-gh:hover{background:#222;border-color:#555}
+
+/* ── SECTION CARDS ── */
+.section-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.card-head{
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.card-title{
+  font-size:.88rem;font-weight:700;
+  letter-spacing:.03em;text-transform:uppercase;
+}
+.card-body{padding:18px 20px}
+.item-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.item-list li{
+  padding:9px 14px 9px 36px;
+  background:var(--bg);
+  border-radius:6px;
+  border-left:3px solid;
+  font-size:.88rem;
+  line-height:1.65;
+  position:relative;
+}
+.item-list li::before{
+  content:'';
+  position:absolute;left:12px;top:50%;
+  transform:translateY(-50%);
+  width:6px;height:6px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.6;
+}
+
+/* ── FOOTER ── */
+.site-footer{
+  border-top:1px solid var(--border);
+  margin-top:40px;padding:28px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:.82rem;
+}
+.credit{margin-top:10px;font-size:.8rem}
+.credit a{color:#888;text-decoration:none;border-bottom:1px solid #333;padding-bottom:1px}
+.credit a:hover{color:#ccc;border-color:#666}
+
+/* ── FEATURE PILL ROW ── */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.pill{
+  font-size:.75rem;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+  border:1px solid;
+  letter-spacing:.03em;
+}
+
+/* ── CODE BLOCK ── */
+.code-block{
+  background:#0d0d0d;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin:16px 0;
+}
+.code-head{
+  background:var(--surface);
+  padding:8px 16px;
+  font-size:.75rem;font-weight:600;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+  letter-spacing:.05em;text-transform:uppercase;
+}
+.code-body{
+  padding:16px;
+  overflow-x:auto;
+}
+.code-body code{
+  font-family:'Fira Code','Cascadia Code','JetBrains Mono',Consolas,monospace;
+  font-size:.8rem;line-height:1.7;
+  color:#c8b8f8;
+  white-space:pre;
+}
+
+/* ── SOS PANEL ── */
+.sos-panel{
+  border:2px solid;
+  border-radius:var(--radius);
+  padding:28px 24px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.sos-status{
+  min-height:24px;font-size:.88rem;font-weight:600;
+  margin-bottom:20px;letter-spacing:.03em;
+}
+.btn-sos{
+  font-size:1rem;font-weight:700;
+  padding:14px 36px;border-radius:var(--radius);
+  border:none;cursor:pointer;
+  margin:0 6px 8px;
+  transition:all .18s;
+  letter-spacing:.03em;
+}
+.btn-stop{
+  font-size:.9rem;font-weight:600;
+  padding:14px 28px;border-radius:var(--radius);
+  border:1px solid #333;
+  background:transparent;color:#888;
+  cursor:pointer;margin:0 6px 8px;
+  transition:all .18s;
+}
+.btn-stop:hover{color:#ccc;border-color:#555}
+.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.ctrl-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;
+}
+.ctrl-box label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+input[type=range]{width:100%;accent-color:currentColor}
+.action-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.btn-action{
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--muted);
+  padding:11px 8px;border-radius:var(--radius);
+  cursor:pointer;font-size:.8rem;font-weight:600;
+  transition:all .18s;text-align:center;
+  letter-spacing:.02em;
+}
+.btn-action:hover{color:var(--text);border-color:#444;background:#1a1a1a}
+.speak-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;
+}
+.speak-wrap label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+textarea{
+  width:100%;background:#0a0a0a;border:1px solid var(--border);
+  color:var(--text);border-radius:6px;padding:10px 12px;
+  font-size:.85rem;resize:vertical;font-family:inherit;line-height:1.6;
+}
+.morse-display{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  text-align:center;margin-bottom:14px;
+}
+.morse-code{
+  font-size:1.6rem;letter-spacing:6px;
+  font-weight:700;margin-bottom:8px;
+}
+.morse-desc{font-size:.82rem;color:var(--muted)}
+
+/* ── DHASH / FLOW ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.info-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.info-card-head{
+  background:var(--surface2);border-bottom:1px solid var(--border);
+  padding:10px 16px;font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+}
+.info-card-body{padding:16px}
+.step-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.step-item{display:flex;align-items:center;gap:10px;font-size:.83rem}
+.step-num{
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;flex-shrink:0;
+  border:1px solid;
+}
+.dist-row{display:flex;align-items:center;gap:10px;font-size:.83rem;margin-bottom:6px}
+.dist-badge{
+  min-width:40px;text-align:center;
+  padding:3px 8px;border-radius:6px;
+  font-weight:700;font-size:.75rem;
+}
+
+/* ── FLOW STEPS ── */
+.flow-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:20px;
+}
+.flow-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px;text-align:center}
+.flow-steps{
+  display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:center;gap:6px;
+}
+.flow-step{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;padding:8px 14px;
+  font-size:.78rem;font-weight:600;
+  text-align:center;
+}
+.flow-arrow{color:var(--muted2);font-weight:700;padding:0 2px}
+
+/* ── CRUD GRID ── */
+.crud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.crud-card{
+  background:var(--surface);border:1px solid;
+  border-radius:var(--radius);padding:16px;
+}
+.crud-op{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.crud-card code{
+  font-family:'Fira Code',Consolas,monospace;
+  font-size:.75rem;background:#0a0a0a;
+  padding:7px 10px;border-radius:4px;
+  display:block;line-height:1.5;
+}
+
+@media(max-width:620px){
+  .header-inner{padding:12px 16px}
+  .lang-bar{padding:10px 16px}
+  main{padding:28px 16px 60px}
+  .ctrl-row,.action-row,.two-col,.crud-grid{grid-template-columns:1fr}
+  .hero{padding:36px 16px 32px}
+}
+
+/* Accent overrides */
+:root{--accent:#dc2626;--accent-text:#fff;}
+.hero h1{color:var(--accent)}
+.hero .subtitle{color:var(--accent)}
+.hero-tag{border-color:var(--accent);color:var(--accent)}
+.hero-tag{opacity:.9}
+.site-logo{color:var(--accent)}
+.offline-pill{border-color:var(--accent);color:var(--accent)}
+.lang-btn.active{background:var(--accent);color:var(--accent-text)}
+.card-head{border-left:3px solid var(--accent)}
+.card-title{color:var(--accent)}
+.item-list li{border-left-color:var(--accent);color:var(--text)}
+.item-list li::before{background:var(--accent)}
+.pill{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
-<header>
-  <div class="header-top">
-    <span class="site-title">⚠️ Disaster Guide</span>
-    <span class="offline-badge">✓ Works Offline</span>
-  </div>
-  <div class="lang-bar">
-    <button class="lang-btn" onclick="setLang('en')" title="English">🇬🇧 English</button>
-<button class="lang-btn" onclick="setLang('tr')" title="Türkçe">🇹🇷 Türkçe</button>
-<button class="lang-btn" onclick="setLang('ar')" title="العربية">🇸🇦 العربية</button>
-<button class="lang-btn" onclick="setLang('es')" title="Español">🇪🇸 Español</button>
-<button class="lang-btn" onclick="setLang('pt')" title="Português">🇧🇷 Português</button>
-<button class="lang-btn" onclick="setLang('ru')" title="Русский">🇷🇺 Русский</button>
-<button class="lang-btn" onclick="setLang('zh')" title="中文">🇨🇳 中文</button>
-<button class="lang-btn" onclick="setLang('de')" title="Deutsch">🇩🇪 Deutsch</button>
-<button class="lang-btn" onclick="setLang('fr')" title="Français">🇫🇷 Français</button>
-<button class="lang-btn" onclick="setLang('ja')" title="日本語">🇯🇵 日本語</button>
 
+<header class="site-header">
+  <div class="header-inner">
+    <span class="site-logo">Disaster Guide</span>
+    <span class="offline-pill">Works Offline</span>
   </div>
 </header>
+
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+    <button class="lang-btn" data-lang="tr">🇹🇷 Türkçe</button>
+    <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
+    <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+    <button class="lang-btn" data-lang="pt">🇧🇷 Português</button>
+    <button class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
+    <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
+    <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
+    <button class="lang-btn" data-lang="fr">🇫🇷 Français</button>
+    <button class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
+  </div>
+</div>
+
 <main>
   
-        <div class="lang-content" id="lang-en" style="display:none">
-            <div class="hero">
-                <h1>Disaster Preparedness Guide</h1>
-                <p class="subtitle">Be ready. Stay safe. Help others.</p>
-                <p class="intro">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. No internet required.</p>
+        <div class="lang-content" id="lang-en">
+          <div class="hero">
+            <div class="hero-tag">Offline · 10 Languages · No Ads · PWA</div>
+            <h1>Disaster Preparedness Guide</h1>
+            <p class="subtitle">Be ready. Stay safe. Help others.</p>
+            <p class="intro">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. No internet required. Works on any device.</p>
+            <div class="pill-row"><span class="pill">Earthquake</span><span class="pill">Flood</span><span class="pill">Fire</span><span class="pill">First Aid</span><span class="pill">Emergency Kit</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Before a Disaster</span></div>
+              <div class="card-body"><ul class="item-list"><li>Prepare an emergency kit: water (4 L/person/day for 3 days), non-perishable food, flashlight, batteries, first aid kit, prescription medicines, and copies of important documents.</li><li>Learn your evacuation routes. Practice with your family at least twice a year.</li><li>Secure heavy furniture and appliances to walls. Keep flammable materials stored safely.</li><li>Save emergency contacts offline. Know the nearest hospital, fire station, and emergency shelter.</li><li>Keep power banks charged. Have a battery-powered or hand-crank radio.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Before a Disaster</h2>
-                <ul><li>Prepare an emergency kit: water (4L/person/day for 3 days), food, flashlight, batteries, first aid kit, medicines, copies of important documents.</li><li>Know your evacuation routes. Practice with your family at least twice a year.</li><li>Secure heavy furniture and appliances to walls. Store flammable materials safely.</li><li>Keep emergency contacts saved offline. Know the location of nearest hospital, fire station, and shelter.</li><li>Charge power banks regularly. Keep a battery-powered or hand-crank radio.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Earthquake</span></div>
+              <div class="card-body"><ul class="item-list"><li>DROP to the ground. Take COVER under a sturdy table or desk. HOLD ON until shaking stops.</li><li>Stay away from windows, exterior walls, and heavy objects that may fall.</li><li>If outdoors, move away from buildings, streetlights, and utility wires immediately.</li><li>After shaking stops, check for injuries. Never use elevators after an earthquake.</li><li>Expect aftershocks. Be prepared to Drop, Cover, Hold On again.</li><li>If trapped: tap on pipes or walls every few minutes. Use a whistle. Shout only as a last resort.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Earthquake</h2>
-                <ul><li>DROP to the ground, take COVER under a sturdy desk or table, HOLD ON until shaking stops.</li><li>Stay away from windows, exterior walls, and heavy objects that may fall.</li><li>If outdoors, move away from buildings, streetlights, and utility wires.</li><li>After shaking stops, check for injuries. Do not use elevators.</li><li>Expect aftershocks. Be prepared to Drop, Cover, Hold On again.</li><li>If trapped, tap on pipes or walls. Use a whistle. Shout only as a last resort to conserve air.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Flood</span></div>
+              <div class="card-body"><ul class="item-list"><li>Move to higher ground immediately. Never walk, swim, or drive through floodwater.</li><li>Six inches of moving water can knock you off your feet. One foot of water can sweep away a car.</li><li>If indoors, go to the highest floor. Do not climb into a closed attic — you may become trapped.</li><li>Turn off utilities at main switches. Disconnect all electrical appliances.</li><li>Return home only when authorities declare it safe. Floodwater may be contaminated.</li><li>Photograph all damage before cleaning up — required for insurance claims.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Flood</h2>
-                <ul><li>Move immediately to higher ground. Never walk, swim, or drive through flood waters.</li><li>Six inches of moving water can knock you down. One foot of water can sweep away a vehicle.</li><li>If indoors, go to the highest floor. Do not climb into a closed attic — you may become trapped.</li><li>Turn off utilities at main switches. Disconnect electrical appliances.</li><li>Return home only when authorities say it is safe. Avoid floodwater — it may be contaminated.</li><li>Document damage with photos before cleaning up for insurance purposes.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Fire</span></div>
+              <div class="card-body"><ul class="item-list"><li>Get out immediately. Do not stop to collect belongings.</li><li>Before opening any door, touch it with the back of your hand. If hot, find another exit.</li><li>Stay low to the floor where the air is cleaner. Crawl if necessary.</li><li>If your clothes catch fire: STOP, DROP, and ROLL.</li><li>Meet at your pre-agreed family assembly point outside the building.</li><li>Call emergency services from outside. Never re-enter a burning building.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Fire</h2>
-                <ul><li>Get out immediately. Do not stop to collect belongings.</li><li>Before opening a door, feel it with the back of your hand. If hot, do not open — use another exit.</li><li>Stay low to the floor where air is cleaner. Crawl if necessary.</li><li>If your clothes catch fire: STOP, DROP, and ROLL.</li><li>Meet at your pre-designated family meeting point outside.</li><li>Call emergency services from outside the building. Never re-enter a burning building.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">First Aid Basics</span></div>
+              <div class="card-body"><ul class="item-list"><li>Bleeding: Apply firm, direct pressure with a clean cloth. Do not remove it — add more on top.</li><li>Burns: Cool with running cold water for 10–20 minutes. Never use ice, butter, or toothpaste.</li><li>Choking (adult): 5 back blows between shoulder blades, then 5 abdominal thrusts (Heimlich maneuver).</li><li>CPR: 30 hard, fast chest compressions + 2 rescue breaths. Repeat until help arrives.</li><li>Fracture: Immobilize the area. Do not attempt to realign broken bones.</li><li>Shock: Lay the person flat, elevate legs 30 cm, keep warm, do not give food or water.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🏥 First Aid Basics</h2>
-                <ul><li>Bleeding: Apply firm, direct pressure with a clean cloth. Do not remove the cloth — add more if needed.</li><li>Burns: Cool with running cold water for 10–20 minutes. Do not use ice, butter, or toothpaste.</li><li>Choking (adult): 5 back blows between shoulder blades, then 5 abdominal thrusts (Heimlich).</li><li>CPR: 30 chest compressions (hard and fast) + 2 rescue breaths. Repeat until help arrives.</li><li>Fracture: Immobilize the injured area. Do not try to realign broken bones.</li><li>Shock: Lay person flat, elevate legs 30cm, keep warm, do not give food or water.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Emergency Kit Checklist</span></div>
+              <div class="card-body"><ul class="item-list"><li>Water — 4 liters per person per day, minimum 3-day supply</li><li>Food — Non-perishable: canned goods, energy bars, dried fruit, nuts</li><li>First aid kit — Bandages, antiseptic wipes, pain relievers, prescription medications</li><li>Tools — Flashlight, extra batteries, whistle, dust mask, duct tape, plastic sheeting</li><li>Documents — Copies of ID, insurance, bank info in a waterproof container</li><li>Communication — Battery-powered radio, charged power bank, written contact list</li><li>Clothing — Sturdy shoes, warm layers, rain gear, work gloves</li><li>Sanitation — Hand sanitizer, toilet paper, garbage bags, moist towelettes</li></ul></div>
             </div>
-            <div class="section">
-                <h2>📦 Emergency Kit Checklist</h2>
-                <ul><li>Water: 4 liters per person per day, minimum 3-day supply</li><li>Food: Non-perishable items — canned goods, energy bars, dried fruit</li><li>First aid kit: Bandages, antiseptic, pain relievers, prescription medications</li><li>Tools: Flashlight, extra batteries, whistle, dust mask, plastic sheeting, duct tape</li><li>Documents: Copies of ID, insurance, bank info in waterproof container</li><li>Communication: Battery-powered radio, fully charged power bank, written contact list</li><li>Clothing: Sturdy shoes, warm layers, rain gear, work gloves</li><li>Sanitation: Hand sanitizer, toilet paper, garbage bags, moist towelettes</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Emergency Numbers</h2>
-                <ul><li>Always call local emergency services first.</li><li>🌐 International Emergency: 112 (works in most countries)</li><li>🇺🇸 USA: 911 · 🇬🇧 UK: 999 · 🇹🇷 Turkey: 112 · 🇩🇪 Germany: 112</li><li>🇫🇷 France: 15/17/18 · 🇯🇵 Japan: 110/119 · 🇨🇳 China: 120 · 🇷🇺 Russia: 112</li><li>Save numbers OFFLINE — internet may not be available during emergencies.</li></ul>
-            </div>
-            <footer><p>No ads · No tracking · No data collection · Works offline</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Emergency Numbers</span></div>
+              <div class="card-body"><ul class="item-list"><li>Always call local emergency services first.</li><li>International Emergency: 112 — works in most countries worldwide</li><li>USA: 911   UK: 999   Turkey: 112   Germany: 112</li><li>France: 15 / 17 / 18   Japan: 110 / 119   China: 120   Russia: 112</li><li>Save all numbers OFFLINE — internet may not be available during a disaster.</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>No ads · No tracking · No data collection · Works fully offline</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-tr" style="display:none">
-            <div class="hero">
-                <h1>Afet Hazırlık Rehberi</h1>
-                <p class="subtitle">Hazır ol. Güvende kal. Başkalarına yardım et.</p>
-                <p class="intro">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber. İnternet bağlantısı gerekmez.</p>
+
+        <div class="lang-content" id="lang-tr">
+          <div class="hero">
+            <div class="hero-tag">Çevrimdışı · 10 Dil · Reklam Yok · PWA</div>
+            <h1>Afet Hazırlık Rehberi</h1>
+            <p class="subtitle">Hazır ol. Güvende kal. Başkalarına yardım et.</p>
+            <p class="intro">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber. İnternet bağlantısı gerekmez.</p>
+            <div class="pill-row"><span class="pill">Deprem</span><span class="pill">Sel</span><span class="pill">Yangın</span><span class="pill">İlk Yardım</span><span class="pill">Acil Çanta</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Afet Öncesi Hazırlık</span></div>
+              <div class="card-body"><ul class="item-list"><li>Acil çanta hazırla: su (kişi başı günlük 4 L, 3 günlük), uzun ömürlü yiyecek, el feneri, pil, ilk yardım çantası, ilaçlar, önemli belgelerin kopyaları.</li><li>Tahliye güzergahlarını öğren. Ailenle yılda en az iki kez tatbikat yap.</li><li>Ağır mobilyaları ve cihazları duvara sabitle. Yanıcı maddeleri güvenli şekilde sakla.</li><li>Acil numaraları çevrimdışı kaydet. En yakın hastane, itfaiye ve toplanma alanını bil.</li><li>Powerbank'ları düzenli şarj et. Pilli veya el çevirmeli radyo bulundur.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Afet Öncesi Hazırlık</h2>
-                <ul><li>Acil durum çantası hazırla: su (kişi başı günlük 4 lt, 3 günlük), yiyecek, el feneri, pil, ilk yardım çantası, ilaçlar, önemli belgelerin kopyaları.</li><li>Tahliye güzergahlarını öğren. Ailenle yılda en az iki kez tatbikat yap.</li><li>Ağır mobilyaları ve cihazları duvara sabitle. Yanıcı maddeleri güvenli şekilde sakla.</li><li>Acil iletişim numaralarını çevrimdışı kaydet. En yakın hastane, itfaiye ve toplanma alanını bil.</li><li>Powerbank'ları düzenli şarj et. Pilli veya el çevirmeli radyo bulundur.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Deprem</span></div>
+              <div class="card-body"><ul class="item-list"><li>YER, SAKLAN, TUTUN — sarsıntı durana kadar masa veya sıraya gir.</li><li>Pencerelerden, dış duvarlardan ve düşebilecek ağır nesnelerden uzak dur.</li><li>Dışarıdaysan binalardan, aydınlatma direklerinden ve elektrik tellerinden uzaklaş.</li><li>Sarsıntı durduktan sonra yaralıları kontrol et. Deprem sonrası asansör kullanma.</li><li>Artçı sarsıntılara hazır ol. Tekrar Yer-Saklan-Tutun hareketini uygula.</li><li>Enkaz altındaysan boru veya duvara vur. Düdük kullan. Bağırmayı son çare olarak sakla.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Deprem</h2>
-                <ul><li>ÇÖK, SAĞ LAMI AL (masa/sıra altına), TUTUN — sarsıntı durana kadar bekle.</li><li>Pencerelerden, dış duvarlardan ve düşebilecek ağır nesnelerden uzak dur.</li><li>Dışarıdaysan binalardan, aydınlatma direklerinden ve elektrik tellerinden uzaklaş.</li><li>Sarsıntı durduktan sonra yaralıları kontrol et. Asansör kullanma.</li><li>Artçı sarsıntılara hazır ol. Tekrar Çök-Saklan-Tutun hareketini uygula.</li><li>Enkaz altındaysan boru veya duvara vur. Düdük kullan. Bağırma — hava tüketimini azalt.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Sel</span></div>
+              <div class="card-body"><ul class="item-list"><li>Hemen yüksek bir yere çık. Sel sularında yürüme, yüzme veya araç kullanma.</li><li>15 cm akan su seni düşürebilir. 30 cm su bir aracı sürükleyebilir.</li><li>İçerideysen en üst kata çık. Kapalı çatı katına çıkma — mahsur kalabilirsin.</li><li>Ana sigortaları kapat. Tüm elektrikli aletlerin fişini çek.</li><li>Yetkililer güvenli olduğunu söyleyene kadar eve dön. Sel suyu kirlenmiş olabilir.</li><li>Temizlik başlamadan önce hasarı fotoğrafla — sigorta işlemleri için gerekli.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Sel</h2>
-                <ul><li>Hemen yüksek bir yere çık. Sel sularında yürüme, yüzme veya araç kullanma.</li><li>15 cm yüksekliğindeki akan su seni düşürebilir. 30 cm su bir aracı sürükleyebilir.</li><li>İçerideysen en üst kata çık. Kapalı çatı katına çıkma — mahsur kalabilirsin.</li><li>Ana sigortaları kapat. Elektrikli aletlerin fişini çek.</li><li>Yetkililer güvenli olduğunu açıkladığında eve dön. Sel suyuna dokunma — kirlenmiş olabilir.</li><li>Temizliğe başlamadan önce hasarı fotoğrafla — sigorta işlemleri için.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Yangın</span></div>
+              <div class="card-body"><ul class="item-list"><li>Hemen dışarı çık. Eşya toplamak için durma.</li><li>Kapıyı açmadan önce el sırtıyla dokundur. Sıcaksa başka çıkış ara.</li><li>Havanın daha temiz olduğu yerde, zemine yakın sürünerek ilerle.</li><li>Üstün alev alırsa: DUR, YER, YUVARLAN.</li><li>Önceden belirlenen aile buluşma noktasında toplan.</li><li>Binadan çıktıktan sonra acil servisi ara. Yanan binaya tekrar girme.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Yangın</h2>
-                <ul><li>Hemen dışarı çık. Eşya toplamak için durma.</li><li>Kapıyı açmadan önce el sırtıyla dokundur. Sıcaksa açma — başka çıkış kullan.</li><li>Havanın daha temiz olduğu yerde, yerde sürünerek ilerle.</li><li>Üstün alev alırsa: DUR, YER, YUVARLAN.</li><li>Önceden belirlenen aile buluşma noktasında toplan.</li><li>Binadan çıktıktan sonra acil servisini ara. Yanan binaya tekrar girme.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Temel İlk Yardım</span></div>
+              <div class="card-body"><ul class="item-list"><li>Kanama: Temiz bir bezle sıkıca baskı uygula. Bezi kaldırma — üzerine ekle.</li><li>Yanık: 10–20 dakika soğuk akan su altında tut. Buz, tereyağı veya diş macunu kullanma.</li><li>Boğulma: Kürek kemikleri arasına 5 sırt vuruşu, ardından 5 Heimlich manevrasý.</li><li>CPR: 30 göğüs baskısı (sert ve hızlı) + 2 kurtarıcı nefes. Yardım gelene kadar tekrarla.</li><li>Kırık: Yaralı bölgeyi sabitle. Kırık kemiği yerine oturtmaya çalışma.</li><li>Şok: Kişiyi düz yatır, bacaklarını 30 cm yükselt, ısıt, yiyecek/su verme.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🏥 Temel İlk Yardım</h2>
-                <ul><li>Kanama: Temiz bir bezle sıkıca baskı uygula. Bezi kaldırma — üzerine ekle.</li><li>Yanık: 10–20 dakika soğuk akan su altında tut. Buz, tereyağı veya diş macunu kullanma.</li><li>Boğulma (yetişkin): Kürek kemikleri arasına 5 sırt vuruşu, ardından 5 Heimlich manevrasý.</li><li>CPR: 30 göğüs baskısı (sert ve hızlı) + 2 kurtarıcı nefes. Yardım gelene kadar tekrarla.</li><li>Kırık: Yaralı bölgeyi sabitle. Kırık kemiği yerine oturtmaya çalışma.</li><li>Şok: Kişiyi düz yatır, bacaklarını 30 cm yükselt, ısıt, yiyecek/su verme.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Acil Durum Çantası</span></div>
+              <div class="card-body"><ul class="item-list"><li>Su — kişi başı günlük 4 litre, en az 3 günlük stok</li><li>Yiyecek — Konserve, enerji barı, kurutulmuş meyve, kuruyemiş</li><li>İlk yardım — Sargı bezi, antiseptik, ağrı kesici, reçeteli ilaçlar</li><li>Araçlar — El feneri, yedek pil, düdük, toz maskesi, koli bandı</li><li>Belgeler — Kimlik, sigorta ve banka bilgilerinin su geçirmez kopyaları</li><li>İletişim — Pilli radyo, şarjlı powerbank, yazılı telefon listesi</li><li>Giysi — Sağlam ayakkabı, sıcak kat kat giysi, yağmurluk, iş eldiveni</li><li>Sanitasyon — El dezenfektanı, tuvalet kağıdı, çöp torbaları, ıslak mendil</li></ul></div>
             </div>
-            <div class="section">
-                <h2>📦 Acil Durum Çantası Listesi</h2>
-                <ul><li>Su: Kişi başı günlük 4 litre, en az 3 günlük stok</li><li>Yiyecek: Uzun ömürlü gıdalar — konserve, enerji barı, kurutulmuş meyve</li><li>İlk yardım çantası: Sargı bezi, antiseptik, ağrı kesici, reçeteli ilaçlar</li><li>Araçlar: El feneri, yedek pil, düdük, toz maskesi, naylon örtü, koli bandı</li><li>Belgeler: Kimlik, sigorta, banka bilgilerinin su geçirmez kopyaları</li><li>İletişim: Pilli radyo, tam şarjlı powerbank, yazılı telefon listesi</li><li>Giysi: Sağlam ayakkabı, sıcak kat kat giysi, yağmurluk, iş eldiveni</li><li>Sanitasyon: El dezenfektanı, tuvalet kağıdı, çöp torbaları, ıslak mendil</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Acil Numaralar</h2>
-                <ul><li>Her zaman önce yerel acil servisi ara.</li><li>🌐 Uluslararası Acil: 112 (çoğu ülkede geçerli)</li><li>🇹🇷 Türkiye: 112 · 🇺🇸 ABD: 911 · 🇬🇧 UK: 999 · 🇩🇪 Almanya: 112</li><li>🇫🇷 Fransa: 15/17/18 · 🇯🇵 Japonya: 110/119 · 🇨🇳 Çin: 120 · 🇷🇺 Rusya: 112</li><li>Numaraları ÇEVRİMDIŞI kaydet — acil durumlarda internet olmayabilir.</li></ul>
-            </div>
-            <footer><p>Reklam yok · Takip yok · Veri toplama yok · Çevrimdışı çalışır</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Acil Numaralar</span></div>
+              <div class="card-body"><ul class="item-list"><li>Her zaman önce yerel acil servisi ara.</li><li>Uluslararası Acil: 112 — dünya genelinde çoğu ülkede geçerli</li><li>Türkiye: 112   ABD: 911   UK: 999   Almanya: 112</li><li>Fransa: 15 / 17 / 18   Japonya: 110 / 119   Çin: 120   Rusya: 112</li><li>Tüm numaraları ÇEVRIMDIŞI kaydet — afet sırasında internet olmayabilir.</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Reklam yok · Takip yok · Veri toplama yok · Tamamen çevrimdışı çalışır</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-ar" style="display:none">
-            <div class="hero">
-                <h1>دليل الاستعداد للكوارث</h1>
-                <p class="subtitle">كن مستعداً. ابق آمناً. ساعد الآخرين.</p>
-                <p class="intro">دليل شامل للعمل دون إنترنت للزلازل والفيضانات والحرائق وحالات الطوارئ.</p>
+
+        <div class="lang-content" id="lang-ar">
+          <div class="hero">
+            <div class="hero-tag">بدون إنترنت · 10 لغات · بلا إعلانات</div>
+            <h1>دليل الاستعداد للكوارث</h1>
+            <p class="subtitle">كن مستعداً. ابق آمناً. ساعد الآخرين.</p>
+            <p class="intro">دليل شامل للعمل دون إنترنت للزلازل والفيضانات والحرائق وحالات الطوارئ. يعمل على أي جهاز.</p>
+            <div class="pill-row"><span class="pill">زلزال</span><span class="pill">فيضان</span><span class="pill">حريق</span><span class="pill">إسعافات أولية</span><span class="pill">حقيبة طوارئ</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">قبل الكارثة</span></div>
+              <div class="card-body"><ul class="item-list"><li>أعد حقيبة الطوارئ: ماء (4 لتر/شخص/يوم لمدة 3 أيام)، طعام، مصباح، بطاريات، إسعافات أولية، أدوية، نسخ من الوثائق المهمة.</li><li>تعرف على طرق الإخلاء وتدرب مع عائلتك مرتين على الأقل سنوياً.</li><li>ثبّت الأثاث الثقيل والأجهزة بالجدران. خزّن المواد القابلة للاشتعال بأمان.</li><li>احفظ أرقام الطوارئ دون اتصال. اعرف أقرب مستشفى ومحطة إطفاء وملجأ.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 قبل الكارثة</h2>
-                <ul><li>أعد حقيبة الطوارئ: ماء (4 لترات/شخص/يوم لمدة 3 أيام)، طعام، مصباح يدوي، بطاريات، إسعافات أولية، أدوية، نسخ من الوثائق المهمة.</li><li>تعرف على طرق الإخلاء وتدرب مع عائلتك مرتين على الأقل سنوياً.</li><li>ثبّت الأثاث الثقيل والأجهزة بالجدران. خزّن المواد القابلة للاشتعال بأمان.</li><li>احفظ أرقام الطوارئ دون اتصال. اعرف أقرب مستشفى ومحطة إطفاء وملجأ.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">الزلزال</span></div>
+              <div class="card-body"><ul class="item-list"><li>اسقط أرضاً، اختبئ تحت طاولة متينة، تمسك حتى يتوقف الاهتزاز.</li><li>ابتعد عن النوافذ والجدران الخارجية والأشياء الثقيلة.</li><li>إذا كنت في الخارج، ابتعد عن المباني وأعمدة الكهرباء.</li><li>توقع الهزات الارتدادية. كن مستعداً للتكرار.</li><li>إذا كنت محاصراً: دق على الأنابيب أو الجدران. استخدم صفارة.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 الزلزال</h2>
-                <ul><li>اسقط أرضاً، اختبئ تحت طاولة متينة، تمسك حتى يتوقف الاهتزاز.</li><li>ابتعد عن النوافذ والجدران الخارجية والأشياء الثقيلة.</li><li>إذا كنت في الخارج، ابتعد عن المباني وأعمدة الكهرباء.</li><li>توقع الهزات الارتدادية. كن مستعداً للتكرار.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">الفيضان</span></div>
+              <div class="card-body"><ul class="item-list"><li>انتقل فوراً إلى مكان مرتفع. لا تمشِ في مياه الفيضانات.</li><li>15 سم من الماء المتحرك قد يُسقطك.</li><li>أغلق الكهرباء من المصدر الرئيسي. افصل جميع الأجهزة الكهربائية.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 الفيضان</h2>
-                <ul><li>انتقل فوراً إلى مكان مرتفع. لا تمشِ في مياه الفيضانات أبداً.</li><li>15 سم من الماء المتحرك قد يُسقطك. 30 سم قد تجرف سيارة.</li><li>أغلق الكهرباء من المصدر الرئيسي.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">الحريق</span></div>
+              <div class="card-body"><ul class="item-list"><li>اخرج فوراً. لا تتوقف لجمع الأغراض.</li><li>تحقق من درجة حرارة الباب قبل فتحه.</li><li>اقترب من الأرض حيث الهواء أنظف. إذا اشتعلت ملابسك: توقف، اسقط، تدحرج.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 الحريق</h2>
-                <ul><li>اخرج فوراً. لا تتوقف لجمع الأغراض.</li><li>تحقق من درجة حرارة الباب قبل فتحه. إذا كان ساخناً استخدم مخرجاً آخر.</li><li>اقترب من الأرض حيث الهواء أنظف.</li><li>إذا اشتعلت ملابسك: توقف، اسقط، تدحرج.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">الإسعافات الأولية الأساسية</span></div>
+              <div class="card-body"><ul class="item-list"><li>النزيف: اضغط بقوة بقماش نظيف. لا تزيل القماش.</li><li>الحروق: أبرد بالماء البارد 10-20 دقيقة. لا تستخدم الجليد.</li><li>الاختناق: 5 ضربات على الظهر ثم 5 ضغطات بطنية.</li><li>الإنعاش القلبي الرئوي: 30 ضغطة صدرية + نفسان. كرر حتى وصول المساعدة.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>📞 أرقام الطوارئ</h2>
-                <ul><li>🌐 الطوارئ الدولية: 112</li><li>🇸🇦 السعودية: 911 · 🇪🇬 مصر: 123 · 🇦🇪 الإمارات: 999</li><li>احفظ الأرقام دون اتصال بالإنترنت.</li></ul>
-            </div>
-            <footer><p>بلا إعلانات · بلا تتبع · بلا جمع بيانات · يعمل دون إنترنت</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">أرقام الطوارئ</span></div>
+              <div class="card-body"><ul class="item-list"><li>اتصل دائماً بخدمات الطوارئ المحلية أولاً.</li><li>الطوارئ الدولية: 112 — يعمل في معظم دول العالم</li><li>السعودية: 911   مصر: 123   الإمارات: 999   المغرب: 15 / 19</li><li>احفظ الأرقام دون اتصال بالإنترنت.</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>بلا إعلانات · بلا تتبع · بلا جمع بيانات · يعمل دون إنترنت</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-es" style="display:none">
-            <div class="hero">
-                <h1>Guía de Preparación ante Desastres</h1>
-                <p class="subtitle">Prepárate. Mantente seguro. Ayuda a otros.</p>
-                <p class="intro">Guía offline completa para terremotos, inundaciones, incendios y emergencias. Sin internet.</p>
+
+        <div class="lang-content" id="lang-es">
+          <div class="hero">
+            <div class="hero-tag">Sin conexión · 10 idiomas · Sin anuncios</div>
+            <h1>Guía de Preparación ante Desastres</h1>
+            <p class="subtitle">Prepárate. Mantente seguro. Ayuda a otros.</p>
+            <p class="intro">Guía offline completa para terremotos, inundaciones, incendios y emergencias. Sin internet.</p>
+            <div class="pill-row"><span class="pill">Terremoto</span><span class="pill">Inundación</span><span class="pill">Incendio</span><span class="pill">Primeros Auxilios</span><span class="pill">Kit Emergencia</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Antes del Desastre</span></div>
+              <div class="card-body"><ul class="item-list"><li>Prepara un kit de emergencia: agua (4L/persona/día por 3 días), comida no perecedera, linterna, pilas, botiquín, medicamentos.</li><li>Conoce tus rutas de evacuación. Practica con tu familia al menos dos veces al año.</li><li>Asegura muebles pesados a las paredes. Almacena materiales inflamables de forma segura.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Antes del Desastre</h2>
-                <ul><li>Prepara un kit de emergencia: agua (4L/persona/día por 3 días), comida, linterna, pilas, botiquín, medicamentos, copias de documentos importantes.</li><li>Conoce tus rutas de evacuación. Practica con tu familia al menos dos veces al año.</li><li>Asegura muebles pesados a las paredes. Almacena materiales inflamables de forma segura.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Terremoto</span></div>
+              <div class="card-body"><ul class="item-list"><li>TÍRATE al suelo. CÚBRETE bajo una mesa resistente. AGUANTA hasta que pare.</li><li>Aléjate de ventanas, paredes exteriores y objetos pesados.</li><li>Espera réplicas. Prepárate para repetir la posición de seguridad.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Terremoto</h2>
-                <ul><li>TÍRATE al suelo, CÚBRETE bajo una mesa resistente, AGUANTA hasta que pare.</li><li>Aléjate de ventanas, paredes exteriores y objetos pesados.</li><li>Si estás fuera, aléjate de edificios y cables eléctricos.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Inundación</span></div>
+              <div class="card-body"><ul class="item-list"><li>Ve inmediatamente a terreno elevado. Nunca camines en aguas de inundación.</li><li>30 cm de agua en movimiento pueden arrastrar un vehículo.</li><li>Desconecta los servicios en los interruptores principales.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Inundación</h2>
-                <ul><li>Ve inmediatamente a terreno elevado. Nunca camines en aguas de inundación.</li><li>30 cm de agua en movimiento pueden arrastrar un vehículo.</li><li>Desconecta los servicios en los interruptores principales.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Incendio</span></div>
+              <div class="card-body"><ul class="item-list"><li>Sal inmediatamente. No recojas pertenencias.</li><li>Mantente bajo en el suelo donde el aire es más limpio.</li><li>Si tu ropa se incendia: DETENTE, TÍRATE, RUEDA.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Incendio</h2>
-                <ul><li>Sal inmediatamente. No te detengas a recoger pertenencias.</li><li>Mantente bajo en el suelo donde el aire es más limpio.</li><li>Si tu ropa se incendia: DETENTE, TÍRATE, RUEDA.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Primeros Auxilios</span></div>
+              <div class="card-body"><ul class="item-list"><li>Hemorragia: Aplica presión firme con un paño limpio.</li><li>Quemaduras: Agua fría corriente durante 10-20 minutos.</li><li>RCP: 30 compresiones torácicas + 2 respiraciones. Repite hasta que llegue ayuda.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>📞 Números de Emergencia</h2>
-                <ul><li>🌐 Emergencia Internacional: 112</li><li>🇪🇸 España: 112 · 🇲🇽 México: 911 · 🇦🇷 Argentina: 911</li><li>Guarda los números sin conexión.</li></ul>
-            </div>
-            <footer><p>Sin anuncios · Sin rastreo · Sin recopilación de datos · Funciona sin internet</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Números de Emergencia</span></div>
+              <div class="card-body"><ul class="item-list"><li>Llama siempre a los servicios de emergencia locales primero.</li><li>Emergencia Internacional: 112</li><li>España: 112   México: 911   Argentina: 911   Colombia: 123</li><li>Guarda los números sin conexión a internet.</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Sin anuncios · Sin rastreo · Sin recopilación de datos · Funciona sin internet</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-pt" style="display:none">
-            <div class="hero">
-                <h1>Guia de Preparação para Desastres</h1>
-                <p class="subtitle">Esteja pronto. Fique seguro. Ajude os outros.</p>
-                <p class="intro">Guia offline completo para terremotos, enchentes, incêndios e emergências. Sem internet.</p>
+
+        <div class="lang-content" id="lang-pt">
+          <div class="hero">
+            <div class="hero-tag">Offline · 10 idiomas · Sem anúncios</div>
+            <h1>Guia de Preparação para Desastres</h1>
+            <p class="subtitle">Esteja pronto. Fique seguro. Ajude os outros.</p>
+            <p class="intro">Guia offline completo para terremotos, enchentes, incêndios e emergências. Sem internet.</p>
+            <div class="pill-row"><span class="pill">Terremoto</span><span class="pill">Enchente</span><span class="pill">Incêndio</span><span class="pill">Primeiros Socorros</span><span class="pill">Kit Emergência</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Antes do Desastre</span></div>
+              <div class="card-body"><ul class="item-list"><li>Prepare um kit de emergência: água (4L/pessoa/dia por 3 dias), comida não perecível, lanterna, pilhas, kit de primeiros socorros, medicamentos.</li><li>Conheça suas rotas de evacuação. Pratique com sua família pelo menos duas vezes ao ano.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Antes do Desastre</h2>
-                <ul><li>Prepare um kit de emergência: água (4L/pessoa/dia por 3 dias), comida, lanterna, pilhas, kit de primeiros socorros, medicamentos.</li><li>Conheça suas rotas de evacuação. Pratique com sua família pelo menos duas vezes ao ano.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Terremoto</span></div>
+              <div class="card-body"><ul class="item-list"><li>ABAIXE-SE. ABRIGUE-SE sob uma mesa resistente. SEGURE até parar.</li><li>Afaste-se de janelas, paredes externas e objetos pesados.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Terremoto</h2>
-                <ul><li>ABAIXE-SE, ABRIGUE-SE sob uma mesa resistente, SEGURE até parar.</li><li>Afaste-se de janelas, paredes externas e objetos pesados.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Enchente</span></div>
+              <div class="card-body"><ul class="item-list"><li>Vá imediatamente para terreno elevado. Nunca caminhe em águas de enchente.</li><li>Desligue os serviços nos interruptores principais.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Enchente</h2>
-                <ul><li>Vá imediatamente para terreno elevado. Nunca caminhe em águas de enchente.</li><li>Desligue os utilitários nos interruptores principais.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Incêndio</span></div>
+              <div class="card-body"><ul class="item-list"><li>Saia imediatamente. Fique baixo onde o ar é mais limpo.</li><li>Se suas roupas pegarem fogo: PARE, ABAIXE-SE, ROLE.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Incêndio</h2>
-                <ul><li>Saia imediatamente. Fique baixo onde o ar é mais limpo.</li><li>Se suas roupas pegarem fogo: PARE, ABAIXE-SE, ROLE.</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Números de Emergência</h2>
-                <ul><li>🌐 Emergência Internacional: 112</li><li>🇧🇷 Brasil: 192/193/190 · 🇵🇹 Portugal: 112</li></ul>
-            </div>
-            <footer><p>Sem anúncios · Sem rastreamento · Sem coleta de dados · Funciona offline</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Números de Emergência</span></div>
+              <div class="card-body"><ul class="item-list"><li>Ligue sempre para os serviços de emergência locais primeiro.</li><li>Emergência Internacional: 112</li><li>Brasil: 192 (SAMU) / 193 (Bombeiros) / 190 (Polícia)   Portugal: 112</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Sem anúncios · Sem rastreamento · Sem coleta de dados · Funciona offline</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-ru" style="display:none">
-            <div class="hero">
-                <h1>Руководство по готовности к стихийным бедствиям</h1>
-                <p class="subtitle">Будьте готовы. Оставайтесь в безопасности. Помогайте другим.</p>
-                <p class="intro">Полное автономное руководство по землетрясениям, наводнениям, пожарам и чрезвычайным ситуациям.</p>
+
+        <div class="lang-content" id="lang-ru">
+          <div class="hero">
+            <div class="hero-tag">Офлайн · 10 языков · Без рекламы</div>
+            <h1>Руководство по готовности к стихийным бедствиям</h1>
+            <p class="subtitle">Будьте готовы. Оставайтесь в безопасности. Помогайте другим.</p>
+            <p class="intro">Полное автономное руководство по землетрясениям, наводнениям, пожарам и чрезвычайным ситуациям.</p>
+            <div class="pill-row"><span class="pill">Землетрясение</span><span class="pill">Наводнение</span><span class="pill">Пожар</span><span class="pill">Первая помощь</span><span class="pill">Тревожный чемодан</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">До катастрофы</span></div>
+              <div class="card-body"><ul class="item-list"><li>Подготовьте аварийный набор: вода (4 л/чел/день на 3 дня), еда, фонарик, батарейки, аптечка, лекарства.</li><li>Знайте маршруты эвакуации. Тренируйтесь с семьёй минимум дважды в год.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 До катастрофы</h2>
-                <ul><li>Подготовьте аварийный набор: вода (4 л/чел/день на 3 дня), еда, фонарик, батарейки, аптечка, лекарства.</li><li>Знайте маршруты эвакуации. Тренируйтесь с семьёй минимум дважды в год.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Землетрясение</span></div>
+              <div class="card-body"><ul class="item-list"><li>УПАСТЬ на пол. УКРЫТЬСЯ под прочным столом. ДЕРЖАТЬСЯ до конца тряски.</li><li>Держитесь подальше от окон и тяжёлых предметов.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Землетрясение</h2>
-                <ul><li>УПАСТЬ на пол, УКРЫТЬСЯ под прочным столом, ДЕРЖАТЬСЯ до конца тряски.</li><li>Держитесь подальше от окон и тяжёлых предметов.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Наводнение</span></div>
+              <div class="card-body"><ul class="item-list"><li>Немедленно перебирайтесь на возвышенность. Никогда не ходите по воде.</li><li>Отключите электричество на главных рубильниках.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Наводнение</h2>
-                <ul><li>Немедленно перебирайтесь на возвышенность. Никогда не ходите по воде.</li><li>Отключите электричество на главных рубильниках.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Пожар</span></div>
+              <div class="card-body"><ul class="item-list"><li>Немедленно выходите. Держитесь низко — там воздух чище.</li><li>Если одежда загорелась: СТОЙ, ПАДАЙ, КАТИСЬ.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Пожар</h2>
-                <ul><li>Немедленно выходите. Держитесь низко — там воздух чище.</li><li>Если одежда загорелась: СТОЙ, ПАДАЙ, КАТИСЬ.</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Номера экстренных служб</h2>
-                <ul><li>🌐 Международный экстренный номер: 112</li><li>🇷🇺 Россия: 112 · Единый: 112</li></ul>
-            </div>
-            <footer><p>Без рекламы · Без отслеживания · Без сбора данных · Работает офлайн</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Номера экстренных служб</span></div>
+              <div class="card-body"><ul class="item-list"><li>Звоните сначала в местные экстренные службы.</li><li>Международный номер: 112   Россия: 112</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Без рекламы · Без отслеживания · Без сбора данных · Работает офлайн</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-zh" style="display:none">
-            <div class="hero">
-                <h1>灾难准备指南</h1>
-                <p class="subtitle">做好准备。保持安全。帮助他人。</p>
-                <p class="intro">全面的离线指南，涵盖地震、洪水、火灾和紧急情况。无需网络。</p>
+
+        <div class="lang-content" id="lang-zh">
+          <div class="hero">
+            <div class="hero-tag">离线 · 10种语言 · 无广告</div>
+            <h1>灾难准备指南</h1>
+            <p class="subtitle">做好准备。保持安全。帮助他人。</p>
+            <p class="intro">全面的离线指南，涵盖地震、洪水、火灾和紧急情况。无需网络，适用于任何设备。</p>
+            <div class="pill-row"><span class="pill">地震</span><span class="pill">洪水</span><span class="pill">火灾</span><span class="pill">急救</span><span class="pill">应急包</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">灾难前准备</span></div>
+              <div class="card-body"><ul class="item-list"><li>准备应急包：水（每人每天4升，3天用量）、不易腐烂的食物、手电筒、电池、急救箱、药品、重要文件复印件。</li><li>了解疏散路线。每年至少与家人演练两次。</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 灾难前准备</h2>
-                <ul><li>准备应急包：水（每人每天4升，3天用量）、食物、手电筒、电池、急救箱、药品、重要文件复印件。</li><li>了解疏散路线。每年至少与家人演练两次。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">地震</span></div>
+              <div class="card-body"><ul class="item-list"><li>趴下、掩护（躲在坚固桌子下）、抓牢，直到震动停止。</li><li>远离窗户、外墙和可能倒塌的重物。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 地震</h2>
-                <ul><li>趴下、掩护（躲在坚固桌子下）、抓牢，直到震动停止。</li><li>远离窗户、外墙和可能倒塌的重物。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">洪水</span></div>
+              <div class="card-body"><ul class="item-list"><li>立即转移到高处。切勿在洪水中行走或驾车。</li><li>关闭主电源开关。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 洪水</h2>
-                <ul><li>立即转移到高处。切勿在洪水中行走或驾车。</li><li>关闭主电源开关。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">火灾</span></div>
+              <div class="card-body"><ul class="item-list"><li>立即撤离。保持低姿势，那里空气更清洁。</li><li>如果衣物着火：停下、倒地、翻滚。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 火灾</h2>
-                <ul><li>立即撤离。保持低姿势，那里空气更清洁。</li><li>如果衣物着火：停下、倒地、翻滚。</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 紧急电话</h2>
-                <ul><li>🌐 国际紧急号码：112</li><li>🇨🇳 中国：120（医疗）/ 119（消防）/ 110（警察）</li></ul>
-            </div>
-            <footer><p>无广告 · 无追踪 · 不收集数据 · 离线可用</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">紧急电话</span></div>
+              <div class="card-body"><ul class="item-list"><li>国际紧急号码：112</li><li>中国：120（医疗）/ 119（消防）/ 110（警察）</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>无广告 · 无追踪 · 不收集数据 · 离线可用</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-de" style="display:none">
-            <div class="hero">
-                <h1>Katastrophenschutz-Leitfaden</h1>
-                <p class="subtitle">Sei vorbereitet. Bleib sicher. Hilf anderen.</p>
-                <p class="intro">Umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle.</p>
+
+        <div class="lang-content" id="lang-de">
+          <div class="hero">
+            <div class="hero-tag">Offline · 10 Sprachen · Keine Werbung</div>
+            <h1>Katastrophenschutz-Leitfaden</h1>
+            <p class="subtitle">Sei vorbereitet. Bleib sicher. Hilf anderen.</p>
+            <p class="intro">Umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle. Kein Internet erforderlich.</p>
+            <div class="pill-row"><span class="pill">Erdbeben</span><span class="pill">Überschwemmung</span><span class="pill">Brand</span><span class="pill">Erste Hilfe</span><span class="pill">Notfallkoffer</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Vor der Katastrophe</span></div>
+              <div class="card-body"><ul class="item-list"><li>Notfallkoffer vorbereiten: Wasser (4L/Person/Tag für 3 Tage), Lebensmittel, Taschenlampe, Batterien, Erste-Hilfe-Set.</li><li>Fluchtwege kennen und mindestens zweimal jährlich mit der Familie üben.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Vor der Katastrophe</h2>
-                <ul><li>Notfallkoffer vorbereiten: Wasser (4L/Person/Tag für 3 Tage), Lebensmittel, Taschenlampe, Batterien, Erste-Hilfe-Set.</li><li>Kenne deine Fluchtwege. Übe mindestens zweimal jährlich mit der Familie.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Erdbeben</span></div>
+              <div class="card-body"><ul class="item-list"><li>HINLEGEN. SCHÜTZEN unter einem stabilen Tisch. FESTHALTEN bis das Schütteln aufhört.</li><li>Halte Abstand von Fenstern und schweren Gegenständen.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Erdbeben</h2>
-                <ul><li>HINLEGEN, SCHÜTZEN unter einem stabilen Tisch, FESTHALTEN bis das Schütteln aufhört.</li><li>Halte Abstand von Fenstern und schweren Gegenständen.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Überschwemmung</span></div>
+              <div class="card-body"><ul class="item-list"><li>Sofort auf höheres Gelände begeben. Niemals durch Hochwasser gehen.</li><li>Strom an den Hauptschaltern abschalten.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Überschwemmung</h2>
-                <ul><li>Sofort auf höheres Gelände begeben. Niemals durch Hochwasser gehen.</li><li>Strom an den Hauptschaltern abschalten.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Brand</span></div>
+              <div class="card-body"><ul class="item-list"><li>Sofort heraus. Bleib nah am Boden — dort ist die Luft sauberer.</li><li>Wenn Kleidung brennt: STOPP, HINLEGEN, ROLLEN.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Brand</h2>
-                <ul><li>Sofort heraus. Bleib nah am Boden — dort ist die Luft sauberer.</li><li>Wenn Kleidung brennt: STOPP, HINLEGEN, ROLLEN.</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Notrufnummern</h2>
-                <ul><li>🌐 Internationale Notrufnummer: 112</li><li>🇩🇪 Deutschland: 110 (Polizei) · 112 (Feuerwehr/Notarzt)</li></ul>
-            </div>
-            <footer><p>Keine Werbung · Kein Tracking · Keine Datenerfassung · Funktioniert offline</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Notrufnummern</span></div>
+              <div class="card-body"><ul class="item-list"><li>Zuerst immer lokale Notfalldienste anrufen.</li><li>Deutschland: 110 (Polizei) / 112 (Feuerwehr)   Österreich: 112   Schweiz: 117 / 118</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Keine Werbung · Kein Tracking · Keine Datenerfassung · Funktioniert offline</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-fr" style="display:none">
-            <div class="hero">
-                <h1>Guide de Préparation aux Catastrophes</h1>
-                <p class="subtitle">Soyez prêt. Restez en sécurité. Aidez les autres.</p>
-                <p class="intro">Guide hors ligne complet pour les tremblements de terre, inondations, incendies et urgences.</p>
+
+        <div class="lang-content" id="lang-fr">
+          <div class="hero">
+            <div class="hero-tag">Hors ligne · 10 langues · Sans publicité</div>
+            <h1>Guide de Préparation aux Catastrophes</h1>
+            <p class="subtitle">Soyez prêt. Restez en sécurité. Aidez les autres.</p>
+            <p class="intro">Guide hors ligne complet pour les tremblements de terre, inondations, incendies et urgences. Sans internet.</p>
+            <div class="pill-row"><span class="pill">Séisme</span><span class="pill">Inondation</span><span class="pill">Incendie</span><span class="pill">Premiers secours</span><span class="pill">Kit urgence</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Avant la Catastrophe</span></div>
+              <div class="card-body"><ul class="item-list"><li>Préparez un kit d'urgence : eau (4L/personne/jour pour 3 jours), nourriture non périssable, lampe de poche, piles, trousse de premiers secours.</li><li>Connaissez vos itinéraires d'évacuation et entraînez-vous avec votre famille au moins deux fois par an.</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 Avant la Catastrophe</h2>
-                <ul><li>Préparez un kit d'urgence : eau (4L/personne/jour pour 3 jours), nourriture, lampe de poche, piles, trousse de premiers secours.</li><li>Connaissez vos itinéraires d'évacuation. Entraînez-vous avec votre famille au moins deux fois par an.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Séisme</span></div>
+              <div class="card-body"><ul class="item-list"><li>BAISSEZ-VOUS. COUVREZ-VOUS sous une table solide. TENEZ-VOUS jusqu'à l'arrêt des secousses.</li><li>Éloignez-vous des fenêtres et des objets lourds.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 Séisme</h2>
-                <ul><li>BAISSEZ-VOUS, COUVREZ-VOUS sous une table solide, TENEZ-VOUS jusqu'à l'arrêt des secousses.</li><li>Éloignez-vous des fenêtres et des objets lourds.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Inondation</span></div>
+              <div class="card-body"><ul class="item-list"><li>Rejoignez immédiatement un terrain élevé. Ne marchez jamais dans les eaux de crue.</li><li>Coupez l'électricité aux interrupteurs principaux.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 Inondation</h2>
-                <ul><li>Rejoignez immédiatement un terrain élevé. Ne marchez jamais dans les eaux de crue.</li><li>Coupez l'électricité aux interrupteurs principaux.</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Incendie</span></div>
+              <div class="card-body"><ul class="item-list"><li>Sortez immédiatement. Restez bas — l'air y est plus pur.</li><li>Si vos vêtements prennent feu : ARRÊTEZ, JETEZ-VOUS, ROULEZ.</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 Incendie</h2>
-                <ul><li>Sortez immédiatement. Restez bas — l'air y est plus pur.</li><li>Si vos vêtements prennent feu : ARRÊTEZ, JETEZ-VOUS, ROULEZ.</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 Numéros d'Urgence</h2>
-                <ul><li>🌐 Urgence internationale : 112</li><li>🇫🇷 France : 15 (SAMU) · 17 (Police) · 18 (Pompiers)</li></ul>
-            </div>
-            <footer><p>Sans publicité · Sans tracking · Sans collecte de données · Fonctionne hors ligne</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Numéros d'Urgence</span></div>
+              <div class="card-body"><ul class="item-list"><li>Appelez toujours d'abord les services d'urgence locaux.</li><li>France : 15 (SAMU) / 17 (Police) / 18 (Pompiers)   Belgique : 112</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>Sans publicité · Sans tracking · Sans collecte de données · Fonctionne hors ligne</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
-        <div class="lang-content" id="lang-ja" style="display:none">
-            <div class="hero">
-                <h1>災害対策ガイド</h1>
-                <p class="subtitle">備えよう。安全でいよう。他者を助けよう。</p>
-                <p class="intro">地震、洪水、火災、緊急事態のための総合オフラインガイド。インターネット不要。</p>
+
+        <div class="lang-content" id="lang-ja">
+          <div class="hero">
+            <div class="hero-tag">オフライン · 10言語 · 広告なし</div>
+            <h1>災害対策ガイド</h1>
+            <p class="subtitle">備えよう。安全でいよう。他者を助けよう。</p>
+            <p class="intro">地震、洪水、火災、緊急事態のための総合オフラインガイド。インターネット不要。</p>
+            <div class="pill-row"><span class="pill">地震</span><span class="pill">洪水</span><span class="pill">火災</span><span class="pill">応急処置</span><span class="pill">非常用持出袋</span></div>
+          </div>
+          <div class="section-grid">
+            <div class="card">
+              <div class="card-head"><span class="card-title">災害前の準備</span></div>
+              <div class="card-body"><ul class="item-list"><li>非常用持ち出し袋を準備：水（1人1日4L×3日分）、食料、懐中電灯、電池、救急箱、薬、重要書類のコピー。</li><li>避難経路を確認し、年に少なくとも2回家族で訓練する。</li></ul></div>
             </div>
-            
-            <div class="section">
-                <h2>🏠 災害前の準備</h2>
-                <ul><li>非常用持ち出し袋を準備：水（1人1日4L×3日分）、食料、懐中電灯、電池、救急箱、薬、重要書類のコピー。</li><li>避難経路を確認し、年に少なくとも2回家族で訓練する。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">地震</span></div>
+              <div class="card-body"><ul class="item-list"><li>身を低くし、頑丈なテーブルの下に隠れ、揺れが収まるまでしっかりつかまる。</li><li>窓や重い家具から離れる。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌍 地震</h2>
-                <ul><li>身を低くし、頑丈なテーブルの下に隠れ、揺れが収まるまでしっかりつかまる。</li><li>窓や重い家具から離れる。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">洪水</span></div>
+              <div class="card-body"><ul class="item-list"><li>すぐに高台へ移動する。洪水の中を歩いたり運転したりしない。</li><li>主電源スイッチで電気を切る。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🌊 洪水</h2>
-                <ul><li>すぐに高台へ移動する。洪水の中を歩いたり運転したりしない。</li><li>主電源スイッチで電気を切る。</li></ul>
+            <div class="card">
+              <div class="card-head"><span class="card-title">火災</span></div>
+              <div class="card-body"><ul class="item-list"><li>すぐに避難する。空気が綺麗な低い場所を移動する。</li><li>衣服に火がついたら：止まれ、倒れろ、転がれ。</li></ul></div>
             </div>
-            <div class="section">
-                <h2>🔥 火災</h2>
-                <ul><li>すぐに避難する。空気が綺麗な低い場所を移動する。</li><li>衣服に火がついたら：止まれ、倒れろ、転がれ。</li></ul>
-            </div>
-            <div class="section">
-                <h2>📞 緊急連絡先</h2>
-                <ul><li>🌐 国際緊急番号：112</li><li>🇯🇵 日本：119（消防・救急）· 110（警察）</li></ul>
-            </div>
-            <footer><p>広告なし · 追跡なし · データ収集なし · オフライン動作</p>
-            <p class="credit">
-                Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
-                <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
-                <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
-                <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-            </p>
-            </footer>
+            <div class="card">
+              <div class="card-head"><span class="card-title">緊急連絡先</span></div>
+              <div class="card-body"><ul class="item-list"><li>まず地元の緊急サービスに電話する。</li><li>日本：119（消防・救急）/ 110（警察）   国際緊急番号：112</li></ul></div>
+            </div></div>
+          <footer class="site-footer">
+            <p>広告なし · 追跡なし · データ収集なし · オフライン動作</p>
+            <div class="credit">
+  Developed by <strong>Mustafa SOYLU</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
+</div>
+          </footer>
         </div>
 </main>
+
 <script>
-  function setLang(code) {
-    document.querySelectorAll('.lang-content').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-    const target = document.getElementById('lang-' + code);
-    if (target) target.style.display = 'block';
-    const btn = document.querySelector('.lang-btn[onclick="setLang(\'' + code + '\')"]');
-    if (btn) btn.classList.add('active');
-    try { localStorage.setItem('disaster-guide-lang', code); } catch(e) {}
+(function(){
+  var btns = document.querySelectorAll('.lang-btn');
+  var contents = document.querySelectorAll('.lang-content');
+  var KEY = document.documentElement.dataset.langKey || 'site-lang';
+  var supported = Array.from(btns).map(function(b){return b.dataset.lang});
+
+  function activate(code){
+    contents.forEach(function(el){el.classList.remove('active')});
+    btns.forEach(function(b){b.classList.remove('active')});
+    var c = document.getElementById('lang-'+code);
+    var b = document.querySelector('.lang-btn[data-lang="'+code+'"]');
+    if(c) c.classList.add('active');
+    if(b) b.classList.add('active');
     document.documentElement.lang = code;
+    try{localStorage.setItem(KEY, code);}catch(e){}
   }
-  const saved = (() => { try { return localStorage.getItem('disaster-guide-lang'); } catch(e) { return null; } })();
-  const browser = navigator.language ? navigator.language.split('-')[0] : 'en';
-  const supported = ['en', 'tr', 'ar', 'es', 'pt', 'ru', 'zh', 'de', 'fr', 'ja'];
-  const lang = supported.includes(saved) ? saved : (supported.includes(browser) ? browser : 'en');
-  setLang(lang);
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+  var saved = null;
+  try{saved = localStorage.getItem(KEY);}catch(e){}
+  var browser = (navigator.language||'en').split('-')[0];
+  var lang = supported.indexOf(saved)>-1 ? saved :
+             (supported.indexOf(browser)>-1 ? browser : 'en');
+  activate(lang);
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){activate(b.dataset.lang);});
+  });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
   }
+})();
 </script>
 </body>
 </html>
