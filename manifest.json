@@ -1,7 +1,7 @@
 {
   "name": "Disaster Preparedness Guide",
   "short_name": "Disaster Guide",
-  "description": "Free offline disaster preparedness guide. 10 languages. No ads. No tracking.",
+  "description": "Free offline disaster guide. 10 languages. No ads.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,6 @@
   "theme_color": "#000000",
   "categories": [
     "education",
-    "health",
     "utilities"
   ],
   "icons": [
