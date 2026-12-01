@@ -109,6 +109,20 @@
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{transition:none!important;animation:none!important}
     }
+  
+.site-footer{border-top:1px solid var(--line,#2a2a2a);margin-top:2rem;padding:1.5rem 0 2rem;color:var(--muted,#888)}
+.footer-inner{width:min(100% - 1.5rem,920px);margin:auto;display:flex;flex-direction:column;gap:.5rem}
+.footer-dev{font-size:.85rem}
+.footer-dev strong{color:var(--text,#fff)}
+.footer-dev a,.footer-note a{color:var(--muted,#888);text-decoration:underline}
+.footer-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.footer-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;border:1px solid;text-decoration:none;transition:all .15s}
+.footer-star{border-color:#f0b429;color:#f0b429}
+.footer-star:hover{background:#f0b42920}
+.footer-suggest{border-color:#60a5fa;color:#60a5fa}
+.footer-suggest:hover{background:#60a5fa20}
+.footer-note{font-size:.78rem;color:var(--muted,#888);max-width:72ch;line-height:1.6}
+
   </style>
 </head>
 <body>
@@ -240,16 +254,30 @@
       </div>
     </section>
 
-    <footer class="footer">
-      <p><span id="footer-author">Developed by</span>: <strong>Mustafa SOYLU</strong>
-        &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-        &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-        &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-      </p>
-      <p id="privacy-note"></p>
-      <p id="offline-note"></p>
-      <p>MIT License &middot; <a href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/" id="live-link">Live site</a></p>
-    </footer>
+    <footer class="site-footer" dir="ltr">
+  <div class="footer-inner">
+    <p class="footer-dev">
+      Developed by: <strong>Mustafa SOYLU</strong>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+    </p>
+    <p class="footer-actions">
+      <a class="footer-btn footer-star" href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Star on GitHub
+      </a>
+      <a class="footer-btn footer-suggest" href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Suggest an improvement
+      </a>
+    </p>
+    <p class="footer-note">This app works offline. No ads. No data collection. Built for humanity by Mustafa SOYLU.</p>
+  </div>
+</footer>
   </main>
 
   <div id="flash-overlay" class="flash-overlay" role="status" aria-live="assertive">
