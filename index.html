@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Free offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads. No tracking. PWA.">
-<meta name="keywords" content="disaster guide,earthquake,flood,fire,first aid,emergency kit,offline,multilingual,humanitarian,PWA">
+<meta name="keywords" content="disaster guide,earthquake,flood,fire,first aid,emergency kit,offline,multilingual,humanitarian,PWA,free app,no ads">
 <meta name="author" content="Mustafa SOYLU">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Disaster Guide">
+<meta name="apple-mobile-web-app-title" content="Disaster Preparedness Guide">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Cpath d='M216 96h80v120h120v80H296v120h-80V296H96v-80h120z' fill='%23ffd400'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
 <meta property="og:title" content="Disaster Preparedness Guide">
-<meta property="og:description" content="Free offline guide. 10 languages. No ads.">
+<meta property="og:description" content="Free offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads. No tracking. PWA.">
 <link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
   <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
   <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
@@ -28,1371 +29,943 @@
   <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
 <link rel="manifest" href="./manifest.json">
 <title>Disaster Preparedness Guide</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Disaster Preparedness Guide", "url": "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU"}, "description": "Free offline disaster preparedness guide. 10 languages. No ads.", "license": "https://opensource.org/licenses/MIT"}</script>
-<style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Disaster Preparedness Guide", "url": "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "Free offline disaster preparedness guide — earthquake, flood, fire, first aid. 10 languages. No ads. No tracking. PWA.", "license": "https://opensource.org/licenses/MIT"}</script>
+<style>:root{--acc:#ffd400}
 :root{
-  --bg:#000;--surface:#0d0d0d;--surface2:#111;
-  --border:#1e1e1e;--border2:#2a2a2a;
-  --text:#e8e8e8;--muted:#888;--muted2:#555;
-  --accent:#ffd400;--danger:#ef4444;--green:#22c55e;--blue:#3b82f6;
-  --radius:10px;--max:860px;
+  --bg:#000;--sur:#0d0d0d;--sur2:#111;
+  --brd:#1a1a1a;--brd2:#252525;
+  --txt:#e8e8e8;--mut:#777;--mut2:#444;
+  --radius:10px;--max:880px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   color-scheme:dark;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;min-height:100vh}
-a{color:var(--accent)}a:hover{opacity:.8}
-button,select,input{font:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body{background:var(--bg);color:var(--txt);font-size:16px;line-height:1.75;min-height:100vh}
+a{color:var(--acc,#ffd400);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc,#ffd400);outline-offset:3px}
 
-/* ── SKIP ── */
-.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:999;background:#000;padding:1rem;border:2px solid var(--accent);color:var(--text)}
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:.7rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-brand{font-size:.95rem;font-weight:800;color:var(--acc,#ffd400)}
+.nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px}
 
-/* ── TOP NAV ── */
-.topnav{
-  position:sticky;top:0;z-index:100;
-  background:rgba(0,0,0,.92);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:.75rem max(1rem,env(safe-area-inset-left));
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
-}
-.site-brand{
-  font-size:1rem;font-weight:800;
-  color:var(--accent);letter-spacing:-.01em;
-  display:flex;align-items:center;gap:.4rem;
-}
-.offline-pill{
-  font-size:.7rem;font-weight:700;
-  border:1px solid var(--accent);color:var(--accent);
-  padding:3px 10px;border-radius:20px;white-space:nowrap;
-}
+/* LANG BAR */
+.lbar{background:var(--sur);border-bottom:1px solid var(--brd);padding:.55rem max(1rem,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none}
+.lbar::-webkit-scrollbar{display:none}
+.lbar-inner{display:flex;gap:.35rem;min-width:max-content}
+.lb{display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--brd2);color:var(--mut);padding:.3rem .7rem;border-radius:20px;cursor:pointer;font-size:.77rem;font-weight:500;white-space:nowrap;transition:all .15s}
+.lb:hover{border-color:var(--acc,#ffd400);color:var(--txt)}
+.lb.on{background:var(--acc,#ffd400);border-color:var(--acc,#ffd400);color:#000;font-weight:700}
 
-/* ── LANG BAR ── */
-.lang-bar{
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  padding:.6rem max(1rem,env(safe-area-inset-left));
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-.lang-bar::-webkit-scrollbar{display:none}
-.lang-buttons{
-  display:flex;gap:.4rem;
-  min-width:max-content;
-}
-.lang-btn{
-  display:flex;align-items:center;gap:.35rem;
-  background:transparent;
-  border:1px solid var(--border2);
-  color:var(--muted);
-  padding:.35rem .75rem;border-radius:20px;
-  cursor:pointer;font-size:.78rem;font-weight:500;
-  white-space:nowrap;transition:all .15s;
-  flex-shrink:0;
-}
-.lang-btn:hover{border-color:var(--accent);color:var(--text)}
-.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
-.flag{font-size:1rem;line-height:1}
-.lname{font-size:.78rem}
+/* LANG SECTIONS */
+.ls{display:none}
+.ls.show{display:block}
 
-/* ── MAIN CONTENT ── */
-.main-wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 4rem}
+/* WRAP */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 5rem}
 
-/* ── LANG SECTION ── */
-.lang-section{display:none}
-.lang-section:not([hidden]),.lang-section.visible{display:block}
+/* HERO */
+.hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--brd);margin-bottom:2rem}
+.hero-title{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.5rem;letter-spacing:-.02em}
+.hero-sub{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:.85rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.badge{font-size:.75rem;font-weight:600;background:var(--sur2);border:1px solid var(--brd2);padding:.28rem .7rem;border-radius:20px;color:var(--mut)}
+.hero-about{font-size:.92rem;color:var(--mut);max-width:62ch;line-height:1.8}
 
-/* ── HERO ── */
-.page-hero{
-  padding:2.5rem 0 2rem;
-  border-bottom:1px solid var(--border);
-  margin-bottom:2rem;
-}
-.hero-title{
-  font-size:clamp(1.75rem,5vw,2.75rem);
-  font-weight:800;line-height:1.15;
-  color:var(--accent);
-  margin-bottom:.6rem;
-  letter-spacing:-.02em;
-}
-.hero-tagline{
-  font-size:1.05rem;font-weight:600;
-  color:var(--text);margin-bottom:1rem;
-}
-.manifesto-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.mbadge{
-  font-size:.78rem;font-weight:600;
-  background:var(--surface2);border:1px solid var(--border2);
-  padding:.3rem .75rem;border-radius:20px;color:var(--muted);
-}
-.hero-about{
-  font-size:.93rem;color:var(--muted);
-  max-width:60ch;line-height:1.8;
-}
+/* SECTIONS */
+.sec-title{font-size:1.15rem;font-weight:800;color:var(--txt);margin:2rem 0 .75rem}
 
-/* ── SECTION HEADERS ── */
-.section-h{
-  font-size:1.2rem;font-weight:800;
-  color:var(--text);margin-bottom:1rem;
-  letter-spacing:-.01em;
-}
+/* ACCORDION CARDS */
+.cards{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
+details.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden}
+details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;font-size:.93rem;font-weight:700;color:var(--txt);list-style:none;gap:.5rem;transition:background .15s;user-select:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::marker{display:none}
+details.card summary:hover{background:var(--sur2)}
+details.card summary .arrow{color:var(--mut);font-size:.8rem;transition:transform .2s;flex-shrink:0}
+details.card[open] summary .arrow{transform:rotate(180deg)}
+details.card[open] summary{background:var(--sur2)}
+.card-body{padding:.75rem 1.1rem 1rem;font-size:.88rem;color:var(--mut);line-height:1.75;border-top:1px solid var(--brd)}
+.card-body strong{color:var(--txt)}
+.card-body br{display:block;margin:.3rem 0}
 
-/* ── CARDS ── */
-.cards-section{margin-bottom:2.5rem}
-.cards-grid{display:flex;flex-direction:column;gap:.6rem}
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-}
-.card-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.85rem 1.1rem;
-  cursor:pointer;
-  list-style:none;
-  font-size:.95rem;font-weight:700;color:var(--text);
-  transition:background .15s;
-  gap:.5rem;
-}
-.card-head:hover{background:var(--surface2)}
-.card-title{flex:1}
-.chevron{
-  color:var(--muted);font-size:.8rem;
-  transition:transform .2s;flex-shrink:0;
-}
-details[open] .chevron{transform:rotate(180deg)}
-.card-body{
-  padding:.75rem 1.1rem 1rem;
-  font-size:.88rem;color:var(--muted);
-  line-height:1.75;
-  border-top:1px solid var(--border);
-}
-/* remove default marker */
-.card-head::-webkit-details-marker{display:none}
-.card-head::marker{display:none}
+/* INSTALL BLOCK */
+.install-block{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.install-h{font-size:1.1rem;font-weight:800;color:var(--txt);margin-bottom:.4rem}
+.install-note{font-size:.85rem;font-weight:600;color:#22c55e;margin-bottom:1.25rem}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.install-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:1rem}
+.picon{margin-bottom:.6rem}
+.install-card strong{display:block;font-size:.9rem;color:var(--txt);margin-bottom:.5rem}
+.install-card ol{padding-left:1.15rem;display:flex;flex-direction:column;gap:.3rem}
+.install-card li{font-size:.8rem;color:var(--mut);line-height:1.6}
 
-/* ── INSTALL SECTION ── */
-.install-section{
-  margin-bottom:2.5rem;
-  padding:1.5rem;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-}
-.install-note{
-  font-size:.85rem;color:var(--green);
-  margin-bottom:1.25rem;font-weight:600;
-}
-.install-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:1rem;
-}
-.install-card{
-  background:var(--surface2);
-  border:1px solid var(--border2);
-  border-radius:var(--radius);
-  padding:1.1rem;
-}
-.install-platform-icon{
-  width:48px;height:48px;
-  margin-bottom:.75rem;
-}
-.install-platform-icon svg{width:100%;height:100%}
-.install-card h3{
-  font-size:.95rem;font-weight:700;
-  color:var(--text);margin-bottom:.6rem;
-}
-.install-card ol{
-  padding-left:1.2rem;
-  display:flex;flex-direction:column;gap:.35rem;
-}
-.install-card li{
-  font-size:.82rem;color:var(--muted);
-  line-height:1.6;
-}
+/* DISCLAIMER */
+.disclaimer{font-size:.82rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.5rem}
 
-/* ── DISCLAIMER ── */
-.disclaimer-section{margin-bottom:2rem}
-.disclaimer{
-  font-size:.82rem;color:var(--muted);
-  border-left:3px solid var(--danger);
-  padding:.75rem 1rem;
-  background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;
-  line-height:1.65;
-}
+/* FOOTER */
+.foot{border-top:1px solid var(--brd);margin-top:1rem}
+.foot-wrap{max-width:var(--max);margin:0 auto;padding:1.5rem 1rem 2rem}
+.foot-dev{font-size:.82rem;margin-bottom:.4rem}.foot-dev strong{color:var(--txt)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.fl{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .65rem;border-radius:999px;border:1px solid;font-size:.73rem;font-weight:600;text-decoration:none;transition:all .15s}
+.fl-gh{border-color:var(--brd2);color:var(--mut)}.fl-gh:hover{border-color:#aaa;color:var(--txt);text-decoration:none}
+.fl-li{border-color:#0077B5;color:#0077B5}.fl-li:hover{background:#0077B510;text-decoration:none}
+.fl-x{border-color:var(--brd2);color:var(--mut)}.fl-x:hover{border-color:#aaa;color:var(--txt);text-decoration:none}
+.fl-star{border-color:#f0b429;color:#f0b429}.fl-star:hover{background:#f0b42910;text-decoration:none}
+.fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610;text-decoration:none}
+.foot-note{margin-top:.6rem;font-size:.73rem;color:var(--mut2)}
+.foot-note a{color:var(--mut)}
 
-/* ── FOOTER ── */
-.site-footer{
-  border-top:1px solid var(--border);
-  padding:1.5rem 1rem 2rem;
-  max-width:var(--max);margin:0 auto;
-  color:var(--muted);font-size:.82rem;
-}
-.footer-dev{margin-bottom:.4rem}
-.footer-dev strong{color:var(--text)}
-.footer-dev a{color:var(--muted)}
-.footer-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.footer-link{
-  display:inline-flex;align-items:center;gap:.3rem;
-  padding:.3rem .7rem;border-radius:999px;border:1px solid;
-  font-size:.75rem;font-weight:600;text-decoration:none;transition:all .15s;
-}
-.footer-link.gh{border-color:var(--border2);color:var(--muted)}.footer-link.gh:hover{border-color:#aaa;color:var(--text)}
-.footer-link.li{border-color:#0077B5;color:#0077B5}.footer-link.li:hover{background:#0077B510}
-.footer-link.x{border-color:var(--border2);color:var(--muted)}.footer-link.x:hover{border-color:#aaa;color:var(--text)}
-.footer-link.star{border-color:#f0b429;color:#f0b429}.footer-link.star:hover{background:#f0b42910}
-.footer-link.suggest{border-color:var(--blue);color:var(--blue)}.footer-link.suggest:hover{background:#3b82f610}
-.privacy-note{margin-top:.6rem;font-size:.75rem;color:var(--muted2)}
-
-@media(min-width:600px){
-  .cards-grid{display:grid;grid-template-columns:repeat(2,1fr)}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
+@media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="topnav" role="navigation">
-  <span class="site-brand">⚠ <span id="nav-title">Disaster Guide</span></span>
-  <span class="offline-pill">✓ Works Offline</span>
+<nav class="nav">
+  <span class="nav-brand" id="nav-t">Disaster Preparedness Guide</span>
+  <span class="nav-pill">✓ Offline · Free · No Ads</span>
 </nav>
-
-<div class="lang-bar" role="navigation" aria-label="Language selector">
-  <div class="lang-buttons" role="group" aria-label="Select language">
-    <button class="lang-btn" data-lang="en" type="button"><span class="flag">🇬🇧</span><span class="lname">English</span></button><button class="lang-btn" data-lang="tr" type="button"><span class="flag">🇹🇷</span><span class="lname">Türkçe</span></button><button class="lang-btn" data-lang="ar" type="button"><span class="flag">🇸🇦</span><span class="lname">العربية</span></button><button class="lang-btn" data-lang="es" type="button"><span class="flag">🇪🇸</span><span class="lname">Español</span></button><button class="lang-btn" data-lang="pt" type="button"><span class="flag">🇧🇷</span><span class="lname">Português</span></button><button class="lang-btn" data-lang="ru" type="button"><span class="flag">🇷🇺</span><span class="lname">Русский</span></button><button class="lang-btn" data-lang="zh" type="button"><span class="flag">🇨🇳</span><span class="lname">中文</span></button><button class="lang-btn" data-lang="de" type="button"><span class="flag">🇩🇪</span><span class="lname">Deutsch</span></button><button class="lang-btn" data-lang="fr" type="button"><span class="flag">🇫🇷</span><span class="lname">Français</span></button><button class="lang-btn" data-lang="ja" type="button"><span class="flag">🇯🇵</span><span class="lname">日本語</span></button>
+<div class="lbar"><div class="lbar-inner"><button class="lb" data-lang="en" type="button"><span>🇬🇧</span> English</button><button class="lb" data-lang="tr" type="button"><span>🇹🇷</span> Türkçe</button><button class="lb" data-lang="ar" type="button"><span>🇸🇦</span> العربية</button><button class="lb" data-lang="es" type="button"><span>🇪🇸</span> Español</button><button class="lb" data-lang="pt" type="button"><span>🇧🇷</span> Português</button><button class="lb" data-lang="ru" type="button"><span>🇷🇺</span> Русский</button><button class="lb" data-lang="zh" type="button"><span>🇨🇳</span> 中文</button><button class="lb" data-lang="de" type="button"><span>🇩🇪</span> Deutsch</button><button class="lb" data-lang="fr" type="button"><span>🇫🇷</span> Français</button><button class="lb" data-lang="ja" type="button"><span>🇯🇵</span> 日本語</button></div></div>
+<div class="wrap">
+<div class="ls" id="l-en" data-dir="ltr" data-title="Disaster Preparedness Guide">
+  <div class="hero">
+    <h1 class="hero-title">Disaster Preparedness Guide</h1>
+    <p class="hero-sub">Be ready. Stay safe. Help others.</p>
+    <div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">No Tracking</span><span class="badge">Works Offline</span><span class="badge">10 Languages</span><span class="badge">PWA</span></div>
+    <p class="hero-about">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. Works fully without internet. Add it to your home screen — use it anywhere, even when networks are down.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake — Before, During, After<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Before:</strong> Secure heavy furniture to walls. Know your evacuation routes. Practice with family twice yearly. Keep emergency kit ready.<br><br><strong>During:</strong> DROP to the floor. Take COVER under a sturdy table. HOLD ON until shaking stops. Stay away from windows and exterior walls. If outdoors: move away from buildings and power lines.<br><br><strong>After:</strong> Expect aftershocks. Check for injuries. Do not use elevators. Do not enter damaged buildings. If gas smell: open windows, leave, call from outside.<br><br><strong>If trapped:</strong> Tap on pipes or walls. Use whistle. Shout only as last resort to conserve air. Do not light matches — gas may be present.</div>
+</details>
+<details class="card">
+  <summary>Flood Safety<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>NEVER walk, swim, or drive through floodwater.</strong> Six inches of fast-moving water can knock you down. One foot can sweep away a car.<br><br>• Move to higher ground immediately<br>• Follow official evacuation alerts<br>• Turn off utilities at main switches<br>• Do not enter flooded buildings — electrical hazards<br>• Stay away from downed power lines<br>• Document damage with photos before cleaning — required for insurance<br><br>Floodwater is contaminated. Wash hands thoroughly after any contact.</div>
+</details>
+<details class="card">
+  <summary>Fire Safety<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Get out immediately.</strong> Do not stop for belongings.<br><br><strong>If smoke:</strong> Stay low — cleaner air near floor. Crawl if necessary.<br><strong>Door test:</strong> Feel with back of hand. If hot, do not open — find another exit.<br><strong>Once outside:</strong> Do not go back in. Call fire services.<br><strong>Clothing fire:</strong> STOP · DROP · ROLL — smother flames by rolling.<br><strong>Burns:</strong> Cool with running cold water for 10-20 minutes. Never use ice, butter, or toothpaste.<br><br>Practice escape routes with your family. Have two ways out of every room.</div>
+</details>
+<details class="card">
+  <summary>CPR — Basic Life Support<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>1. Scene safety first.</strong> Check for dangers before approaching.<br><strong>2. Check responsiveness.</strong> Tap shoulders, shout 'Are you OK?'<br><strong>3. Call emergency services</strong> (112 or local number). Request AED.<br><strong>4. If not breathing normally:</strong> Push hard and fast in center of chest. Rate: 100-120 compressions per minute. Depth: 5-6cm. Allow full chest recoil between compressions.<br><strong>5. If trained:</strong> 30 compressions + 2 rescue breaths. Repeat.<br><strong>6. AED:</strong> Follow voice prompts. Continue CPR between shocks.<br><br>Hands-only CPR (continuous compressions) is effective if not trained.</div>
+</details>
+<details class="card">
+  <summary>Bleeding Control<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Apply firm, direct pressure</strong> with clean cloth or gauze. Hold continuously — do not lift to check.<br>• If bleeding continues through cloth: add more on top, do not remove first layer<br>• Do not remove embedded objects: press firmly around them<br>• Elevate the injured area above heart level if possible<br><br><strong>Tourniquet (life-threatening limb bleeding only):</strong> Apply 5-8cm above wound, not over joint. Tighten until bleeding stops. Note time applied. Do not loosen or remove in the field.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Thermal burns:</strong><br>• Cool immediately: run cold water over burn for 10-20 minutes<br>• Do NOT use: ice, frozen items, butter, oil, cream, toothpaste<br>• Remove: loose jewelry and clothing near burn area<br>• Do NOT remove: clothing stuck to skin<br>• Cover loosely with clean non-stick dressing<br>• Seek emergency care for: burns larger than palm, face/hands/feet/genitals, chemical/electrical burns, inhalation injury<br><br>Do not burst blisters — they protect against infection.</div>
+</details>
+<details class="card">
+  <summary>Choking — Heimlich Maneuver<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Signs:</strong> Cannot speak, breathe, or cough. Universal choking sign: hands to throat.<br><br><strong>Conscious adult/child:</strong><br>1. 5 back blows: firm strikes between shoulder blades<br>2. 5 abdominal thrusts: fist above navel, quick inward-upward thrust<br>3. Alternate until object dislodged or person loses consciousness<br><br><strong>Pregnant or cannot encircle abdomen:</strong> Use chest thrusts instead.<br><strong>Infant (under 1 year):</strong> Never use Heimlich. Use 5 back blows + 5 chest thrusts.<br><strong>If unconscious:</strong> Start CPR. Each time you open airway, check for visible object before giving breaths.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit Checklist<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Water:</strong> 4 liters per person per day, minimum 3-day supply<br><strong>Food:</strong> Non-perishable: canned goods, energy bars, dried fruit<br><strong>First aid kit:</strong> Bandages, antiseptic wipes, pain relievers, prescription medications (7-day supply)<br><strong>Tools:</strong> Flashlight + batteries, whistle, dust mask, work gloves, duct tape, multi-tool<br><strong>Documents:</strong> Copies of ID, insurance, bank info, medical records — in waterproof container<br><strong>Communication:</strong> Battery/hand-crank radio, charged power bank, written contact list<br><strong>Clothing:</strong> Sturdy shoes, warm layers, rain gear<br><strong>Sanitation:</strong> Hand sanitizer, toilet paper, garbage bags, moist wipes<br><strong>Baby/pet supplies if needed</strong></div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>International: 112</strong> (works in most countries worldwide)<br><br><strong>By region:</strong><br>USA / Canada: 911<br>UK: 999<br>Turkey: 112<br>Germany: 110 / 112<br>France: 15 (medical) / 17 (police) / 18 (fire)<br>Japan: 110 (police) / 119 (fire/medical)<br>China: 110 (police) / 119 (fire) / 120 (medical)<br>Australia: 000<br>Brazil: 190 (police) / 192 (medical) / 193 (fire)<br>India: 112<br>Russia: 112<br><br><strong>Save these offline</strong> — internet may be unavailable during disasters.</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Install on Your Device</h2>
+  <p class="install-note">✓ Once installed, opens instantly — works without internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Open in Chrome or Edge</li><li>Click install icon ⊕ in address bar</li><li>Click Install</li></ol>
+    </div>
   </div>
 </div>
-
-<main id="main" class="main-wrap">
-  
-  <section class="lang-section" id="lang-en" lang="en" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Disaster Preparedness Guide</h1>
-      <p class="hero-tagline">Be ready. Stay safe. Help others.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Free</span>
-        <span class="mbadge">🚫 No Ads</span>
-        <span class="mbadge">🔒 No Data Collection</span>
-        <span class="mbadge">📶 Works Offline</span>
-      </div>
-      <p class="hero-about">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. Works without internet on any device. Add it to your home screen and use it anywhere — even in a disaster when networks are down.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">What's Inside</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Earthquake</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Before: Secure heavy furniture; make a family communication plan. During: Drop, Cover, Hold On — stay away from windows. After: Expect aftershocks; don't enter damaged buildings. If trapped: tap on pipes, use whistle, shout only as last resort.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Flood</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Never walk, swim, or drive through floodwater — even shallow fast water is deadly. Move to higher ground immediately. Turn off electricity at main switch. Never return until authorities declare safe.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Fire</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Get out immediately — no belongings. Touch door before opening; if hot, find another exit. Stay low where air is cleaner. If clothing catches fire: Stop, Drop, Roll. Call fire services from outside.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">CPR — Basic Life Support</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Call emergency services. Push hard and fast in center of chest at 100-120/min. Allow full chest recoil between compressions. If trained: 30 compressions + 2 breaths. Follow AED instructions.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Bleeding Control</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Apply firm direct pressure with clean cloth. Don't remove first cloth — add more on top. For life-threatening limb bleeding, apply tourniquet above wound; note time applied.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Burns</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Cool with running cold water for 10-20 minutes. Never use ice, butter, or toothpaste. Remove loose jewelry and clothing. Cover loosely with clean non-stick dressing.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Emergency Kit Checklist</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Water: 4 liters/person/day for 3 days. Non-perishable food. First aid kit and medications. Flashlight and batteries. Battery radio. Whistle. Warm clothing. ID copies. Phone charger and power bank.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary>
-          <div class="card-body">International: 112 | USA/Canada: 911 | UK: 999 | Turkey: 112 | Germany: 112 | France: 15/17/18 | Japan: 119/110 | China: 120/119/110 | Australia: 000 | Brazil: 192/190</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Install on Your Device</h2>
-      <p class="install-note">✓ Once installed, opens instantly — even without internet.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open in Chrome or Edge</li><li>Click Install icon ⊕ in address bar</li><li>Click Install</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ For education only. Always call local emergency services when possible.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-tr" lang="tr" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Afet Hazırlık Rehberi</h1>
-      <p class="hero-tagline">Hazır ol. Güvende kal. Başkalarına yardım et.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 Tamamen Ücretsiz</span>
-        <span class="mbadge">🚫 Reklam Yok</span>
-        <span class="mbadge">🔒 Veri Toplanmaz</span>
-        <span class="mbadge">📶 Çevrimdışı Çalışır</span>
-      </div>
-      <p class="hero-about">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber. İnternetsiz çalışır. Ana ekranınıza ekleyin — ağlar çöktüğünde bile kullanın.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">İçindekiler</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Deprem</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Önce: Ağır mobilyaları sabitle; aile iletişim planı yap. Anında: Çök-Kapan-Tutun — pencerelerden uzak dur. Sonra: Artçılara hazır ol; hasarlı binalara girme. Enkazdaysan: Boruya vur, düdük kullan.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Sel</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Sel suyunda asla yürüme, yüzme veya araç kullanma — sığ akan su bile ölümcüldür. Hemen yüksek bir yere git. Ana sigortayı kapat. Yetkililer izin vermeden geri dönme.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Yangın</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Hemen dışarı çık — eşya toplamak için durma. Kapıyı açmadan önce elle kontrol et; sıcaksa başka çıkış ara. Yerde sürün — hava daha temiz. Üstün alev alırsa: Dur, Yere Düş, Yuvarlan.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">CPR — Temel Yaşam Desteği</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Acil servisleri ara. Göğüs ortasına dakikada 100-120 kez sert bası. Her basıdan sonra göğsün geri gelmesine izin ver. Eğitimliysen: 30 bası + 2 nefes. AED talimatlarını izle.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Kanama Kontrolü</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Temiz bezle sıkıca bası uygula. İlk bezi kaldırma — üzerine ekle. Hayati tehlikede ise turnikeyi yara üstüne uygula; uygulama saatini not et.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Yanık</span><span class="chevron">▾</span></summary>
-          <div class="card-body">10-20 dakika soğuk akan su altında soğut. Buz, tereyağı veya diş macunu kullanma. Mücevherleri çıkar. Temiz, yapışmayan bez ile ört.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Acil Durum Çantası</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Su: kişi başı günlük 4 litre, 3 günlük. Dayanıklı yiyecek. İlk yardım çantası ve ilaçlar. El feneri ve pil. Pilli radyo. Düdük. Sıcak giysi. Kimlik kopyaları. Telefon şarjı ve güç bankası.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Acil Numaralar</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Türkiye: 112 | Uluslararası: 112 | ABD/Kanada: 911 | UK: 999 | Almanya: 112 | Fransa: 15/17/18 | Japonya: 119/110 | Çin: 120/119 | Avustralya: 000</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Cihazınıza Kurun</h2>
-      <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğunda ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ Yalnızca eğitim amaçlıdır. Mümkün olduğunda yerel acil servisleri arayın.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-ar" lang="ar" dir="rtl" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">دليل الاستعداد للكوارث</h1>
-      <p class="hero-tagline">كن مستعداً. ابق آمناً. ساعد الآخرين.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 مجاني 100%</span>
-        <span class="mbadge">🚫 بلا إعلانات</span>
-        <span class="mbadge">🔒 لا جمع بيانات</span>
-        <span class="mbadge">📶 يعمل دون إنترنت</span>
-      </div>
-      <p class="hero-about">دليل شامل دون اتصال للزلازل والفيضانات والحرائق وحالات الطوارئ. أضفه إلى شاشتك الرئيسية.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">المحتويات</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">الزلزال</span><span class="chevron">▾</span></summary>
-          <div class="card-body">قبل: ثبّت الأثاث الثقيل وخطط للتواصل الأسري. أثناء: اسقط واحتمِ وتمسّك — ابتعد عن النوافذ. بعد: توقع هزات ارتدادية؛ لا تدخل المباني المتضررة. إذا علقت: دق على الأنابيب، استخدم صافرة.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">الفيضان</span><span class="chevron">▾</span></summary>
-          <div class="card-body">لا تمشِ أو تسبح أو تقُد في مياه الفيضان — حتى الماء الضحل السريع قاتل. انتقل فوراً إلى مكان مرتفع. أغلق الكهرباء. لا تعد إلا بعد إذن السلطات.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">الحريق</span><span class="chevron">▾</span></summary>
-          <div class="card-body">اخرج فوراً — لا تتوقف للأغراض. افحص الباب قبل الفتح. اقترب من الأرض — الهواء أنظف. إذا اشتعلت ملابسك: توقف، اسقط، تدحرج.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">الإنعاش القلبي</span><span class="chevron">▾</span></summary>
-          <div class="card-body">اتصل بالطوارئ. اضغط بقوة وسرعة في مركز الصدر 100-120 مرة/دقيقة. اترك الصدر يرتد. إذا مدرب: 30 ضغطة + نفسان. اتبع تعليمات AED.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">السيطرة على النزيف</span><span class="chevron">▾</span></summary>
-          <div class="card-body">اضغط مباشرة بقماش نظيف. لا تزيل القماش الأول — أضف فوقه. للنزيف المهدد للحياة استخدم رباطاً ضاغطاً.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">الحروق</span><span class="chevron">▾</span></summary>
-          <div class="card-body">برّد بالماء البارد الجاري 10-20 دقيقة. لا تستخدم الجليد. أزل الحلي. غطِّ بضماد نظيف.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">قائمة حقيبة الطوارئ</span><span class="chevron">▾</span></summary>
-          <div class="card-body">ماء: 4 لتر/شخص/يوم لـ3 أيام. طعام غير سريع التلف. إسعافات أولية وأدوية. مصباح ومصدر طاقة. راديو. صافرة. ملابس دافئة. نسخ من الوثائق.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">أرقام الطوارئ</span><span class="chevron">▾</span></summary>
-          <div class="card-body">الدولي: 112 | السعودية: 911 | مصر: 123 | الإمارات: 999 | المغرب: 15/19 | الأردن: 911</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">ثبّت على جهازك</h2>
-      <p class="install-note">✓ بعد التثبيت يفتح فوراً بدون إنترنت.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ للتوعية فقط. اتصل بخدمات الطوارئ المحلية دائماً.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-es" lang="es" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Guía de Preparación ante Desastres</h1>
-      <p class="hero-tagline">Prepárate. Mantente seguro. Ayuda a otros.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Gratis</span>
-        <span class="mbadge">🚫 Sin Anuncios</span>
-        <span class="mbadge">🔒 Sin Datos</span>
-        <span class="mbadge">📶 Funciona Offline</span>
-      </div>
-      <p class="hero-about">Guía offline completa para terremotos, inundaciones, incendios y emergencias. Añádela a tu pantalla de inicio.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">Contenido</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Terremoto</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Antes: Asegura muebles; plan familiar de comunicación. Durante: Agáchate, Cúbrete, Agárrate — alejado de ventanas. Después: Espera réplicas; no entres a edificios dañados.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Inundación</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Nunca camines o conduzcas en agua de inundación. Ve a terreno elevado inmediatamente. Corta la electricidad. No regreses sin autorización.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Incendio</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Sal inmediatamente. Verifica la puerta antes de abrir. Mantente bajo. Si tu ropa arde: Para, Tírate, Rueda.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">RCP</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Llama al 112. Comprime el centro del pecho 100-120/min. Si entrenado: 30 compresiones + 2 respiraciones. Sigue el DEA.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Hemorragia</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Presiona con tela limpia. No retires la primera tela. Para sangrado grave en extremidades, aplica torniquete.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Quemaduras</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Agua fría corriente 10-20 minutos. Sin hielo. Retira joyería. Cubre con venda limpia.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Kit de Emergencia</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Agua 4L/persona/día 3 días. Comida no perecedera. Botiquín. Linterna. Radio. Silbato. Ropa abrigada. Copias de documentos.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Números de Emergencia</span><span class="chevron">▾</span></summary>
-          <div class="card-body">España: 112 | México: 911 | Argentina: 911 | Colombia: 123 | Chile: 131/132 | Internacional: 112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Instala en tu Dispositivo</h2>
-      <p class="install-note">✓ Una vez instalada, se abre sin internet.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Abre en Chrome</li><li>Menú ⋮ → Añadir a pantalla de inicio</li><li>Añadir</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Abre en Safari</li><li>Botón Compartir ↑</li><li>Añadir a pantalla de inicio</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Abre en Chrome o Edge</li><li>Icono ⊕ en la barra</li><li>Instalar</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ Solo educativo. Llama siempre a los servicios de emergencia locales.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-pt" lang="pt" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Guia de Preparação para Desastres</h1>
-      <p class="hero-tagline">Esteja pronto. Fique seguro. Ajude os outros.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Gratuito</span>
-        <span class="mbadge">🚫 Sem Anúncios</span>
-        <span class="mbadge">🔒 Sem Dados</span>
-        <span class="mbadge">📶 Funciona Offline</span>
-      </div>
-      <p class="hero-about">Guia offline completo para terremotos, enchentes, incêndios e emergências. Adicione à sua tela inicial.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">Conteúdo</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Terremoto</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Antes: Prenda móveis; plano familiar. Durante: Abaixe, Cubra, Segure — longe de janelas. Depois: Espere réplicas; não entre em edifícios danificados.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Enchente</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Nunca ande ou dirija em água de enchente. Vá para terreno elevado. Desligue a eletricidade. Não volte sem autorização.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Incêndio</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Saia imediatamente. Verifique a porta. Fique baixo. Se a roupa pegar fogo: Pare, Deite, Role.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">RCP</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Ligue 192. Comprima o centro do peito 100-120/min. Se treinado: 30 compressões + 2 respirações. Siga o DEA.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Sangramento</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Pressione com pano limpo. Não remova o primeiro. Para sangramento grave, aplique torniquete.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Queimaduras</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Água fria corrente 10-20 min. Sem gelo. Remova joias. Cubra com curativo limpo.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Kit de Emergência</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Água 4L/pessoa/dia 3 dias. Alimentos. Kit primeiros socorros. Lanterna. Rádio. Apito. Roupas. Documentos.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Números de Emergência</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Brasil: 192/193/190 | Portugal: 112 | Internacional: 112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Instale no Seu Dispositivo</h2>
-      <p class="install-note">✓ Após instalar, abre sem internet.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Abra no Chrome</li><li>Menu ⋮ → Adicionar à tela inicial</li><li>Adicionar</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Abra no Safari</li><li>Botão Compartilhar ↑</li><li>Adicionar à tela inicial</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Abra no Chrome ou Edge</li><li>Ícone ⊕ na barra</li><li>Instalar</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ Apenas educativo. Ligue sempre para os serviços de emergência locais.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-ru" lang="ru" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Руководство по готовности к бедствиям</h1>
-      <p class="hero-tagline">Будьте готовы. Оставайтесь в безопасности. Помогайте другим.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Бесплатно</span>
-        <span class="mbadge">🚫 Без рекламы</span>
-        <span class="mbadge">🔒 Без данных</span>
-        <span class="mbadge">📶 Работает офлайн</span>
-      </div>
-      <p class="hero-about">Полное офлайн-руководство по землетрясениям, наводнениям, пожарам и ЧС. Добавьте на главный экран.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">Содержание</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Землетрясение</span><span class="chevron">▾</span></summary>
-          <div class="card-body">До: Закрепите мебель; план связи. Во время: Упасть, Укрыться, Держаться — вдали от окон. После: Ждите афтершоков; не входите в повреждённые здания.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Наводнение</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Никогда не ходите по паводковой воде. Немедленно идите на возвышенность. Отключите электричество. Не возвращайтесь без разрешения.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Пожар</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Немедленно выходите. Проверьте дверь. Держитесь низко. Одежда горит: Стой, Падай, Катись.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">СЛР</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Звоните 112. Нажимайте центр груди 100-120/мин. При обучении: 30 нажатий + 2 вдоха. Следуйте AED.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Кровотечение</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Давите чистой тканью. Не убирайте первую. При сильном — жгут.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Ожоги</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Холодная вода 10-20 мин. Без льда. Снимите украшения. Чистая повязка.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Тревожный чемодан</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Вода 4л/чел/день 3 дня. Еда. Аптечка. Фонарь. Радио. Свисток. Одежда. Документы.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Экстренные номера</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Россия: 112 | Международный: 112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Установите на устройство</h2>
-      <p class="install-note">✓ После установки открывается без интернета.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Откройте в Chrome</li><li>Меню ⋮ → На главный экран</li><li>Добавить</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Откройте в Safari</li><li>Кнопка «Поделиться» ↑</li><li>На экран «Домой»</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Откройте в Chrome или Edge</li><li>Значок ⊕ в адресной строке</li><li>Установить</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ Только в образовательных целях. Звоните в местные экстренные службы.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-zh" lang="zh" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">灾难准备指南</h1>
-      <p class="hero-tagline">做好准备。保持安全。帮助他人。</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100%免费</span>
-        <span class="mbadge">🚫 无广告</span>
-        <span class="mbadge">🔒 不收数据</span>
-        <span class="mbadge">📶 离线可用</span>
-      </div>
-      <p class="hero-about">地震、洪水、火灾和紧急情况的全面离线指南。添加到主屏幕，随时使用。</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">内容</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">地震</span><span class="chevron">▾</span></summary>
-          <div class="card-body">前：固定重家具；制定家庭联络计划。中：趴下、掩护、抓牢——远离窗户。后：预期余震；不进入受损建筑。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">洪水</span><span class="chevron">▾</span></summary>
-          <div class="card-body">切勿在洪水中行走或驾车。立即转移到高处。关闭电源。未获授权不要返回。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">火灾</span><span class="chevron">▾</span></summary>
-          <div class="card-body">立即撤离。检查门。保持低姿。衣服着火：停止、倒地、翻滚。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">CPR</span><span class="chevron">▾</span></summary>
-          <div class="card-body">拨打120。按压胸部中央100-120次/分。若受训：30次按压+2次呼吸。遵照AED。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">止血</span><span class="chevron">▾</span></summary>
-          <div class="card-body">用干净布直接按压。不移除第一块布。严重时用止血带。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">烧伤</span><span class="chevron">▾</span></summary>
-          <div class="card-body">冷水冲洗10-20分钟。勿用冰。摘除首饰。干净敷料覆盖。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">应急包</span><span class="chevron">▾</span></summary>
-          <div class="card-body">水4升/人/天3天。食物。急救包。手电筒。收音机。哨子。衣物。证件。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">紧急电话</span><span class="chevron">▾</span></summary>
-          <div class="card-body">中国：120/119/110 | 国际：112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">安装到您的设备</h2>
-      <p class="install-note">✓ 安装后无网络即可打开。</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>在Chrome中打开</li><li>菜单⋮ → 添加到主屏幕</li><li>添加</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>在Safari中打开</li><li>点击分享按钮↑</li><li>添加到主屏幕</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>在Chrome或Edge中打开</li><li>地址栏中的⊕图标</li><li>安装</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ 仅供教育。请始终致电当地紧急服务。</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-de" lang="de" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Katastrophenschutz-Leitfaden</h1>
-      <p class="hero-tagline">Sei vorbereitet. Bleib sicher. Hilf anderen.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Kostenlos</span>
-        <span class="mbadge">🚫 Keine Werbung</span>
-        <span class="mbadge">🔒 Keine Daten</span>
-        <span class="mbadge">📶 Offline</span>
-      </div>
-      <p class="hero-about">Umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle. Zum Startbildschirm hinzufügen.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">Inhalt</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Erdbeben</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Vorher: Möbel sichern; Familienplan. Während: Hinlegen, Schützen, Festhalten — weg von Fenstern. Nachher: Nachbeben erwarten; beschädigte Gebäude meiden.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Überschwemmung</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Nie durch Hochwasser laufen oder fahren. Sofort auf höheres Gelände. Strom abschalten. Nicht ohne Erlaubnis zurückkehren.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Brand</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Sofort raus. Tür prüfen. Niedrig bleiben. Kleidung brennt: Stopp, Hinlegen, Rollen.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">HLW</span><span class="chevron">▾</span></summary>
-          <div class="card-body">112 anrufen. Mitte der Brust 100-120/min drücken. Bei Ausbildung: 30 + 2. AED folgen.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Blutung</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Mit sauberem Tuch drücken. Erstes Tuch nicht entfernen. Bei lebensbedrohlicher Blutung Tourniquet.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Verbrennung</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Kaltes Wasser 10-20 Min. Kein Eis. Schmuck entfernen. Sauberer Verband.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Notfallkoffer</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Wasser 4L/Person/Tag 3 Tage. Lebensmittel. Erste-Hilfe. Taschenlampe. Radio. Pfeife. Kleidung. Dokumente.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Notrufnummern</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Deutschland: 110/112 | Österreich: 112 | Schweiz: 117/118 | International: 112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Auf Gerät installieren</h2>
-      <p class="install-note">✓ Nach der Installation ohne Internet nutzbar.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>In Chrome öffnen</li><li>Menü ⋮ → Zum Startbildschirm</li><li>Hinzufügen</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>In Safari öffnen</li><li>Teilen-Schaltfläche ↑</li><li>Zum Startbildschirm</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>In Chrome oder Edge öffnen</li><li>Symbol ⊕ in der Adressleiste</li><li>Installieren</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ Nur zu Bildungszwecken. Rufen Sie immer lokale Notfalldienste an.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-fr" lang="fr" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">Guide de Préparation aux Catastrophes</h1>
-      <p class="hero-tagline">Soyez prêt. Restez en sécurité. Aidez les autres.</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100% Gratuit</span>
-        <span class="mbadge">🚫 Sans Publicité</span>
-        <span class="mbadge">🔒 Sans Données</span>
-        <span class="mbadge">📶 Hors Ligne</span>
-      </div>
-      <p class="hero-about">Guide hors ligne complet pour séismes, inondations, incendies et urgences. Ajoutez-le à votre écran d'accueil.</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">Contenu</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Séisme</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Avant: Sécurisez meubles; plan familial. Pendant: Baissez, Couvrez, Tenez — loin des fenêtres. Après: Répliques possibles; évitez bâtiments endommagés.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Inondation</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Ne jamais marcher dans les eaux de crue. Rejoignez un terrain élevé. Coupez l'électricité. Ne revenez pas sans autorisation.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Incendie</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Sortez immédiatement. Vérifiez la porte. Restez bas. Vêtements en feu: Arrêtez, Jetez-vous, Roulez.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">RCP</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Appelez le 15. Comprimez centre du thorax 100-120/min. Si formé: 30+2. Suivez le DEA.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Hémorragie</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Comprimez avec tissu propre. Ne retirez pas le premier. Tourniquet si nécessaire.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Brûlures</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Eau froide 10-20 min. Pas de glace. Retirez bijoux. Pansement propre.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Kit d'Urgence</span><span class="chevron">▾</span></summary>
-          <div class="card-body">Eau 4L/personne/jour 3 jours. Nourriture. Trousse. Lampe. Radio. Sifflet. Vêtements. Documents.</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">Numéros d'Urgence</span><span class="chevron">▾</span></summary>
-          <div class="card-body">France: 15/17/18 | Belgique: 112 | Suisse: 144/117 | International: 112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">Installer sur votre Appareil</h2>
-      <p class="install-note">✓ Après installation, s'ouvre sans internet.</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Ouvrir dans Chrome</li><li>Menu ⋮ → Ajouter à l'écran d'accueil</li><li>Ajouter</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Ouvrir dans Safari</li><li>Bouton Partager ↑</li><li>Ajouter à l'écran d'accueil</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Ouvrir dans Chrome ou Edge</li><li>Icône ⊕ dans la barre</li><li>Installer</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ À des fins éducatives uniquement. Appelez toujours les secours locaux.</p>
-    </section>
-
-  </section>
-  <section class="lang-section" id="lang-ja" lang="ja" dir="ltr" hidden>
-
-    <header class="page-hero">
-      <h1 class="hero-title">災害対策ガイド</h1>
-      <p class="hero-tagline">備えよう。安全でいよう。他者を助けよう。</p>
-      <div class="manifesto-badges">
-        <span class="mbadge">💚 100%無料</span>
-        <span class="mbadge">🚫 広告なし</span>
-        <span class="mbadge">🔒 データ収集なし</span>
-        <span class="mbadge">📶 オフライン動作</span>
-      </div>
-      <p class="hero-about">地震・洪水・火災・緊急事態の総合オフラインガイド。ホーム画面に追加して使用。</p>
-    </header>
-
-    <section class="cards-section">
-      <h2 class="section-h">コンテンツ</h2>
-      <div class="cards-grid">
-        <details class="card">
-          <summary class="card-head"><span class="card-title">地震</span><span class="chevron">▾</span></summary>
-          <div class="card-body">前：重い家具を固定；家族の連絡計画。中：身を低く、掩護、つかまる——窓から離れる。後：余震に備える；損傷した建物に入らない。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">洪水</span><span class="chevron">▾</span></summary>
-          <div class="card-body">洪水の中を歩いたり運転したりしない。すぐに高台へ。電源を切る。許可なく戻らない。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">火災</span><span class="chevron">▾</span></summary>
-          <div class="card-body">即座に退避。ドアを確認。低い姿勢。服が燃えたら：止まれ、倒れろ、転がれ。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">心肺蘇生</span><span class="chevron">▾</span></summary>
-          <div class="card-body">119に電話。胸の中央を100-120回/分圧迫。訓練済みなら30回+2回。AED指示に従う。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">止血</span><span class="chevron">▾</span></summary>
-          <div class="card-body">清潔な布で直接圧迫。最初の布を取り除かない。重篤な出血には止血帯。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">熱傷</span><span class="chevron">▾</span></summary>
-          <div class="card-body">冷水で10-20分冷却。氷は使わない。装飾品を外す。清潔な包帯で覆う。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">非常持出袋</span><span class="chevron">▾</span></summary>
-          <div class="card-body">水4リットル/人/日×3日。食料。救急箱。懐中電灯。ラジオ。笛。衣類。書類。</div>
-        </details>
-        <details class="card">
-          <summary class="card-head"><span class="card-title">緊急連絡先</span><span class="chevron">▾</span></summary>
-          <div class="card-body">日本：119/110 | 国際：112</div>
-        </details></div>
-    </section>
-
-    
-    <section class="install-section">
-      <h2 class="section-h">デバイスにインストール</h2>
-      <p class="install-note">✓ インストール後はオフラインで即座に開きます。</p>
-      <div class="install-grid">
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#3DDC84"/>
-              <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-              <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="6.5" r="1" fill="white"/>
-              <circle cx="16" cy="6.5" r="1" fill="white"/>
-            </svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Chromeで開く</li><li>メニュー⋮ → ホーム画面に追加</li><li>追加</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#000"/>
-              <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-              <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Safariで開く</li><li>共有ボタン↑をタップ</li><li>ホーム画面に追加</li></ol>
-        </div>
-
-        <div class="install-card">
-          <div class="install-platform-icon">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#0078D4"/>
-              <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-              <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>ChromeかEdgeで開く</li><li>アドレスバーの⊕アイコン</li><li>インストール</li></ol>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <p class="disclaimer">⚠ 教育目的のみ。常に地元の緊急サービスに連絡してください。</p>
-    </section>
-
-  </section>
-</main>
-
-<footer class="site-footer">
-  <p class="footer-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever.</p>
-  <div class="footer-links">
-    <a class="footer-link gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-      GitHub
-    </a>
-    <a class="footer-link li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      LinkedIn
-    </a>
-    <a class="footer-link x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      X
-    </a>
-    <a class="footer-link star" href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-      Star
-    </a>
-    <a class="footer-link suggest" href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Suggest
-    </a>
+  <p class="disclaimer">⚠ For education only. Always call local emergency services when possible.</p>
+</div>
+<div class="ls" id="l-tr" data-dir="ltr" data-title="Afet Hazırlık Rehberi">
+  <div class="hero">
+    <h1 class="hero-title">Afet Hazırlık Rehberi</h1>
+    <p class="hero-sub">Hazır ol. Güvende kal. Başkalarına yardım et.</p>
+    <div class="badges"><span class="badge">Tamamen Ücretsiz</span><span class="badge">Reklam Yok</span><span class="badge">Takip Yok</span><span class="badge">Çevrimdışı</span><span class="badge">10 Dil</span><span class="badge">PWA</span></div>
+    <p class="hero-about">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber. İnternetsiz çalışır. Acil erişim için ana ekranınıza ekleyin.</p>
   </div>
-  <p class="privacy-note">No ads · No tracking · No data collection · MIT License · <a href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">Live site</a></p>
-</footer>
+  <p class="sec-title">Konular</p>
+  <div class="cards"><details class="card">
+  <summary>Deprem — Öncesi, Anı, Sonrası<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Öncesi:</strong> Ağır mobilyaları duvara sabitle. Tahliye güzergahlarını öğren. Yılda iki kez tatbikat yap.<br><br><strong>Anında:</strong> YER'e çök. Sağlam bir masanın altına KAPIN. Sarsıntı bitene kadar TUTUN. Pencerelerden uzak dur. Dışarıdaysan binaları ve elektrik tellerini terk et.<br><br><strong>Sonrası:</strong> Artçılara hazır ol. Yaralıları kontrol et. Asansör kullanma. Hasarlı binaya girme.<br><br><strong>Enkazdaysan:</strong> Boruya veya duvara vur. Düdük kullan. Bağırmayı son çare yap — hava tüketimini azalt.</div>
+</details>
+<details class="card">
+  <summary>Sel Güvenliği<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Sel suyunda asla yürüme, yüzme veya araç kullanma.</strong> 15 cm akan su seni düşürebilir.<br><br>• Hemen yüksek bir yere çık<br>• Resmi tahliye uyarılarını izle<br>• Ana sigortayı kapat<br>• Su basmış binaya girme — elektrik tehlikesi<br>• Sel suyu kirlenmiştir — temastan sonra elleri yıka</div>
+</details>
+<details class="card">
+  <summary>Yangın Güvenliği<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Hemen dışarı çık.</strong> Eşya toplamak için durma.<br><br>• Duman varsa yere yakın kal, gerekirse sürün<br>• Kapı sıcaksa açma — başka çıkış ara<br>• Dışarı çıkınca içeri dönme<br>• Üstün alev alırsa: DUR · YER · YUVARLAN<br>• Yanık: 10-20 dakika soğuk akan su. Buz, yağ veya diş macunu kullanma</div>
+</details>
+<details class="card">
+  <summary>CPR — Temel Yaşam Desteği<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>1.</strong> Güvenlik kontrolü<br><strong>2.</strong> Yanıt kontrolü: 'İyi misiniz?'<br><strong>3.</strong> Acil servisi ara (112)<br><strong>4.</strong> Normal nefes yoksa: Göğüs ortasına sert ve hızlı bası uygula. Dakikada 100-120 kez. Derinlik 5-6 cm. Her basıdan sonra göğsün geri gelmesine izin ver.<br><strong>5.</strong> Eğitimliysen: 30 bası + 2 kurtarıcı nefes<br><strong>6.</strong> AED gelince sesli talimatları izle</div>
+</details>
+<details class="card">
+  <summary>Kanama Kontrolü<span class="arrow">▾</span></summary>
+  <div class="card-body">Temiz bez/gazlı bezle doğrudan ve sürekli bası uygula. İlk bezi kaldırma — üzerine ekle.<br><br>Saplanmış cismi çıkarma: etrafına bası uygula.<br><br><strong>Turnike (hayati tehlikeli kol/bacak kanaması):</strong> Yaranın 5-8 cm üstüne uygula. Kanama durana kadar sık. Uygulama saatini not et. Tarlada gevşetme veya çıkarma.</div>
+</details>
+<details class="card">
+  <summary>Yanık<span class="arrow">▾</span></summary>
+  <div class="card-body">Isı kaynağından uzaklaştır. Hemen 10-20 dakika soğuk akan su altında soğut. Buz, tereyağı, krem veya diş macunu kullanma. Mücevher ve giysileri çıkar. Temiz, yapışmayan bez ile ört. Kabarcıkları patlatma.</div>
+</details>
+<details class="card">
+  <summary>Boğulma — Heimlich<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>İşaretler:</strong> Konuşamıyor, nefes alamıyor, öksüremiyor.<br><br><strong>Yetişkin/çocuk:</strong><br>1. 5 sırt vuruşu<br>2. 5 karın basısı<br>3. Nesne çıkana veya bilincini kaybedene kadar tekrar<br><br><strong>Bebek:</strong> Heimlich yapma. 5 sırt vuruşu + 5 göğüs basısı.</div>
+</details>
+<details class="card">
+  <summary>Acil Çanta<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Su:</strong> Kişi başı günlük 4 L, 3 günlük<br><strong>Yiyecek:</strong> Konserve, enerji barı<br><strong>İlk yardım:</strong> Sargı, antiseptik, ağrı kesici, reçeteli ilaçlar<br><strong>Araçlar:</strong> El feneri, düdük, toz maskesi, iş eldiveni<br><strong>Belgeler:</strong> Su geçirmez kimlik, sigorta kopyaları<br><strong>İletişim:</strong> Pilli radyo, şarjlı güç bankası, yazılı telefon listesi</div>
+</details>
+<details class="card">
+  <summary>Acil Numaralar<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Türkiye: 112</strong><br>Uluslararası: 112<br>ABD/Kanada: 911<br>UK: 999<br>Almanya: 110/112<br>Fransa: 15/17/18<br>Japonya: 110/119<br>Çin: 110/119/120<br><br><strong>Bu numaraları çevrimdışı kaydet</strong> — afet sırasında internet olmayabilir.</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Cihazınıza Kurun</h2>
+  <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle'ye dokunun</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğundaki ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Yalnızca eğitim amaçlıdır. Mümkün olduğunda yerel acil servisleri arayın.</p>
+</div>
+<div class="ls" id="l-ar" data-dir="rtl" data-title="دليل الاستعداد للكوارث">
+  <div class="hero">
+    <h1 class="hero-title">دليل الاستعداد للكوارث</h1>
+    <p class="hero-sub">كن مستعداً. ابق آمناً.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">دليل شامل دون اتصال للزلازل والفيضانات والحرائق وحالات الطوارئ. يعمل دون إنترنت.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">الدولي: 112 | السعودية: 911 | مصر: 123 | الإمارات: 999</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">ثبّت على جهازك</h2>
+  <p class="install-note">✓ يفتح فوراً بدون إنترنت بعد التثبيت.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-es" data-dir="ltr" data-title="Guía de Preparación ante Desastres">
+  <div class="hero">
+    <h1 class="hero-title">Guía de Preparación ante Desastres</h1>
+    <p class="hero-sub">Prepárate. Mantente seguro.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Guía offline completa para terremotos, inundaciones, incendios y emergencias. Funciona sin internet.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">España: 112 | México: 911 | Argentina: 911 | Colombia: 123 | Internacional: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Instala en tu Dispositivo</h2>
+  <p class="install-note">✓ Una vez instalada, se abre sin internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abre en Chrome</li><li>Menú ⋮ → Añadir a pantalla de inicio</li><li>Añadir</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abre en Safari</li><li>Botón Compartir ↑</li><li>Añadir a pantalla de inicio</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abre en Chrome o Edge</li><li>Icono ⊕ en la barra</li><li>Instalar</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-pt" data-dir="ltr" data-title="Guia de Preparação para Desastres">
+  <div class="hero">
+    <h1 class="hero-title">Guia de Preparação para Desastres</h1>
+    <p class="hero-sub">Esteja pronto. Fique seguro.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Guia offline completo para terremotos, enchentes, incêndios e emergências. Funciona sem internet.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Brasil: 192/193/190 | Portugal: 112 | Internacional: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Instale no Seu Dispositivo</h2>
+  <p class="install-note">✓ Após instalar, abre sem internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abra no Chrome</li><li>Menu ⋮ → Adicionar à tela inicial</li><li>Adicionar</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abra no Safari</li><li>Botão Compartilhar ↑</li><li>Adicionar à tela inicial</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abra no Chrome ou Edge</li><li>Ícone ⊕ na barra</li><li>Instalar</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-ru" data-dir="ltr" data-title="Руководство по готовности к бедствиям">
+  <div class="hero">
+    <h1 class="hero-title">Руководство по готовности к бедствиям</h1>
+    <p class="hero-sub">Будьте готовы. Оставайтесь в безопасности.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Комплексное офлайн-руководство по землетрясениям, наводнениям, пожарам и ЧС. Работает без интернета.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Россия: 112 | Международный: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Установите на устройство</h2>
+  <p class="install-note">✓ После установки открывается без интернета.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Откройте в Chrome</li><li>Меню ⋮ → На главный экран</li><li>Добавить</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Откройте в Safari</li><li>Кнопка «Поделиться» ↑</li><li>На экран «Домой»</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Откройте в Chrome или Edge</li><li>Значок ⊕ в адресной строке</li><li>Установить</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-zh" data-dir="ltr" data-title="灾难准备指南">
+  <div class="hero">
+    <h1 class="hero-title">灾难准备指南</h1>
+    <p class="hero-sub">做好准备。保持安全。</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">地震、洪水、火灾和紧急情况的全面离线指南。无需网络。</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">中国: 110/119/120 | 国际: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">安装到您的设备</h2>
+  <p class="install-note">✓ 安装后无网络即可打开。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>在Chrome中打开</li><li>菜单⋮ → 添加到主屏幕</li><li>添加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>在Safari中打开</li><li>点击分享按钮↑</li><li>添加到主屏幕</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>在Chrome或Edge中打开</li><li>地址栏中的⊕图标</li><li>安装</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-de" data-dir="ltr" data-title="Katastrophenschutz-Leitfaden">
+  <div class="hero">
+    <h1 class="hero-title">Katastrophenschutz-Leitfaden</h1>
+    <p class="hero-sub">Sei vorbereitet. Bleib sicher.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle. Funktioniert offline.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Deutschland: 110/112 | Österreich: 112 | Schweiz: 117/118 | International: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Auf Gerät installieren</h2>
+  <p class="install-note">✓ Nach der Installation ohne Internet nutzbar.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>In Chrome öffnen</li><li>Menü ⋮ → Zum Startbildschirm</li><li>Hinzufügen</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>In Safari öffnen</li><li>Teilen-Schaltfläche ↑</li><li>Zum Startbildschirm</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>In Chrome oder Edge öffnen</li><li>Symbol ⊕ in der Adressleiste</li><li>Installieren</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-fr" data-dir="ltr" data-title="Guide de Préparation aux Catastrophes">
+  <div class="hero">
+    <h1 class="hero-title">Guide de Préparation aux Catastrophes</h1>
+    <p class="hero-sub">Soyez prêt. Restez en sécurité.</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Guide hors ligne complet pour séismes, inondations, incendies et urgences. Fonctionne hors ligne.</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">France: 15/17/18 | Belgique: 112 | Suisse: 144/117 | International: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Installer sur votre Appareil</h2>
+  <p class="install-note">✓ Après installation, s'ouvre sans internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Ouvrir dans Chrome</li><li>Menu ⋮ → Ajouter à l'écran d'accueil</li><li>Ajouter</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Ouvrir dans Safari</li><li>Bouton Partager ↑</li><li>Ajouter à l'écran d'accueil</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Ouvrir dans Chrome ou Edge</li><li>Icône ⊕ dans la barre</li><li>Installer</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
+<div class="ls" id="l-ja" data-dir="ltr" data-title="災害対策ガイド">
+  <div class="hero">
+    <h1 class="hero-title">災害対策ガイド</h1>
+    <p class="hero-sub">備えよう。安全でいよう。</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">地震・洪水・火災・緊急事態の総合オフラインガイド。インターネット不要。</p>
+  </div>
+  <p class="sec-title">Topics</p>
+  <div class="cards"><details class="card">
+  <summary>Earthquake<span class="arrow">▾</span></summary>
+  <div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</details>
+<details class="card">
+  <summary>Flood<span class="arrow">▾</span></summary>
+  <div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</details>
+<details class="card">
+  <summary>Fire<span class="arrow">▾</span></summary>
+  <div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</details>
+<details class="card">
+  <summary>CPR<span class="arrow">▾</span></summary>
+  <div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</details>
+<details class="card">
+  <summary>Bleeding<span class="arrow">▾</span></summary>
+  <div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</details>
+<details class="card">
+  <summary>Burns<span class="arrow">▾</span></summary>
+  <div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</details>
+<details class="card">
+  <summary>Emergency Kit<span class="arrow">▾</span></summary>
+  <div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">日本: 110/119 | 国際: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">デバイスにインストール</h2>
+  <p class="install-note">✓ インストール後はオフラインで即座に開きます。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chromeで開く</li><li>メニュー⋮ → ホーム画面に追加</li><li>追加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safariで開く</li><li>共有ボタン↑をタップ</li><li>ホーム画面に追加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>ChromeかEdgeで開く</li><li>アドレスバーの⊕アイコン</li><li>インストール</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ For education only. Call local emergency services.</p>
+</div>
 
+</div>
+<footer class="foot">
+  <div class="foot-wrap">
+    <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever</p>
+    <div class="foot-links">
+      <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-gh"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="fl fl-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+      <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener" class="fl fl-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide" target="_blank" rel="noopener" class="fl fl-star"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> Star</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-sug"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Suggest</a>
+    </div>
+    <p class="foot-note">No ads · No tracking · No data collection · MIT License · <a href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">Live site</a></p>
+  </div>
+</footer>
 <script>
 (function(){
-  "use strict";
-  var SUPPORTED = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
-  var NAV_TITLES = {"en": "Disaster Preparedness Guide", "tr": "Afet Hazırlık Rehberi", "ar": "دليل الاستعداد للكوارث", "es": "Guía de Preparación ante Desastres", "pt": "Guia de Preparação para Desastres", "ru": "Руководство по готовности к бедствиям", "zh": "灾难准备指南", "de": "Katastrophenschutz-Leitfaden", "fr": "Guide de Préparation aux Catastrophes", "ja": "災害対策ガイド"};
-
-  function activate(code){
-    if(!SUPPORTED.includes(code)) code = "en";
-    // Tüm bölümleri gizle
-    document.querySelectorAll(".lang-section").forEach(function(el){
-      el.hidden = true;
-      el.classList.remove("visible");
-    });
-    // Aktif bölümü göster
-    var sec = document.getElementById("lang-" + code);
-    if(sec){
-      sec.hidden = false;
-      sec.classList.add("visible");
-    }
-    // Butonları güncelle
-    document.querySelectorAll(".lang-btn").forEach(function(btn){
-      btn.classList.toggle("active", btn.dataset.lang === code);
-    });
-    // Sayfa yönü
-    document.documentElement.lang = code;
-    var dir = sec ? sec.getAttribute("dir") : "ltr";
-    document.documentElement.dir = dir;
-    // Nav başlığı
-    var navTitle = document.getElementById("nav-title");
-    if(navTitle) navTitle.textContent = NAV_TITLES[code] || "Disaster Guide";
-    // Kaydet
-    try{ localStorage.setItem("dg6-lang", code); } catch(e){}
+  var btns=document.querySelectorAll('.lb');
+  var secs=document.querySelectorAll('.ls');
+  var LANGS=[["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"]];
+  var KEY='disaster-guide-lng';
+  function show(code){
+    secs.forEach(function(s){s.classList.remove('show')});
+    btns.forEach(function(b){b.classList.remove('on')});
+    var s=document.getElementById('l-'+code);
+    var b=document.querySelector('.lb[data-lang="'+code+'"]');
+    if(s){s.classList.add('show');document.documentElement.lang=code;document.documentElement.dir=s.dataset.dir||'ltr';}
+    if(b)b.classList.add('on');
+    var nt=document.getElementById('nav-t');
+    if(nt)nt.textContent=s?s.dataset.title:'';
+    try{localStorage.setItem(KEY,code);}catch(e){}
   }
-
-  // Butonlara event listener
-  document.querySelectorAll(".lang-btn").forEach(function(btn){
-    btn.addEventListener("click", function(){ activate(btn.dataset.lang); });
-  });
-
-  // İlk dil tespiti
-  var saved = null;
-  try{ saved = localStorage.getItem("dg6-lang"); } catch(e){}
-  var browser = (navigator.language || "en").split("-")[0];
-  var init = SUPPORTED.includes(saved) ? saved
-           : SUPPORTED.includes(browser) ? browser
-           : "en";
-  activate(init);
-
-  // PWA install
-  var deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  // Service Worker
-  if("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(){});
-    });
-  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.lang);});});
+  var sv=null;try{sv=localStorage.getItem(KEY);}catch(e){}
+  var br=(navigator.language||'en').split('-')[0];
+  show(LANGS.indexOf(sv)>-1?sv:LANGS.indexOf(br)>-1?br:'en');
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
 })();
 </script>
 </body>
