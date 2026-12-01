@@ -1,15 +1,15 @@
-# ⚠ Disaster Preparedness Guide
+#  Disaster Preparedness Guide
 
 > **Free · Offline · 10 Languages · No Ads · No Tracking · PWA**
 
 A comprehensive offline disaster preparedness and first-aid guide.
 Works on any device without internet. Add it to your home screen.
 
-## 🌐 Live Site
+##  Live Site
 
 **[mustafa-soylu-full-stack-developer.github.io/disaster-guide](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/)**
 
-## 📱 Install on Your Device
+##  Install on Your Device
 
 ### Android
 1. Open in **Chrome**
@@ -28,22 +28,22 @@ Works on any device without internet. Add it to your home screen.
 
 > Once installed, opens instantly — even without internet.
 
-## 🌍 Supported Languages
+##  Supported Languages
 
 | Language | Code |
 |----------|------|
-| 🇬🇧 English | `en` |
-| 🇹🇷 Türkçe | `tr` |
-| 🇸🇦 العربية | `ar` |
-| 🇪🇸 Español | `es` |
-| 🇧🇷 Português | `pt` |
-| 🇷🇺 Русский | `ru` |
-| 🇨🇳 中文 | `zh` |
-| 🇩🇪 Deutsch | `de` |
-| 🇫🇷 Français | `fr` |
-| 🇯🇵 日本語 | `ja` |
+|  English | `en` |
+|  Türkçe | `tr` |
+|  العربية | `ar` |
+|  Español | `es` |
+|  Português | `pt` |
+|  Русский | `ru` |
+|   | `zh` |
+|  Deutsch | `de` |
+|  Français | `fr` |
+|   | `ja` |
 
-## 📋 Content
+##  Content
 
 - Earthquake (before, during, after, if trapped)
 - Flood safety
@@ -54,17 +54,17 @@ Works on any device without internet. Add it to your home screen.
 - Emergency kit checklist
 - Emergency numbers by country
 
-## ✨ Features
+##  Features
 
-- ✅ **100% Free** — no subscriptions, no premium
-- ✅ **No Ads** — ever
-- ✅ **No Data Collection** — nothing is tracked or stored on servers
-- ✅ **Works Offline** — PWA with Service Worker
-- ✅ **10 Languages** — auto-detects browser language
-- ✅ **Install to Home Screen** — Android, iOS, PC
-- ✅ **OLED-friendly** — pure black background
+-  **100% Free** — no subscriptions, no premium
+-  **No Ads** — ever
+-  **No Data Collection** — nothing is tracked or stored on servers
+-  **Works Offline** — PWA with Service Worker
+-  **10 Languages** — auto-detects browser language
+-  **Install to Home Screen** — Android, iOS, PC
+-  **OLED-friendly** — pure black background
 
-## 👤 Developer
+##  Developer
 
 **Mustafa SOYLU**
 [![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?style=flat&logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
@@ -73,3 +73,19 @@ Works on any device without internet. Add it to your home screen.
 
 > Technology should serve people, not exploit them.
 > Built for humanity. Free forever.
+
+## Contribute
+
+This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+
+**How it works:**
+
+1. Open a contribution proposal via GitHub Issues:
+   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/disaster-guide/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
+2. Describe your idea clearly — what, why, and how
+3. We review and respond
+4. If approved, you can open a pull request
+
+All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+
+> This project is built for humanity. Quality and accuracy matter more than speed.
