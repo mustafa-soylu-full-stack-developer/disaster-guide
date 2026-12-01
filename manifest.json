@@ -1,7 +1,7 @@
 {
   "name": "Disaster Preparedness Guide",
-  "short_name": "Disaster Guide",
-  "description": "Free offline disaster guide. 10 languages. No ads.",
+  "short_name": "disaster-guide",
+  "description": "Free offline disaster preparedness guide. Earthquake, flood, fire, CPR. 10 languages. No ads. PWA.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
