@@ -1,35 +1,53 @@
-# Disaster Preparedness Guide
+# Disaster Guide
 
-> Offline · 10 Languages · No Ads · No Tracking · PWA
+> Free · Ad-free · Offline · 10 Languages · PWA · No Tracking · MIT
 
-Comprehensive offline disaster preparedness guide for earthquake, flood, fire, and emergency situations.
+Comprehensive offline disaster preparedness and first-aid reference.
+Works fully offline after first load. No internet required.
 
 ## Live Site
 
-[mustafa-soylu-full-stack-developer.github.io/disaster-guide](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/)
+**[mustafa-soylu-full-stack-developer.github.io/disaster-guide](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/)**
 
 ## Languages
 
-English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
-
-## Content
-
-- Before a Disaster — Emergency kit, evacuation routes
-- Earthquake — Drop, Cover, Hold On
-- Flood — Evacuation, safety rules
-- Fire — Escape, stop-drop-roll
-- First Aid — Bleeding, burns, CPR, choking
-- Emergency Kit Checklist
-- Emergency Numbers — International + country-specific
+English · Türkçe · العربية · Español · Português · Русский · 中文 · Deutsch · Français · 日本語
 
 ## Features
 
-- 100% Offline — PWA + Service Worker
-- OLED-friendly dark background
-- 10 languages — auto-detects browser language
-- No dependencies — pure HTML/CSS/JS
-- Mobile-first responsive design
-- No ads, no tracking, no data collection
+| Feature | Description |
+|---------|-------------|
+| Search | Live search across all cards in current language |
+| Filter | Filter cards by category (Natural, Fire, Medical, Reference) |
+| Rescue Whistle | 3500 Hz SOS audio signal via Web Audio API |
+| Emergency Flashlight | SOS screen flash pattern |
+| CPR Pace Guide | 110 bpm audio metronome |
+| 4-7-8 Breathing | Animated breathing exercise |
+| Kit Checklist | Persistent checklist stored in localStorage |
+| Personal Notes | Emergency notes stored locally, never sent anywhere |
+| Personal Alarm | Date/time alarm while app is open |
+| Download | Save complete offline single-file HTML |
+| PWA | Install to home screen, full offline support |
+
+## Content
+
+- Earthquake (before, during, after, if trapped)
+- Flood safety
+- Fire safety
+- Landslide
+- CPR / Basic Life Support
+- Bleeding control and tourniquet
+- Choking and Heimlich maneuver
+- Burns
+- Fractures
+- Heat stroke
+- Hypothermia
+- Emergency numbers by country
+
+## Privacy
+
+No analytics · No ads · No tracking cookies · No server-submitted forms.
+Only selected language and kit checklist stored in localStorage on your device.
 
 ## Developer
 
