@@ -74,6 +74,44 @@ Works on any device without internet. Add it to your home screen.
 > Technology should serve people, not exploit them.
 > Built for humanity. Free forever.
 
+
+## Available in 10 Languages / 10 Dilde Mevcut
+
+| Language | Live Site |
+|----------|-----------|
+| English | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Türkçe | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| العربية | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Español | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Português | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Русский | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| 中文 | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Deutsch | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| Français | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+| 日本語 | [https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/](https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/) |
+
+The site auto-detects your browser language. Click the language selector to switch manually.
+
+---
+
+**Türkçe:** Site tarayıcı dilinizi otomatik algılar. Dil değiştirici ile manuel olarak değiştirebilirsiniz.
+
+**العربية:** يكتشف الموقع لغة متصفحك تلقائيًا. استخدم محدد اللغة للتغيير يدويًا.
+
+**Español:** El sitio detecta automáticamente el idioma de tu navegador.
+
+**Português:** O site detecta automaticamente o idioma do seu navegador.
+
+**Русский:** Сайт автоматически определяет язык браузера.
+
+**中文:** 网站自动检测您的浏览器语言。
+
+**Deutsch:** Die Website erkennt Ihre Browsersprache automatisch.
+
+**Français:** Le site détecte automatiquement la langue de votre navigateur.
+
+**日本語:** サイトはブラウザの言語を自動的に検出します。
+
 ## Contribute
 
 This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
