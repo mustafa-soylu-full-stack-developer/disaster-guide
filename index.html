@@ -175,27 +175,30 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 .sh-cp:hover{border-color:#aaa;color:#fff}
 .sh.copied{border-color:#22c55e!important;color:#22c55e!important}
 
-/* ═══ SEARCH BOX ═══════════════════════════════════════════ */
 .search-wrap{
   position:sticky;top:60px;z-index:100;
   background:var(--bg,#000);
   border-bottom:1px solid var(--brd,#1a1a1a);
-  padding:.75rem max(1rem,env(safe-area-inset-left));
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  padding:.65rem max(1rem,env(safe-area-inset-left));
 }
 .search-box{
   max-width:var(--max,880px);margin:0 auto;
-  position:relative;
+  position:relative;display:flex;align-items:center;
+}
+.search-icon{
+  position:absolute;left:.85rem;
+  display:flex;align-items:center;
+  color:var(--mut,#777);
+  pointer-events:none;
 }
 .search-input{
   width:100%;
   background:var(--sur2,#111);
   border:1px solid var(--brd2,#252525);
   border-radius:.5rem;
-  padding:.65rem 2.5rem .65rem 1rem;
+  padding:.6rem 2.4rem .6rem 2.4rem;
   color:var(--txt,#e8e8e8);
-  font-size:.9rem;
+  font-size:.88rem;
   font-family:inherit;
   transition:border-color .15s;
 }
@@ -203,36 +206,25 @@ details.card[open] .c-arr{transform:rotate(180deg)}
   outline:none;
   border-color:var(--acc,#73e6a1);
 }
-.search-input::placeholder{color:var(--mut,#777)}
-.search-icon{
-  position:absolute;right:.8rem;top:50%;
-  transform:translateY(-50%);
-  color:var(--mut,#777);
-  pointer-events:none;
-  font-size:1.1rem;
-}
+.search-input::placeholder{color:var(--mut,#555)}
 .search-clear{
-  position:absolute;right:.8rem;top:50%;
-  transform:translateY(-50%);
-  background:var(--sur,#0d0d0d);
+  position:absolute;right:.7rem;
+  background:none;
   border:none;
   color:var(--mut,#777);
   cursor:pointer;
-  font-size:1.2rem;
-  padding:.2rem .4rem;
-  border-radius:.3rem;
   display:none;
+  align-items:center;
+  padding:.3rem;
+  border-radius:.3rem;
   transition:color .15s;
 }
 .search-clear:hover{color:var(--txt,#e8e8e8)}
-.search-clear.show{display:block}
+.search-clear.show{display:flex}
 .search-results{
-  margin-top:.5rem;
-  font-size:.8rem;
-  color:var(--mut,#777);
+  max-width:var(--max,880px);margin:.3rem auto 0;
+  font-size:.77rem;color:var(--mut,#555);
 }
-.no-match{opacity:.4}
-
 /* ═══ iOS INSTALL MODAL ══════════════════════════════════════ */
 .ios-install-btn{
   display:block;width:100%;
@@ -325,15 +317,9 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 <div class="wrap">
 <div class="search-wrap">
   <div class="search-box">
-    <input 
-      type="text" 
-      id="search-input" 
-      class="search-input" 
-      placeholder="Ara... (başlık, içerik)" 
-      autocomplete="off"
-    >
-    <span class="search-icon">🔍</span>
-    <button id="search-clear" class="search-clear" title="Temizle">✕</button>
+    <span class="search-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    <input type="text" id="search-input" class="search-input" placeholder="Search topics..." autocomplete="off">
+    <button id="search-clear" class="search-clear" title="Clear"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   </div>
   <div id="search-results" class="search-results"></div>
 </div>
@@ -1137,21 +1123,21 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 <div class="ib">
   <h2 class="ib-h">Install on Your Device</h2>
   <p class="ib-note">&#10003; Once installed, opens instantly — works without internet.</p>
-  <button class="ios-install-btn" id="ios-install-open" style="display:none;margin-bottom:1rem">📲 iPhone / iPad'e Yükle</button>
+  
 <div class="ib-grid">
     <div class="ib-card">
       <div class="ib-icon"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#3DDC84"/><circle cx="13.5" cy="27.5" r="2.5" fill="white"/><circle cx="26.5" cy="27.5" r="2.5" fill="white"/><path d="M9 23h22M12.5 14l3.5 6h8l3.5-6" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="14.5" cy="12.5" r="1.5" fill="white"/><circle cx="25.5" cy="12.5" r="1.5" fill="white"/></svg></div>
       <strong>Android</strong>
       <ol><li>Open in Chrome</li><li>Tap menu (⋮) → Add to Home Screen</li><li>Tap Add</li></ol>
       <button class="pwa-btn pwa-btn-and" type="button" onclick="window.doPWAInstall(this)">
-        &#11015; Add to Home Screen
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11v1a2 2 0 002 2h8a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Add to Home Screen
       </button>
     </div>
     <div class="ib-card">
       <div class="ib-icon"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#000" stroke="#333" stroke-width="1"/><circle cx="20" cy="15" r="5" fill="white"/><path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
       <strong>iPhone / iPad</strong>
       <ol><li>Open in Safari (not Chrome)</li><li>Tap the Share button (↑)</li><li>Tap Add to Home Screen</li></ol>
-      <button class="pwa-btn pwa-btn-ios" id="ios-install-card-btn" onclick="document.getElementById(\'ios-install-open\').click()">&#128242; Nasıl Yüklenir?</button>
+      <button class="pwa-btn pwa-btn-ios" id="ios-install-card-btn" onclick="document.getElementById(\'ios-install-open\').click()"> Nasıl Yüklenir?</button>
       <button class="pwa-btn pwa-btn-ios" id="ios-install-card-btn" onclick="document.getElementById('ios-install-open').click()">📲 Nasıl Yüklenir?</button>
       <button class="pwa-btn pwa-btn-ios" id="ios-install-card-btn" onclick="document.getElementById('ios-install-open').click()">📲 Nasıl Yüklenir?</button>
       <div class="ios-hint">Safari &#8594; &#8679; &#8594; Tap Add to Home Screen</div>
@@ -1161,7 +1147,7 @@ Bring the container/substance with you to the phone or hospital.<br><br>
       <strong>Windows / Mac</strong>
       <ol><li>Open in Chrome or Edge</li><li>Click install icon (⊕) in address bar</li><li>Click Install</li></ol>
       <button class="pwa-btn pwa-btn-pc" type="button" onclick="window.doPWAInstall(this)">
-        &#11015; Install App
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11v1a2 2 0 002 2h8a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Install App
       </button>
     </div>
   </div>
@@ -2250,23 +2236,23 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 <div class="ios-modal-overlay" id="ios-modal-overlay">
   <div class="ios-modal">
     <div class="ios-modal-header">
-      <span class="ios-modal-title">📲 iPhone / iPad'e Yükle</span>
+      <span class="ios-modal-title">Install on iPhone / iPad</span>
       <button class="ios-modal-close" id="ios-modal-close">✕</button>
     </div>
     <div class="ios-step">
       <span class="ios-step-num">1</span>
-      <span class="ios-step-icon">🌐</span>
-      <div class="ios-step-text"><strong>Safari'de aç</strong><br>Bu sayfayı Safari tarayıcısında aç (Chrome veya başka tarayıcı <em>çalışmaz</em>)</div>
+      
+      <div class="ios-step-text"><strong>Open in Safari</strong><br>Open this page in Safari — Chrome and other browsers do not support installation</div>
     </div>
     <div class="ios-step">
       <span class="ios-step-num">2</span>
-      <span class="ios-step-icon">⬆️</span>
-      <div class="ios-step-text"><strong>Paylaş butonuna bas</strong><br>Ekranın alt ortasındaki <strong>⬆ Paylaş</strong> (kare + ok) ikonuna dokun</div>
+      
+      <div class="ios-step-text"><strong>Tap the Share button</strong><br>Tap the <strong>Share</strong> icon at the bottom of Safari (box with arrow)</div>
     </div>
     <div class="ios-step">
       <span class="ios-step-num">3</span>
-      <span class="ios-step-icon">➕</span>
-      <div class="ios-step-text"><strong>"Ana Ekrana Ekle" seç</strong><br>Açılan listede <strong>"Ana Ekrana Ekle"</strong> seçeneğine dokun ve <strong>"Ekle"</strong> ye bas</div>
+      
+      <div class="ios-step-text"><strong>Tap Add to Home Screen</strong><br>Scroll down in the share sheet and tap <strong>"Add to Home Screen"</strong>, then tap <strong>"Add"</strong></div>
     </div>
     <div class="ios-share-hint">
       ✅ Uygulama ana ekranında <strong>internetsiz</strong> çalışır<br>
