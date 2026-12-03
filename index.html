@@ -73,7 +73,8 @@ button{font:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
 .badge{font-size:.75rem;font-weight:600;background:var(--sur2);border:1px solid var(--brd2);padding:.28rem .7rem;border-radius:20px;color:var(--mut)}
 .hero-about{font-size:.92rem;color:var(--mut);max-width:62ch;line-height:1.8}
-.sec-h{font-size:1.1rem;font-weight:800;color:var(--txt);margin:2rem 0 .75rem}
+
+/* ═══ RESPONSIVE GRID FIX ════════════════════════════════════ */
 .cards{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
 details.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden}
 details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.82rem 1.1rem;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--txt);list-style:none;gap:.5rem;transition:background .15s}
@@ -85,7 +86,33 @@ details.card[open] summary{background:var(--sur2)}
 details.card[open] .c-arr{transform:rotate(180deg)}
 .card-body{padding:.75rem 1.1rem 1rem;font-size:.87rem;color:var(--mut);line-height:1.75;border-top:1px solid var(--brd)}
 .card-body strong{color:var(--txt)}
+
+/* Tablet: 2 sütun */
 @media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
+
+/* Desktop küçük: 3 sütun */
+@media(min-width:980px){.cards{grid-template-columns:repeat(3,1fr);gap:.65rem}}
+
+/* Desktop büyük: 4 sütun */
+@media(min-width:1400px){.cards{grid-template-columns:repeat(4,1fr)}}
+
+/* Kategori başlıkları küçült */
+.sec-h{font-size:.95rem;font-weight:800;color:var(--txt);margin:1.5rem 0 .6rem;letter-spacing:.01em}
+@media(min-width:980px){.sec-h{font-size:1rem}}
+
+/* Hero başlık responsive */
+.hero-title{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.5rem;letter-spacing:-.02em}
+
+/* Wrap genişliği artır desktop'ta */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 5rem}
+@media(min-width:980px){
+  :root{--max:1280px}
+  .wrap{padding:0 1.5rem 5rem}
+}
+@media(min-width:1400px){
+  :root{--max:1480px}
+}
+
 .ib{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.4rem;margin-bottom:2rem}
 .ib-h{font-size:1.05rem;font-weight:800;color:var(--txt);margin-bottom:.35rem}
 .ib-note{font-size:.83rem;font-weight:600;color:#22c55e;margin-bottom:1.2rem}
