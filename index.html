@@ -174,6 +174,64 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 .sh-na:hover{border-color:var(--acc,#ffd400);color:var(--acc,#ffd400)}
 .sh-cp:hover{border-color:#aaa;color:#fff}
 .sh.copied{border-color:#22c55e!important;color:#22c55e!important}
+
+/* ═══ SEARCH BOX ═══════════════════════════════════════════ */
+.search-wrap{
+  position:sticky;top:60px;z-index:100;
+  background:var(--bg,#000);
+  border-bottom:1px solid var(--brd,#1a1a1a);
+  padding:.75rem max(1rem,env(safe-area-inset-left));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.search-box{
+  max-width:var(--max,880px);margin:0 auto;
+  position:relative;
+}
+.search-input{
+  width:100%;
+  background:var(--sur2,#111);
+  border:1px solid var(--brd2,#252525);
+  border-radius:.5rem;
+  padding:.65rem 2.5rem .65rem 1rem;
+  color:var(--txt,#e8e8e8);
+  font-size:.9rem;
+  font-family:inherit;
+  transition:border-color .15s;
+}
+.search-input:focus{
+  outline:none;
+  border-color:var(--acc,#73e6a1);
+}
+.search-input::placeholder{color:var(--mut,#777)}
+.search-icon{
+  position:absolute;right:.8rem;top:50%;
+  transform:translateY(-50%);
+  color:var(--mut,#777);
+  pointer-events:none;
+  font-size:1.1rem;
+}
+.search-clear{
+  position:absolute;right:.8rem;top:50%;
+  transform:translateY(-50%);
+  background:var(--sur,#0d0d0d);
+  border:none;
+  color:var(--mut,#777);
+  cursor:pointer;
+  font-size:1.2rem;
+  padding:.2rem .4rem;
+  border-radius:.3rem;
+  display:none;
+  transition:color .15s;
+}
+.search-clear:hover{color:var(--txt,#e8e8e8)}
+.search-clear.show{display:block}
+.search-results{
+  margin-top:.5rem;
+  font-size:.8rem;
+  color:var(--mut,#777);
+}
+.no-match{opacity:.4}
 </style>
 </head>
 <body>
@@ -193,6 +251,21 @@ details.card[open] .c-arr{transform:rotate(180deg)}
   </div>
 </nav>
 <div class="wrap">
+<div class="search-wrap">
+  <div class="search-box">
+    <input 
+      type="text" 
+      id="search-input" 
+      class="search-input" 
+      placeholder="Ara... (başlık, içerik)" 
+      autocomplete="off"
+    >
+    <span class="search-icon">🔍</span>
+    <button id="search-clear" class="search-clear" title="Temizle">✕</button>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
 <div class="ls" id="l-en" data-dir="ltr" data-title="Disaster Preparedness Guide">
 <div class="hero"><h1 class="hero-title">Disaster Preparedness Guide</h1><p class="hero-sub">Be ready. Stay safe. Help others.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">No Tracking</span><span class="badge">Works Offline</span><span class="badge">10 Languages</span><span class="badge">PWA</span></div><p class="hero-about">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. Works fully without internet. Add it to your home screen — use it anywhere, even when networks are down.</p></div>
 <p class="sec-h">Topics</p>
@@ -1985,6 +2058,70 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 
 }({"en": "Free offline disaster guide — earthquake, flood, fire, CPR. 10 languages. No ads.", "tr": "Ücretsiz çevrimdışı afet rehberi — deprem, sel, yangın, CPR. 10 dil. Reklam yok.", "ar": "دليل كوارث مجاني يعمل دون إنترنت. 10 لغات. بلا إعلانات.", "es": "Guía gratuita offline para desastres. 10 idiomas. Sin anuncios.", "pt": "Guia gratuito offline para desastres. 10 idiomas. Sem anúncios.", "ru": "Бесплатное офлайн-руководство. 10 языков. Без рекламы.", "zh": "免费离线灾害指南。10种语言。无广告。", "de": "Kostenloser Offline-Katastrophenschutz-Leitfaden. 10 Sprachen.", "fr": "Guide offline gratuit sur les catastrophes. 10 langues.", "ja": "無料オフライン災害ガイド。10言語。広告なし。"}, "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/", "disaster-guide", "mustafa-soylu-full-stack-developer"));
 
+</script>
+<script>
+// ═══ SEARCH FUNCTIONALITY ═══════════════════════════════════
+(function(){
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const searchResults = document.getElementById('search-results');
+  const cards = document.querySelectorAll('.card, details.card, .ls.show .cards > *');
+  
+  if (!searchInput || cards.length === 0) return;
+  
+  let totalCards = cards.length;
+  
+  function search() {
+    const query = searchInput.value.toLowerCase().trim();
+    
+    if (query === '') {
+      cards.forEach(c => {
+        c.style.display = '';
+        c.classList.remove('no-match');
+      });
+      searchClear.classList.remove('show');
+      searchResults.textContent = '';
+      return;
+    }
+    
+    searchClear.classList.add('show');
+    let matchCount = 0;
+    
+    cards.forEach(card => {
+      const title = (card.querySelector('summary')?.textContent || 
+                     card.querySelector('.card-title, h2, h3, strong')?.textContent || 
+                     card.textContent).toLowerCase();
+      const body = card.textContent.toLowerCase();
+      
+      if (title.includes(query) || body.includes(query)) {
+        card.style.display = '';
+        card.classList.remove('no-match');
+        matchCount++;
+      } else {
+        card.style.display = 'none';
+        card.classList.add('no-match');
+      }
+    });
+    
+    searchResults.textContent = matchCount > 0 
+      ? `${matchCount} / ${totalCards} sonuç` 
+      : `Sonuç bulunamadı`;
+  }
+  
+  searchInput.addEventListener('input', search);
+  searchInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape') {
+      searchInput.value = '';
+      search();
+    }
+  });
+  
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    search();
+    searchInput.focus();
+  });
+})();
 </script>
 </body>
 </html>
