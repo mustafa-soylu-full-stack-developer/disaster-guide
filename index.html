@@ -2060,66 +2060,78 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 
 </script>
 <script>
-// ═══ SEARCH FUNCTIONALITY ═══════════════════════════════════
+// ═══ GELIŞMIŞ ARAMA ════════════════════════════════════════════
 (function(){
-  const searchInput = document.getElementById('search-input');
-  const searchClear = document.getElementById('search-clear');
-  const searchResults = document.getElementById('search-results');
-  const cards = document.querySelectorAll('.card, details.card, .ls.show .cards > *');
-  
-  if (!searchInput || cards.length === 0) return;
-  
-  let totalCards = cards.length;
-  
-  function search() {
-    const query = searchInput.value.toLowerCase().trim();
-    
-    if (query === '') {
-      cards.forEach(c => {
-        c.style.display = '';
-        c.classList.remove('no-match');
-      });
+  var searchInput  = document.getElementById('search-input');
+  var searchClear  = document.getElementById('search-clear');
+  var searchRes    = document.getElementById('search-results');
+  if (!searchInput) return;
+
+  function getActiveCards() {
+    // Aktif dil bölümündeki kartları bul
+    var activeLS = document.querySelector('.ls.show');
+    if (!activeLS) activeLS = document.body;
+    return Array.from(activeLS.querySelectorAll('details.card'));
+  }
+
+  function runSearch() {
+    var query = searchInput.value.toLowerCase().trim();
+    var cards = getActiveCards();
+    var total = cards.length;
+    if (total === 0) return;
+
+    if (!query) {
+      cards.forEach(function(c){ c.style.display = ''; });
       searchClear.classList.remove('show');
-      searchResults.textContent = '';
+      searchRes.textContent = '';
       return;
     }
-    
     searchClear.classList.add('show');
-    let matchCount = 0;
-    
-    cards.forEach(card => {
-      const title = (card.querySelector('summary')?.textContent || 
-                     card.querySelector('.card-title, h2, h3, strong')?.textContent || 
-                     card.textContent).toLowerCase();
-      const body = card.textContent.toLowerCase();
-      
-      if (title.includes(query) || body.includes(query)) {
+
+    var matchCount = 0;
+    cards.forEach(function(card) {
+      var text = card.textContent.toLowerCase();
+      if (text.includes(query)) {
         card.style.display = '';
-        card.classList.remove('no-match');
         matchCount++;
+        // Eşleşen kartı aç
+        if (card.hasAttribute) card.removeAttribute('open');
       } else {
         card.style.display = 'none';
-        card.classList.add('no-match');
       }
     });
-    
-    searchResults.textContent = matchCount > 0 
-      ? `${matchCount} / ${totalCards} sonuç` 
-      : `Sonuç bulunamadı`;
+
+    // Kategori başlıklarını gizle/göster
+    var activeLS2 = document.querySelector('.ls.show') || document.body;
+    activeLS2.querySelectorAll('.sec-h').forEach(function(h) {
+      var cardsDiv = h.nextElementSibling;
+      if (!cardsDiv) return;
+      var visible = cardsDiv.querySelectorAll('details.card:not([style*="none"])');
+      h.style.display = visible.length === 0 ? 'none' : '';
+    });
+
+    var label = '';
+    if (matchCount === 0) label = 'Sonuç bulunamadı';
+    else label = matchCount + ' / ' + total + ' sonuç';
+    searchRes.textContent = label;
   }
-  
-  searchInput.addEventListener('input', search);
-  searchInput.addEventListener('keyup', (e) => {
-    if (e.key === 'Escape') {
-      searchInput.value = '';
-      search();
-    }
+
+  searchInput.addEventListener('input', runSearch);
+  searchInput.addEventListener('keyup', function(e){
+    if (e.key === 'Escape') { searchInput.value = ''; runSearch(); }
   });
-  
-  searchClear.addEventListener('click', () => {
-    searchInput.value = '';
-    search();
-    searchInput.focus();
+  searchClear.addEventListener('click', function(){
+    searchInput.value = ''; runSearch(); searchInput.focus();
+  });
+
+  // Dil değiştiğinde aramayı sıfırla
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.ldrop-item')) {
+      setTimeout(function(){
+        searchInput.value = '';
+        runSearch();
+      }, 80);
+    }
   });
 })();
 </script>
