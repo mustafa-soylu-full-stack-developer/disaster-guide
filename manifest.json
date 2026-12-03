@@ -1,23 +1,32 @@
 {
-  "name": "Disaster Preparedness Guide",
-  "short_name": "disaster-guide",
-  "description": "Free offline disaster preparedness guide. Earthquake, flood, fire, CPR. 10 languages. No ads. PWA.",
-  "lang": "en",
-  "start_url": "./",
-  "scope": "./",
+  "name": "Disaster Guide",
+  "short_name": "Disaster Guide",
+  "description": "Free offline guide — Disaster Guide. No internet needed.",
+  "start_url": "/disaster-guide/",
+  "scope": "/disaster-guide/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "categories": [
-    "education",
-    "utilities"
-  ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Cpath d='M216 96h80v120h120v80H296v120h-80V296H96v-80h120z' fill='%23ffd400'/%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "categories": [
+    "education",
+    "health",
+    "lifestyle"
+  ],
+  "lang": "en",
+  "dir": "ltr"
 }
