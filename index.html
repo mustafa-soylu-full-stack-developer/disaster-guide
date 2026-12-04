@@ -20,26 +20,16 @@
 <meta name="twitter:title" content="Disaster Preparedness Guide">
 <meta name="twitter:description" content="Free offline disaster preparedness guide. Earthquake, flood, fire, CPR. 10 languages. No ads. PWA.">
 <link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="ar" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="es" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="pt" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="ru" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="zh" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="de" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="fr" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
-  <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/">
 <link rel="manifest" href="./manifest.json">
 <title>Disaster Preparedness Guide</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Disaster Preparedness Guide", "url": "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "Free offline disaster preparedness guide. Earthquake, flood, fire, CPR. 10 languages. No ads. PWA.", "license": "https://opensource.org/licenses/MIT"}</script>
-<style>:root{--acc:#ffd400}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Disaster Preparedness Guide","url":"https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/","inLanguage":["en","tr","ar","es","pt","ru","zh","de","fr","ja"],"author":{"@type":"Person","name":"Mustafa SOYLU","url":"https://github.com/mustafa-soylu-full-stack-developer"},"description":"Free offline disaster preparedness guide.","license":"https://opensource.org/licenses/MIT"}</script>
+<style>
+:root{--acc:#ffd400}
 :root{
   --bg:#000;--sur:#0d0d0d;--sur2:#111;
   --brd:#1a1a1a;--brd2:#252525;
   --txt:#e8e8e8;--mut:#777;--mut2:#444;
-  --radius:10px;--max:1280px;
+  --radius:10px;--max:1400px;
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   color-scheme:dark;
 }
@@ -50,10 +40,14 @@ a{color:var(--acc,#ffd400);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--acc,#ffd400);outline-offset:3px}
+
+/* NAV */
 .nav{position:sticky;top:0;z-index:200;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:.65rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
 .nav-brand{font-size:.95rem;font-weight:800;color:var(--acc,#ffd400)}
 .nav-right{display:flex;align-items:center;gap:.6rem}
 .nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px;white-space:nowrap}
+
+/* LANGUAGE DROPDOWN */
 .ldrop{position:relative;display:inline-block}
 .ldrop-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--sur2);border:1px solid var(--brd2);color:var(--txt);padding:.38rem .8rem;border-radius:.45rem;cursor:pointer;font-size:.8rem;font-weight:600;white-space:nowrap;transition:all .15s;min-height:36px}
 .ldrop-btn:hover{border-color:var(--acc,#ffd400)}
@@ -67,46 +61,92 @@ button{font:inherit}
 .ldrop-item.active{color:var(--acc,#ffd400);font-weight:700;background:var(--sur)}
 .ldrop-item .if{font-size:1.05rem;width:20px;text-align:center;flex-shrink:0}
 .ls{display:none}.ls.show{display:block}
+
+/* WRAP */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem 5rem}
-.hero{padding:2rem 0 1.5rem;border-bottom:1px solid var(--brd);margin-bottom:1.5rem}
-.hero-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.4rem;letter-spacing:-.02em}
-.hero-sub{font-size:.95rem;font-weight:600;color:var(--txt);margin-bottom:.7rem}
+
+/* HERO */
+.hero{padding:2rem 0 1.5rem;border-bottom:1px solid var(--brd);margin-bottom:2rem}
+.hero-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.4rem;letter-spacing:-.02em}
+.hero-sub{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:.7rem}
 .badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
 .badge{font-size:.72rem;font-weight:600;background:var(--sur2);border:1px solid var(--brd2);padding:.25rem .6rem;border-radius:20px;color:var(--mut)}
-.hero-about{font-size:.88rem;color:var(--mut);max-width:72ch;line-height:1.75}
-.sec-h{font-size:.85rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:1.5rem 0 .6rem}
-.cards{display:grid;grid-template-columns:1fr;gap:.45rem;margin-bottom:1.5rem}
-details.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden}
-details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--txt);list-style:none;gap:.5rem;transition:background .12s;line-height:1.35}
-details.card summary:hover{background:var(--sur2)}
-details.card summary::-webkit-details-marker{display:none}
-details.card summary::marker{display:none}
-.c-arr{color:var(--mut2);font-size:.7rem;transition:transform .2s;flex-shrink:0}
-details.card[open] summary{background:var(--sur2);border-bottom:1px solid var(--brd)}
-details.card[open] .c-arr{transform:rotate(180deg)}
-.card-body{padding:.8rem 1rem 1rem;font-size:.84rem;color:var(--mut);line-height:1.75}
-.card-body strong{color:var(--txt);font-weight:600}
-.card-body br{display:block;content:'';margin:.15rem 0}
-@media(min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr);gap:.5rem}}
-@media(min-width:1200px){.cards{grid-template-columns:repeat(4,1fr)}}
-.ib{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.2rem;margin-bottom:1.5rem}
-.ib-h{font-size:.95rem;font-weight:700;color:var(--txt);margin-bottom:.3rem}
-.ib-note{font-size:.8rem;font-weight:600;color:#22c55e;margin-bottom:1rem}
-.ib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
-.ib-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:.9rem}
-.ib-icon{width:36px;height:36px;margin-bottom:.5rem;color:var(--txt)}
+.hero-about{font-size:.9rem;color:var(--mut);max-width:72ch;line-height:1.75}
+
+/* SEARCH */
+.search-wrap{position:sticky;top:52px;z-index:100;background:var(--bg);border-bottom:1px solid var(--brd);padding:.5rem max(1rem,env(safe-area-inset-left))}
+.search-box{max-width:var(--max);margin:0 auto;position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;left:.85rem;display:flex;align-items:center;color:var(--mut);pointer-events:none}
+.search-input{width:100%;background:var(--sur2);border:1px solid var(--brd2);border-radius:.45rem;padding:.55rem 2.3rem .55rem 2.3rem;color:var(--txt);font-size:.85rem;font-family:inherit;transition:border-color .15s}
+.search-input:focus{outline:none;border-color:var(--acc,#73e6a1)}
+.search-input::placeholder{color:var(--mut2)}
+.search-clear{position:absolute;right:.7rem;background:none;border:none;color:var(--mut);cursor:pointer;display:none;align-items:center;padding:.3rem;border-radius:.3rem;transition:color .15s}
+.search-clear:hover{color:var(--txt)}.search-clear.show{display:flex}
+.search-results{max-width:var(--max);margin:.25rem auto 0;font-size:.74rem;color:var(--mut)}
+
+/* WIKIPEDIA LAYOUT */
+.wiki-layout{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:70vh;align-items:start}
+
+/* SIDEBAR */
+.wiki-sidebar{position:sticky;top:108px;max-height:calc(100vh - 120px);overflow-y:auto;border-right:1px solid var(--brd);padding:1rem 0;scrollbar-width:thin;scrollbar-color:var(--brd2) transparent}
+.wiki-sidebar::-webkit-scrollbar{width:4px}
+.wiki-sidebar::-webkit-scrollbar-track{background:transparent}
+.wiki-sidebar::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px}
+.sb-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);padding:.25rem 1.25rem .75rem;border-bottom:1px solid var(--brd);margin-bottom:.5rem}
+.sb-list{list-style:none;padding:0}
+.sb-list li{padding:0}
+.sb-link{display:block;padding:.5rem 1.25rem;font-size:.82rem;font-weight:500;color:var(--mut);transition:all .12s;border-left:3px solid transparent;line-height:1.4}
+.sb-link:hover{background:var(--sur2);color:var(--txt);text-decoration:none;border-left-color:var(--brd2)}
+.sb-link.active{background:var(--sur2);color:var(--acc,#ffd400);font-weight:700;border-left-color:var(--acc,#ffd400);text-decoration:none}
+
+/* CONTENT AREA */
+.wiki-content{padding:0 2rem 2rem;min-width:0}
+
+/* ARTICLE */
+.wiki-article{padding:2rem 0;border-bottom:1px solid var(--brd)}
+.wiki-article:last-of-type{border-bottom:none}
+.wiki-title{font-size:1.4rem;font-weight:700;color:var(--txt);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--brd2);line-height:1.3}
+.wiki-body{font-size:.93rem;color:#bbb;line-height:1.85}
+.wiki-body strong{color:var(--txt);font-weight:700}
+.wiki-body br{display:block;margin:.2rem 0}
+
+/* MOBILE: accordion tarzı */
+@media(max-width:900px){
+  .wiki-layout{grid-template-columns:1fr;gap:0}
+  .wiki-sidebar{position:static;max-height:none;overflow:visible;border-right:none;border-bottom:1px solid var(--brd);padding:.5rem 0;top:auto}
+  .sb-header{padding:.5rem 1rem .5rem}
+  .sb-link{padding:.45rem 1rem;font-size:.8rem}
+  .wiki-content{padding:0 0 1rem}
+  .wiki-article{padding:1.25rem 0}
+  .wiki-title{font-size:1.1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .wiki-title::after{content:"›";color:var(--mut);font-size:1.2rem;font-weight:400;transition:transform .2s;flex-shrink:0}
+  .wiki-article.open .wiki-title::after{content:"›";transform:rotate(90deg)}
+  .wiki-body{display:none}
+  .wiki-article.open .wiki-body{display:block}
+}
+
+/* INSTALL SECTION */
+.ib{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.5rem;margin:2rem 0}
+.ib-h{font-size:1.1rem;font-weight:700;color:var(--txt);margin-bottom:.4rem}
+.ib-note{font-size:.82rem;font-weight:600;color:#22c55e;margin-bottom:1.2rem}
+.ib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem}
+.ib-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:1rem}
+.ib-icon{width:38px;height:38px;margin-bottom:.6rem}
 .ib-icon svg{width:100%;height:100%}
-.ib-card strong{display:block;font-size:.85rem;color:var(--txt);margin-bottom:.45rem;font-weight:700}
-.ib-card ol{padding-left:1rem;display:flex;flex-direction:column;gap:.25rem}
-.ib-card li{font-size:.78rem;color:var(--mut);line-height:1.55}
-.pwa-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.6rem;padding:.55rem .9rem;font-size:.8rem;font-weight:700;border:none;border-radius:.45rem;cursor:pointer;transition:all .15s;letter-spacing:.01em}
+.ib-card strong{display:block;font-size:.88rem;color:var(--txt);margin-bottom:.5rem;font-weight:700}
+.ib-card ol{padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.ib-card li{font-size:.8rem;color:var(--mut);line-height:1.6}
+.pwa-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.7rem;padding:.6rem 1rem;font-size:.82rem;font-weight:700;border:none;border-radius:.45rem;cursor:pointer;transition:all .15s}
 .pwa-btn-and{background:#3DDC84;color:#000}.pwa-btn-and:hover{background:#2fc870}
 .pwa-btn-pc{background:#0078D4;color:#fff}.pwa-btn-pc:hover{background:#006cbd}
 .pwa-btn-ios{background:#0071e3;color:#fff}.pwa-btn-ios:hover{background:#0077ed}
 .pwa-btn:disabled{background:#1a1a1a!important;color:#444!important;cursor:default!important}
-.ios-hint{margin-top:.6rem;background:#0a0a0a;border:1px solid var(--brd);border-radius:.4rem;padding:.4rem .7rem;font-size:.74rem;color:#666;text-align:center;line-height:1.5}
-.disc{font-size:.8rem;color:var(--mut);border-left:2px solid #ef4444;padding:.65rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.25rem}
+.ios-hint{margin-top:.6rem;background:#0a0a0a;border:1px solid var(--brd);border-radius:.4rem;padding:.5rem .8rem;font-size:.76rem;color:#666;text-align:center;line-height:1.5}
+
+/* DISCLAIMER */
+.disc{font-size:.8rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin:1.5rem 0}
+
+/* FOOTER */
 .foot{border-top:1px solid var(--brd);margin-top:1rem}
 .foot-wrap{max-width:var(--max);margin:0 auto;padding:1.2rem 1.5rem 2rem}
 .foot-dev{font-size:.8rem;margin-bottom:.35rem}.foot-dev strong{color:var(--txt)}
@@ -118,24 +158,9 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 .fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610;text-decoration:none}
 .foot-note{margin-top:.5rem;font-size:.72rem;color:var(--mut2)}
 .foot-note a{color:var(--mut)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.share-section{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.1rem;margin-bottom:1.5rem}
-.share-label{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:.65rem;text-align:center}
-.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.4rem;justify-items:center}
-.sh{display:flex;flex-direction:column;align-items:center;gap:.25rem;text-decoration:none;background:var(--sur2);border:1px solid var(--brd2);border-radius:.5rem;padding:.5rem .25rem .4rem;cursor:pointer;font-size:.58rem;font-weight:600;color:var(--mut);text-align:center;line-height:1.3;min-width:0;transition:all .15s}
-.sh:hover{background:#1a1a1a;text-decoration:none}
-.sh svg{width:18px;height:18px;flex-shrink:0}
-.sh-wa:hover{border-color:#25D366;color:#25D366}.sh-tg:hover{border-color:#2CA5E0;color:#2CA5E0}.sh-tw:hover{border-color:#1DA1F2;color:#1DA1F2}.sh-li:hover{border-color:#0077B5;color:#0077B5}.sh-fb:hover{border-color:#1877F2;color:#1877F2}.sh-rd:hover{border-color:#FF4500;color:#FF4500}.sh-em:hover{border-color:#ea4335;color:#ea4335}.sh-sms:hover{border-color:#2DB400;color:#2DB400}.sh-ms:hover{border-color:#00AFF0;color:#00AFF0}.sh-dc:hover{border-color:#5865F2;color:#5865F2}.sh-sl:hover{border-color:#4A154B;color:#a855f7}.sh-vi:hover{border-color:#E32954;color:#E32954}.sh-line:hover{border-color:#06C755;color:#06C755}.sh-vk:hover{border-color:#4C75A3;color:#4C75A3}.sh-tt:hover{border-color:#010101;color:#fff}.sh-pin:hover{border-color:#E60023;color:#E60023}.sh-gh:hover{border-color:#aaa;color:#fff}.sh-na:hover{border-color:var(--acc,#ffd400);color:var(--acc,#ffd400)}.sh-cp:hover{border-color:#aaa;color:#fff}.sh.copied{border-color:#22c55e!important;color:#22c55e!important}
-.search-wrap{position:sticky;top:52px;z-index:100;background:var(--bg);border-bottom:1px solid var(--brd);padding:.5rem max(1rem,env(safe-area-inset-left))}
-.search-box{max-width:var(--max);margin:0 auto;position:relative;display:flex;align-items:center}
-.search-icon{position:absolute;left:.85rem;display:flex;align-items:center;color:var(--mut);pointer-events:none}
-.search-input{width:100%;background:var(--sur2);border:1px solid var(--brd2);border-radius:.45rem;padding:.55rem 2.3rem .55rem 2.3rem;color:var(--txt);font-size:.85rem;font-family:inherit;transition:border-color .15s}
-.search-input:focus{outline:none;border-color:var(--acc,#73e6a1)}
-.search-input::placeholder{color:var(--mut2)}
-.search-clear{position:absolute;right:.7rem;background:none;border:none;color:var(--mut);cursor:pointer;display:none;align-items:center;padding:.3rem;border-radius:.3rem;transition:color .15s}
-.search-clear:hover{color:var(--txt)}.search-clear.show{display:flex}
-.search-results{max-width:var(--max);margin:.25rem auto 0;font-size:.74rem;color:var(--mut)}
-.ios-install-btn{display:block;width:100%;margin:.45rem 0 0;padding:.65rem 1rem;font-size:.82rem;font-weight:700;background:#0071e3;color:#fff;border:none;border-radius:.5rem;cursor:pointer;text-align:center;letter-spacing:.01em;transition:background .15s}
+
+/* iOS modal */
+.ios-install-btn{display:block;width:100%;margin:.45rem 0 0;padding:.65rem 1rem;font-size:.82rem;font-weight:700;background:#0071e3;color:#fff;border:none;border-radius:.5rem;cursor:pointer;text-align:center;transition:background .15s}
 .ios-install-btn:hover{background:#0077ed}
 .ios-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0)}
 .ios-modal-overlay.open{display:flex}
@@ -150,6 +175,7 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 .ios-step-text strong{color:#fff}
 .ios-share-hint{margin-top:.75rem;background:#0a0a0a;border:1px solid #2c2c2e;border-radius:.5rem;padding:.65rem 1rem;font-size:.78rem;color:#8e8e93;text-align:center;line-height:1.55}
 .ios-share-hint strong{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -171,19 +197,47 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 <div class="wrap">
 <div class="search-wrap">
   <div class="search-box">
-    <span class="search-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    <span class="search-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
     <input type="text" id="search-input" class="search-input" placeholder="Search topics..." autocomplete="off">
-    <button id="search-clear" class="search-clear" title="Clear"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <button id="search-clear" class="search-clear" title="Clear"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   </div>
   <div id="search-results" class="search-results"></div>
 </div>
-
 <div class="ls" id="l-en" data-dir="ltr" data-title="Disaster Preparedness Guide">
-<div class="hero"><h1 class="hero-title">Disaster Preparedness Guide</h1><p class="hero-sub">Be ready. Stay safe. Help others.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">No Tracking</span><span class="badge">Works Offline</span><span class="badge">10 Languages</span><span class="badge">PWA</span></div><p class="hero-about">A comprehensive offline guide for earthquake, flood, fire, and emergency situations. Works fully without internet. Add it to your home screen — use it anywhere, even when networks are down.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards">
-<details class="card"><summary><span>🌍 Earthquake — Before</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Prepare your home:</strong><br>
+<div class="hero"><h1 class="hero-title">Disaster Preparedness Guide</h1><p class="hero-sub">Be ready. Stay safe. Help others.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">A comprehensive offline guide for earthquake, flood, fire, and emergency situations.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-en-0" data-anchor="t-en-0">Earthquake — Before</a></li>
+<li><a class="sb-link" href="#t-en-1" data-anchor="t-en-1">Earthquake — During</a></li>
+<li><a class="sb-link" href="#t-en-2" data-anchor="t-en-2">Earthquake — After</a></li>
+<li><a class="sb-link" href="#t-en-3" data-anchor="t-en-3">Trapped Under Rubble</a></li>
+<li><a class="sb-link" href="#t-en-4" data-anchor="t-en-4">Flood Safety — Full Guide</a></li>
+<li><a class="sb-link" href="#t-en-5" data-anchor="t-en-5">Flash Flood — Immediate Response</a></li>
+<li><a class="sb-link" href="#t-en-6" data-anchor="t-en-6">Fire Safety — Full Guide</a></li>
+<li><a class="sb-link" href="#t-en-7" data-anchor="t-en-7">Wildfire / Forest Fire Safety</a></li>
+<li><a class="sb-link" href="#t-en-8" data-anchor="t-en-8">Lightning Safety</a></li>
+<li><a class="sb-link" href="#t-en-9" data-anchor="t-en-9">Tornado Safety</a></li>
+<li><a class="sb-link" href="#t-en-10" data-anchor="t-en-10">CPR — Complete Guide</a></li>
+<li><a class="sb-link" href="#t-en-11" data-anchor="t-en-11">Severe Bleeding Control</a></li>
+<li><a class="sb-link" href="#t-en-12" data-anchor="t-en-12">Burns — Full Guide</a></li>
+<li><a class="sb-link" href="#t-en-13" data-anchor="t-en-13">Choking — Complete Guide</a></li>
+<li><a class="sb-link" href="#t-en-14" data-anchor="t-en-14">Hypothermia</a></li>
+<li><a class="sb-link" href="#t-en-15" data-anchor="t-en-15">Heat Stroke & Heat Exhaustion</a></li>
+<li><a class="sb-link" href="#t-en-16" data-anchor="t-en-16">Venomous Animal Bites & Stings</a></li>
+<li><a class="sb-link" href="#t-en-17" data-anchor="t-en-17">Fractures & Sprains</a></li>
+<li><a class="sb-link" href="#t-en-18" data-anchor="t-en-18">Head Injuries & Concussion</a></li>
+<li><a class="sb-link" href="#t-en-19" data-anchor="t-en-19">Poisoning & Overdose</a></li>
+<li><a class="sb-link" href="#t-en-20" data-anchor="t-en-20">72-Hour Emergency Kit — Complete Checklist</a></li>
+<li><a class="sb-link" href="#t-en-21" data-anchor="t-en-21">Emergency Water — Finding & Purifying</a></li>
+<li><a class="sb-link" href="#t-en-22" data-anchor="t-en-22">Emergency Communication Without Power</a></li>
+<li><a class="sb-link" href="#t-en-23" data-anchor="t-en-23">Evacuation — Planning & Execution</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-en-0" data-index="0">
+  <h2 class="wiki-title">Earthquake — Before</h2>
+  <div class="wiki-body"><strong>Prepare your home:</strong><br>
 • Secure heavy furniture (bookcases, water heaters, refrigerators) to wall studs with straps<br>
 • Move heavy objects from high shelves to lower ones<br>
 • Know where your gas, water, and electricity shutoffs are — practice turning them off<br>
@@ -203,11 +257,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 • Unreinforced masonry (old brick) buildings: highest risk — consider retrofitting<br>
 • Mobile homes: very vulnerable — have a shelter plan<br>
 • Soft-story buildings (ground floor parking): significant risk in major quake<br>
-• Wood-frame houses generally perform well if anchored to foundation<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Earthquake — During</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>DROP · COVER · HOLD ON — This saves lives.</strong><br><br>
+• Wood-frame houses generally perform well if anchored to foundation<br></div>
+</article>
+<article class="wiki-article" id="t-en-1" data-index="1">
+  <h2 class="wiki-title">Earthquake — During</h2>
+  <div class="wiki-body"><strong>DROP · COVER · HOLD ON — This saves lives.</strong><br><br>
 <strong>Indoors:</strong><br>
 • DROP to hands and knees immediately — this prevents you from being knocked down<br>
 • Take COVER under a sturdy desk or table, or if none available, against an interior wall away from windows<br>
@@ -232,11 +286,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 <strong>High-rise building:</strong><br>
 • Drop, cover, hold on — expect fire alarms and sprinklers to activate<br>
 • Do NOT use elevators<br>
-• You may feel violent swaying — this is intentional building flex, not failure<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Earthquake — After</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Expect aftershocks.</strong> They can be as damaging as the main quake. Drop-Cover-Hold for each one.<br><br>
+• You may feel violent swaying — this is intentional building flex, not failure<br></div>
+</article>
+<article class="wiki-article" id="t-en-2" data-index="2">
+  <h2 class="wiki-title">Earthquake — After</h2>
+  <div class="wiki-body"><strong>Expect aftershocks.</strong> They can be as damaging as the main quake. Drop-Cover-Hold for each one.<br><br>
 <strong>Immediate checks (before re-entering building):</strong><br>
 • Check for visible structural damage: cracked foundation, leaning walls, collapsed sections<br>
 • Smell for gas: if detected, leave immediately, leave door open, call gas company from outside<br>
@@ -263,11 +317,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 <strong>Water safety:</strong><br>
 • If pipes may be damaged, do not drink tap water until authorities confirm it safe<br>
 • Flush toilet only if sewer lines intact<br>
-• Use bottled or stored water<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Trapped Under Rubble</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Stay calm. Your actions determine your survival.</strong><br><br>
+• Use bottled or stored water<br></div>
+</article>
+<article class="wiki-article" id="t-en-3" data-index="3">
+  <h2 class="wiki-title">Trapped Under Rubble</h2>
+  <div class="wiki-body"><strong>Stay calm. Your actions determine your survival.</strong><br><br>
 <strong>Immediate priorities:</strong><br>
 • Check yourself for injuries before moving — do not make injuries worse<br>
 • Cover your nose and mouth with clothing to filter dust<br>
@@ -291,11 +345,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 • Do NOT drink seepage or flood water<br><br>
 <strong>Dust / breathing:</strong><br>
 • Breathing concrete dust damages lungs — keep mouth covered<br>
-• Wet the cloth if possible (even with urine in extreme emergency)<br>
-</div></details>
-
-<details class="card"><summary><span>🌊 Flood Safety — Full Guide</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>NEVER walk, swim, or drive through floodwater.</strong><br>
+• Wet the cloth if possible (even with urine in extreme emergency)<br></div>
+</article>
+<article class="wiki-article" id="t-en-4" data-index="4">
+  <h2 class="wiki-title">Flood Safety — Full Guide</h2>
+  <div class="wiki-body"><strong>NEVER walk, swim, or drive through floodwater.</strong><br>
 • 15cm (6 inches) of fast-moving water can knock an adult off their feet<br>
 • 60cm (2 feet) of water will carry away most vehicles<br>
 • Floodwater is contaminated with sewage, chemicals, and debris<br><br>
@@ -329,11 +383,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 • Discard any food that contacted floodwater — including canned goods with damaged seals<br>
 • Boil water or use bottled until tap water is confirmed safe<br>
 • Watch for delayed structural damage — foundations may be undermined<br>
-• Test electrical systems before turning power back on (or have electrician do it)<br>
-</div></details>
-
-<details class="card"><summary><span>🌊 Flash Flood — Immediate Response</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Flash floods kill more people than any other weather event. They develop in minutes.</strong><br><br>
+• Test electrical systems before turning power back on (or have electrician do it)<br></div>
+</article>
+<article class="wiki-article" id="t-en-5" data-index="5">
+  <h2 class="wiki-title">Flash Flood — Immediate Response</h2>
+  <div class="wiki-body"><strong>Flash floods kill more people than any other weather event. They develop in minutes.</strong><br><br>
 <strong>Warning signs:</strong><br>
 • Rapid rise in a stream, river, or creek<br>
 • Roaring sound from upstream (water moving fast)<br>
@@ -351,11 +405,11 @@ details.card[open] .c-arr{transform:rotate(180deg)}
 <strong>At night:</strong><br>
 • Extra caution — you cannot see water depth<br>
 • Listen for water sounds and debris<br>
-• If camping near water: sleep on high ground, away from water courses<br>
-</div></details>
-
-<details class="card"><summary><span>🔥 Fire Safety — Full Guide</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>GET OUT. STAY OUT. CALL FROM OUTSIDE.</strong><br>
+• If camping near water: sleep on high ground, away from water courses<br></div>
+</article>
+<article class="wiki-article" id="t-en-6" data-index="6">
+  <h2 class="wiki-title">Fire Safety — Full Guide</h2>
+  <div class="wiki-body"><strong>GET OUT. STAY OUT. CALL FROM OUTSIDE.</strong><br>
 Most fire deaths are caused by smoke inhalation, not flames.<br><br>
 <strong>Detection and escape:</strong><br>
 • Install smoke alarms on every level, in every sleeping area, outside sleeping areas<br>
@@ -392,11 +446,11 @@ Most fire deaths are caused by smoke inhalation, not flames.<br><br>
 • Use stairs, never elevators<br>
 • If stairwell is smoke-filled, do not enter — return to your floor<br>
 • If safe to evacuate: close apartment door (don't lock — firefighters need entry), proceed to stairwell<br>
-• If staying: seal door gaps, signal from window<br>
-</div></details>
-
-<details class="card"><summary><span>🔥 Wildfire / Forest Fire Safety</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Wildfires can move at 23 km/h (14 mph) — faster than most people can run.</strong><br><br>
+• If staying: seal door gaps, signal from window<br></div>
+</article>
+<article class="wiki-article" id="t-en-7" data-index="7">
+  <h2 class="wiki-title">Wildfire / Forest Fire Safety</h2>
+  <div class="wiki-body"><strong>Wildfires can move at 23 km/h (14 mph) — faster than most people can run.</strong><br><br>
 <strong>Evacuation warning issued — do it immediately:</strong><br>
 • Do not wait for mandatory order if you have a warning — roads become impassable<br>
 • Take documents, medications, phone, chargers, water, food, pets<br>
@@ -419,11 +473,11 @@ Most fire deaths are caused by smoke inhalation, not flames.<br><br>
 • Find the largest clearing possible<br>
 • Lie face down, cover body with soil or mineral earth if possible<br>
 • Breathe the air closest to the ground — it's coolest and has most oxygen<br>
-• Cover exposed skin<br>
-</div></details>
-
-<details class="card"><summary><span>⚡ Lightning Safety</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>When thunder roars, go indoors.</strong> You are at risk the entire time you can hear thunder.<br><br>
+• Cover exposed skin<br></div>
+</article>
+<article class="wiki-article" id="t-en-8" data-index="8">
+  <h2 class="wiki-title">Lightning Safety</h2>
+  <div class="wiki-body"><strong>When thunder roars, go indoors.</strong> You are at risk the entire time you can hear thunder.<br><br>
 <strong>Safe locations (in order of safety):</strong><br>
 1. Fully enclosed building (not open porch, gazebo, or carport)<br>
 2. Hard-topped metal vehicle with windows closed<br><br>
@@ -449,11 +503,11 @@ Most fire deaths are caused by smoke inhalation, not flames.<br><br>
 • Safe to touch — lightning does not persist in body<br>
 • Call emergency services immediately<br>
 • Begin CPR if not breathing and no pulse<br>
-• Watch for burns at entry and exit points on body<br>
-</div></details>
-
-<details class="card"><summary><span>🌪️ Tornado Safety</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Tornadoes can appear suddenly. You may have only seconds of warning.</strong><br><br>
+• Watch for burns at entry and exit points on body<br></div>
+</article>
+<article class="wiki-article" id="t-en-9" data-index="9">
+  <h2 class="wiki-title">Tornado Safety</h2>
+  <div class="wiki-body"><strong>Tornadoes can appear suddenly. You may have only seconds of warning.</strong><br><br>
 <strong>Warning signs:</strong><br>
 • Dark, greenish sky<br>
 • Large hail<br>
@@ -479,11 +533,11 @@ Most fire deaths are caused by smoke inhalation, not flames.<br><br>
 <strong>After:</strong><br>
 • Watch for downed power lines<br>
 • Avoid damaged buildings<br>
-• Take photos of damage for insurance<br>
-</div></details>
-
-<details class="card"><summary><span>❤️ CPR — Complete Guide</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>CPR can double or triple survival rates from cardiac arrest.</strong><br>
+• Take photos of damage for insurance<br></div>
+</article>
+<article class="wiki-article" id="t-en-10" data-index="10">
+  <h2 class="wiki-title">CPR — Complete Guide</h2>
+  <div class="wiki-body"><strong>CPR can double or triple survival rates from cardiac arrest.</strong><br>
 Every minute without CPR reduces survival by 10%. Don't wait for professionals if more than 4 minutes away.<br><br>
 <strong>Recognize cardiac arrest:</strong><br>
 • Unresponsive to taps and shouts<br>
@@ -521,11 +575,11 @@ Every minute without CPR reduces survival by 10%. Don't wait for professionals i
 • 2 fingers on sternum, just below nipple line<br>
 • Depth: 4cm (1.5 inches)<br>
 • Cover both mouth and nose with your mouth<br>
-• Rate: 100–120/min<br>
-</div></details>
-
-<details class="card"><summary><span>🩸 Severe Bleeding Control</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Severe bleeding can be fatal in 3–5 minutes. Act immediately.</strong><br><br>
+• Rate: 100–120/min<br></div>
+</article>
+<article class="wiki-article" id="t-en-11" data-index="11">
+  <h2 class="wiki-title">Severe Bleeding Control</h2>
+  <div class="wiki-body"><strong>Severe bleeding can be fatal in 3–5 minutes. Act immediately.</strong><br><br>
 <strong>Step 1 — Direct pressure:</strong><br>
 • Apply firm, continuous pressure with the cleanest material available (sterile gauze ideally)<br>
 • Do NOT remove the material — blood clots need time to form<br>
@@ -552,11 +606,11 @@ Commercial tourniquet (CAT, SOFTT-W) preferred — improvise if none available:<
 <strong>After controlling bleeding:</strong><br>
 • Keep person warm (shock risk)<br>
 • Lay them flat if possible (not if breathing difficulty or head injury)<br>
-• Keep monitoring — bleeding can restart<br>
-</div></details>
-
-<details class="card"><summary><span>🩹 Burns — Full Guide</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Burns by depth:</strong><br>
+• Keep monitoring — bleeding can restart<br></div>
+</article>
+<article class="wiki-article" id="t-en-12" data-index="12">
+  <h2 class="wiki-title">Burns — Full Guide</h2>
+  <div class="wiki-body"><strong>Burns by depth:</strong><br>
 • <strong>First degree:</strong> Red, dry, painful — like sunburn<br>
 • <strong>Second degree:</strong> Blisters, wet appearance, very painful<br>
 • <strong>Third degree:</strong> White, brown, or black; may not be painful (nerve damage); skin looks leathery<br><br>
@@ -585,11 +639,11 @@ Commercial tourniquet (CAT, SOFTT-W) preferred — improvise if none available:<
 <strong>Electrical burns:</strong><br>
 • Do not approach until power is confirmed off<br>
 • Electrical burns appear small externally but cause massive internal damage<br>
-• Always require emergency medical care — cardiac monitoring needed<br>
-</div></details>
-
-<details class="card"><summary><span>🫁 Choking — Complete Guide</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Recognize choking:</strong><br>
+• Always require emergency medical care — cardiac monitoring needed<br></div>
+</article>
+<article class="wiki-article" id="t-en-13" data-index="13">
+  <h2 class="wiki-title">Choking — Complete Guide</h2>
+  <div class="wiki-body"><strong>Recognize choking:</strong><br>
 • Clutching throat with one or both hands (universal sign)<br>
 • Cannot speak, cry, cough forcefully, or breathe<br>
 • High-pitched noise or no sound when attempting to breathe<br>
@@ -623,11 +677,11 @@ Commercial tourniquet (CAT, SOFTT-W) preferred — improvise if none available:<
 <strong>Self-choking (alone):</strong><br>
 • Call emergency services — even if you cannot speak, leave line open<br>
 • Perform self-abdominal thrusts<br>
-• Or thrust upper abdomen against hard edge of table or chair back<br>
-</div></details>
-
-<details class="card"><summary><span>🥶 Hypothermia</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Hypothermia occurs when core body temperature drops below 35°C (95°F).</strong><br>
+• Or thrust upper abdomen against hard edge of table or chair back<br></div>
+</article>
+<article class="wiki-article" id="t-en-14" data-index="14">
+  <h2 class="wiki-title">Hypothermia</h2>
+  <div class="wiki-body"><strong>Hypothermia occurs when core body temperature drops below 35°C (95°F).</strong><br>
 It can occur in temperatures above freezing — especially with wet clothing and wind.<br><br>
 <strong>Recognize by stages:</strong><br>
 • <strong>Mild (32–35°C):</strong> Shivering, numbness, clumsiness, slurred speech, confusion<br>
@@ -654,11 +708,11 @@ It can occur in temperatures above freezing — especially with wet clothing and
 • Do NOT rub<br>
 • Rewarm only if refreezing will NOT occur — refreezing after thawing causes far more damage<br>
 • Rewarm by immersing in warm water (40°C/104°F) for 15–30 minutes<br>
-• Cover loosely with clean bandages<br>
-</div></details>
-
-<details class="card"><summary><span>🌡️ Heat Stroke & Heat Exhaustion</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Heat stroke is life-threatening. Heat exhaustion is the warning before heat stroke.</strong><br><br>
+• Cover loosely with clean bandages<br></div>
+</article>
+<article class="wiki-article" id="t-en-15" data-index="15">
+  <h2 class="wiki-title">Heat Stroke & Heat Exhaustion</h2>
+  <div class="wiki-body"><strong>Heat stroke is life-threatening. Heat exhaustion is the warning before heat stroke.</strong><br><br>
 <strong>Heat Exhaustion:</strong><br>
 Signs: heavy sweating, cold pale clammy skin, fast weak pulse, nausea, weakness, headache, dizziness<br>
 • Move to cool place immediately<br>
@@ -684,11 +738,11 @@ Signs: HIGH body temperature (above 39.4°C/103°F), hot dry OR wet skin, rapid 
 • Avoid heavy exercise in peak heat (10am–4pm)<br>
 • Wear loose, light-colored, breathable clothing<br>
 • Never leave anyone (child, pet) in a parked vehicle even with windows cracked<br>
-• Check on elderly neighbors during heat waves<br>
-</div></details>
-
-<details class="card"><summary><span>🐍 Venomous Animal Bites & Stings</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Snake Bite:</strong><br>
+• Check on elderly neighbors during heat waves<br></div>
+</article>
+<article class="wiki-article" id="t-en-16" data-index="16">
+  <h2 class="wiki-title">Venomous Animal Bites & Stings</h2>
+  <div class="wiki-body"><strong>Snake Bite:</strong><br>
 • Move away from snake — do not approach or try to capture<br>
 • Keep the person calm and still — movement increases venom absorption<br>
 • Immobilize the bitten limb below heart level<br>
@@ -712,11 +766,11 @@ Signs: difficulty breathing, throat swelling, rapid weak pulse, hives, dizziness
 • Call emergency services immediately<br>
 • Lay person flat with legs elevated (unless breathing difficulty)<br>
 • Second EpiPen dose if no improvement after 5–15 minutes and EMS not yet arrived<br>
-• Even if symptoms improve: go to emergency room — biphasic reactions can occur 4–8 hours later<br>
-</div></details>
-
-<details class="card"><summary><span>🏥 Fractures & Sprains</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Fracture signs:</strong> Pain, swelling, deformity, bruising, inability to use limb, bone visible (open fracture)<br><br>
+• Even if symptoms improve: go to emergency room — biphasic reactions can occur 4–8 hours later<br></div>
+</article>
+<article class="wiki-article" id="t-en-17" data-index="17">
+  <h2 class="wiki-title">Fractures & Sprains</h2>
+  <div class="wiki-body"><strong>Fracture signs:</strong> Pain, swelling, deformity, bruising, inability to use limb, bone visible (open fracture)<br><br>
 <strong>Treatment — do not try to straighten fractures:</strong><br>
 • Immobilize the injured area in position found<br>
 • Splint using rigid object (stick, board, rolled magazine) padded with clothing<br>
@@ -738,11 +792,11 @@ If person has: neck/back pain, numbness, tingling, weakness in arms or legs, or 
 • Rest: stop activity<br>
 • Ice: apply for 20 minutes every 2–3 hours for 24–48 hours<br>
 • Compression: elastic bandage — not too tight<br>
-• Elevation: raise above heart level when possible<br>
-</div></details>
-
-<details class="card"><summary><span>😵 Head Injuries & Concussion</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Head injuries can be deceptive — appear mild then deteriorate rapidly.</strong><br><br>
+• Elevation: raise above heart level when possible<br></div>
+</article>
+<article class="wiki-article" id="t-en-18" data-index="18">
+  <h2 class="wiki-title">Head Injuries & Concussion</h2>
+  <div class="wiki-body"><strong>Head injuries can be deceptive — appear mild then deteriorate rapidly.</strong><br><br>
 <strong>Seek immediate emergency care if any of these:</strong><br>
 • Loss of consciousness (any duration)<br>
 • Confusion, disorientation, repeated questions<br>
@@ -767,11 +821,11 @@ If person has: neck/back pain, numbness, tingling, weakness in arms or legs, or 
 • Apply gentle pressure to scalp bleeding with clean cloth<br>
 • Do NOT apply pressure if skull deformity present<br>
 • Do NOT give aspirin or ibuprofen — can increase bleeding<br>
-• Do NOT leave alone for first 24 hours after even mild head injury<br>
-</div></details>
-
-<details class="card"><summary><span>🧪 Poisoning & Overdose</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Call Poison Control Center or emergency services IMMEDIATELY.</strong><br>
+• Do NOT leave alone for first 24 hours after even mild head injury<br></div>
+</article>
+<article class="wiki-article" id="t-en-19" data-index="19">
+  <h2 class="wiki-title">Poisoning & Overdose</h2>
+  <div class="wiki-body"><strong>Call Poison Control Center or emergency services IMMEDIATELY.</strong><br>
 Bring the container/substance with you to the phone or hospital.<br><br>
 <strong>General principles:</strong><br>
 • Do NOT induce vomiting unless specifically instructed by Poison Control<br>
@@ -802,11 +856,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 3. Place far arm across chest<br>
 4. Bend far knee up<br>
 5. Roll toward you, supporting head<br>
-6. Position top leg to support body, adjust arm under head to keep airway open<br>
-</div></details>
-
-<details class="card"><summary><span>🎒 72-Hour Emergency Kit — Complete Checklist</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Principle: 72 hours of self-sufficiency per person. Update every 6 months.</strong><br><br>
+6. Position top leg to support body, adjust arm under head to keep airway open<br></div>
+</article>
+<article class="wiki-article" id="t-en-20" data-index="20">
+  <h2 class="wiki-title">72-Hour Emergency Kit — Complete Checklist</h2>
+  <div class="wiki-body"><strong>Principle: 72 hours of self-sufficiency per person. Update every 6 months.</strong><br><br>
 <strong>Water:</strong><br>
 • 4 liters (1 gallon) per person per day minimum<br>
 • Include purification tablets or filter straw as backup<br>
@@ -875,11 +929,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 • Charged power bank (keep it charged)<br>
 • Phone charger cables<br>
 • Written list of important phone numbers<br>
-• Hand-crank emergency radio<br>
-</div></details>
-
-<details class="card"><summary><span>🚰 Emergency Water — Finding & Purifying</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>You can survive 3 weeks without food. Only 3 days without water.</strong><br><br>
+• Hand-crank emergency radio<br></div>
+</article>
+<article class="wiki-article" id="t-en-21" data-index="21">
+  <h2 class="wiki-title">Emergency Water — Finding & Purifying</h2>
+  <div class="wiki-body"><strong>You can survive 3 weeks without food. Only 3 days without water.</strong><br><br>
 <strong>Stored water sources in home (disaster situation):</strong><br>
 • Water heater tank: drain from bottom valve (60–80 gallons typical)<br>
 • Toilet tank (not bowl): clean water<br>
@@ -901,11 +955,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 • Seawater (increases dehydration)<br>
 • Flood water without thorough purification<br>
 • Visibly contaminated water (oil, foam, chemical smell) — no method makes all contamination safe<br>
-• Urine — very last resort, first void only, in hot dry environments only<br>
-</div></details>
-
-<details class="card"><summary><span>📡 Emergency Communication Without Power</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>When phones and internet fail, these methods still work:</strong><br><br>
+• Urine — very last resort, first void only, in hot dry environments only<br></div>
+</article>
+<article class="wiki-article" id="t-en-22" data-index="22">
+  <h2 class="wiki-title">Emergency Communication Without Power</h2>
+  <div class="wiki-body"><strong>When phones and internet fail, these methods still work:</strong><br><br>
 <strong>Radio:</strong><br>
 • AM/FM: emergency broadcasts, official information<br>
 • Weather radio (NOAA in USA): continuous broadcasts, specific alerts<br>
@@ -936,11 +990,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 • 000: Australia<br>
 • 110: Japan (police), China (police)<br>
 • 119: Japan (fire/medical), China (fire)<br>
-• 190: Brazil (police), 192: Brazil (medical), 193: Brazil (fire)<br>
-</div></details>
-
-<details class="card"><summary><span>🏃 Evacuation — Planning & Execution</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Having a plan before an emergency saves critical minutes.</strong><br><br>
+• 190: Brazil (police), 192: Brazil (medical), 193: Brazil (fire)<br></div>
+</article>
+<article class="wiki-article" id="t-en-23" data-index="23">
+  <h2 class="wiki-title">Evacuation — Planning & Execution</h2>
+  <div class="wiki-body"><strong>Having a plan before an emergency saves critical minutes.</strong><br><br>
 <strong>Know BEFORE emergency:</strong><br>
 • Your community's evacuation routes (at least 2 routes out)<br>
 • Location of local shelters<br>
@@ -971,10 +1025,9 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 <strong>Returning home:</strong><br>
 • Only return when officially declared safe<br>
 • Continue to avoid disaster areas<br>
-• Watch for hazards: downed power lines, damaged roads, gas leaks, structural damage<br>
-</div></details>
-</div>
-<div class="ib">
+• Watch for hazards: downed power lines, damaged roads, gas leaks, structural damage<br></div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Install on Your Device</h2>
   <p class="ib-note">&#10003; Once installed, opens instantly — works without internet.</p>
   
@@ -1005,13 +1058,37 @@ Bring the container/substance with you to the phone or hospital.<br><br>
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Always call local emergency services when possible.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-tr" data-dir="ltr" data-title="Afet Hazırlık Rehberi">
-<div class="hero"><h1 class="hero-title">Afet Hazırlık Rehberi</h1><p class="hero-sub">Hazır ol. Güvende kal. Başkalarına yardım et.</p><div class="badges"><span class="badge">Tamamen Ücretsiz</span><span class="badge">Reklam Yok</span><span class="badge">Takip Yok</span><span class="badge">Çevrimdışı</span><span class="badge">10 Dil</span><span class="badge">PWA</span></div><p class="hero-about">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber. İnternetsiz çalışır. Acil erişim için ana ekranınıza ekleyin.</p></div>
-<p class="sec-h">Konular</p>
-<div class="cards">
-<details class="card"><summary><span>🌍 Deprem — Öncesi</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Evinizi hazırlayın:</strong><br>
+<div class="hero"><h1 class="hero-title">Afet Hazırlık Rehberi</h1><p class="hero-sub">Hazırlıklı ol. Güvende kal. Başkalarına yardım et.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Deprem, sel, yangın ve acil durumlar için kapsamlı çevrimdışı rehber.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-tr-0" data-anchor="t-tr-0">Deprem — Öncesi</a></li>
+<li><a class="sb-link" href="#t-tr-1" data-anchor="t-tr-1">Deprem — Anında</a></li>
+<li><a class="sb-link" href="#t-tr-2" data-anchor="t-tr-2">Deprem — Sonrası</a></li>
+<li><a class="sb-link" href="#t-tr-3" data-anchor="t-tr-3">Enkaz Altında Kalma</a></li>
+<li><a class="sb-link" href="#t-tr-4" data-anchor="t-tr-4">Sel Güvenliği — Tam Rehber</a></li>
+<li><a class="sb-link" href="#t-tr-5" data-anchor="t-tr-5">Yangın Güvenliği — Tam Rehber</a></li>
+<li><a class="sb-link" href="#t-tr-6" data-anchor="t-tr-6">KPR — Tam Kılavuz</a></li>
+<li><a class="sb-link" href="#t-tr-7" data-anchor="t-tr-7">Kanama Kontrolü</a></li>
+<li><a class="sb-link" href="#t-tr-8" data-anchor="t-tr-8">Yanık — Tam Kılavuz</a></li>
+<li><a class="sb-link" href="#t-tr-9" data-anchor="t-tr-9">Hipotermi</a></li>
+<li><a class="sb-link" href="#t-tr-10" data-anchor="t-tr-10">Isı Çarpması & Isı Tükenmesi</a></li>
+<li><a class="sb-link" href="#t-tr-11" data-anchor="t-tr-11">72 Saatlik Acil Çanta — Tam Liste</a></li>
+<li><a class="sb-link" href="#t-tr-12" data-anchor="t-tr-12">Acil Su — Bulma ve Arıtma</a></li>
+<li><a class="sb-link" href="#t-tr-13" data-anchor="t-tr-13">Güç Olmadan Acil İletişim</a></li>
+<li><a class="sb-link" href="#t-tr-14" data-anchor="t-tr-14">Tahliye — Planlama ve Uygulama</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-tr-0" data-index="0">
+  <h2 class="wiki-title">Deprem — Öncesi</h2>
+  <div class="wiki-body"><strong>Evinizi hazırlayın:</strong><br>
 • Ağır mobilyaları (kitaplıklar, su ısıtıcıları, buzdolabı) kayışlarla duvara bağlayın<br>
 • Ağır nesneleri yüksek raflardan alçak raflara indirin<br>
 • Gaz, su ve elektrik kesim vanalarının yerini öğrenin — kapamayı pratik yapın<br>
@@ -1025,11 +1102,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 • Mahalle dışında bir aile buluşma noktası belirleyin<br>
 • İl dışında bir iletişim kişisi belirleyin (yerel hatlar meşgul olabilir)<br>
 • Acil çantayı kolay erişilebilir yerde tutun (bodrum değil)<br>
-• Her yatağın altında ayakkabı ve el feneri bulundurun<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Deprem — Anında</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>YER'E ÇÖK · KAPIN · TUTUN</strong><br><br>
+• Her yatağın altında ayakkabı ve el feneri bulundurun<br></div>
+</article>
+<article class="wiki-article" id="t-tr-1" data-index="1">
+  <h2 class="wiki-title">Deprem — Anında</h2>
+  <div class="wiki-body"><strong>YER'E ÇÖK · KAPIN · TUTUN</strong><br><br>
 <strong>İçeride:</strong><br>
 • Hemen el ve dizlere çök — devrilmeni önler<br>
 • Sağlam masa veya sıraya GİR, yoksa pencereden uzak iç duvara yönel<br>
@@ -1045,11 +1122,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 <strong>Araçtaysan:</strong><br>
 • Binalardan, ağaçlardan, köprülerden, elektrik tellerinden uzak yerde dur<br>
 • Araç içinde kal, emniyet kemeri takılı<br>
-• Sarsıntı bittikten sonra dikkatli ilerle — yollar ve köprüler hasarlı olabilir<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Deprem — Sonrası</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Artçı sarsıntılara hazır ol.</strong> Ana sarsıntı kadar yıkıcı olabilirler. Her biri için YER-KAPIN-TUTUN.<br><br>
+• Sarsıntı bittikten sonra dikkatli ilerle — yollar ve köprüler hasarlı olabilir<br></div>
+</article>
+<article class="wiki-article" id="t-tr-2" data-index="2">
+  <h2 class="wiki-title">Deprem — Sonrası</h2>
+  <div class="wiki-body"><strong>Artçı sarsıntılara hazır ol.</strong> Ana sarsıntı kadar yıkıcı olabilirler. Her biri için YER-KAPIN-TUTUN.<br><br>
 <strong>Binaya girmeden önce kontrol:</strong><br>
 • Görünür yapısal hasar: çatlak temel, eğik duvar, çökmüş bölümler<br>
 • Gaz kokusu: varsa hemen çık, kapıyı açık bırak, dışarıdan gaz şirketini ara<br>
@@ -1065,11 +1142,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 <strong>İletişim:</strong><br>
 • Aramak yerine mesaj at — hatlar doluyken SMS ulaşır<br>
 • İl dışı iletişim kişinle bağlantı kur<br>
-• Yerel radyoyu izle<br>
-</div></details>
-
-<details class="card"><summary><span>🌍 Enkaz Altında Kalma</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Sakin kal. Davranışların hayatta kalmayı belirler.</strong><br><br>
+• Yerel radyoyu izle<br></div>
+</article>
+<article class="wiki-article" id="t-tr-3" data-index="3">
+  <h2 class="wiki-title">Enkaz Altında Kalma</h2>
+  <div class="wiki-body"><strong>Sakin kal. Davranışların hayatta kalmayı belirler.</strong><br><br>
 <strong>İlk öncelikler:</strong><br>
 • Hareket etmeden önce yaralanmaları kontrol et — yaralanmaları kötüleştirme<br>
 • Ağzını ve burnunu kıyafetinle kapat — tozu filtreler<br>
@@ -1085,11 +1162,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 <strong>Durumu kötüleştirme:</strong><br>
 • Kibrit veya çakmak kullanma — gaz olabilir<br>
 • Neyi desteklediğini bilmeden ağır enkazı taşıma<br>
-• Çöküşe yol açabilecek yol açma girişimlerinden kaçın<br>
-</div></details>
-
-<details class="card"><summary><span>🌊 Sel Güvenliği — Tam Rehber</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Sel suyunda asla yürüme, yüzme veya araç kullanma.</strong><br>
+• Çöküşe yol açabilecek yol açma girişimlerinden kaçın<br></div>
+</article>
+<article class="wiki-article" id="t-tr-4" data-index="4">
+  <h2 class="wiki-title">Sel Güvenliği — Tam Rehber</h2>
+  <div class="wiki-body"><strong>Sel suyunda asla yürüme, yüzme veya araç kullanma.</strong><br>
 • 15 cm (6 inç) hızlı akan su bir yetişkini yıkabilir<br>
 • 60 cm (2 fit) su çoğu aracı sürükler<br>
 • Sel suyu kanalizasyon, kimyasallar ve molozla kirlenmiştir<br><br>
@@ -1113,11 +1190,11 @@ Bring the container/substance with you to the phone or hospital.<br><br>
 • Bot ve eldiven giy — moloz, kırık cam, kirlilik<br>
 • Temizlemeden önce hasarı fotoğrafla<br>
 • Sel suyuyla temas eden tüm yiyecekleri at<br>
-• Musluk suyu güvenli olduğu teyit edilene kadar kaynat veya şişe su kullan<br>
-</div></details>
-
-<details class="card"><summary><span>🔥 Yangın Güvenliği — Tam Rehber</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>ÇIK. DIŞARIDA KAL. DIŞARIDAN ARA.</strong><br>
+• Musluk suyu güvenli olduğu teyit edilene kadar kaynat veya şişe su kullan<br></div>
+</article>
+<article class="wiki-article" id="t-tr-5" data-index="5">
+  <h2 class="wiki-title">Yangın Güvenliği — Tam Rehber</h2>
+  <div class="wiki-body"><strong>ÇIK. DIŞARIDA KAL. DIŞARIDAN ARA.</strong><br>
 Yangın ölümlerinin çoğu alevler değil duman solumadan kaynaklanır.<br><br>
 <strong>Yangın alarmı çalınca:</strong><br>
 1. Alarmı yoksayma veya sahte alarm varsayma<br>
@@ -1136,11 +1213,11 @@ Yangın ölümlerinin çoğu alevler değil duman solumadan kaynaklanır.<br><br
 • YER'E DÜŞE<br>
 • YUVARLAN, alevler sönene kadar<br>
 • Yüzü ellerle kapat<br>
-• Yanığı 10–20 dakika soğuk akan suyla soğut<br>
-</div></details>
-
-<details class="card"><summary><span>❤️ KPR — Tam Kılavuz</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>KPR, kardiyak arrestten hayatta kalma oranını iki ila üç katına çıkarabilir.</strong><br>
+• Yanığı 10–20 dakika soğuk akan suyla soğut<br></div>
+</article>
+<article class="wiki-article" id="t-tr-6" data-index="6">
+  <h2 class="wiki-title">KPR — Tam Kılavuz</h2>
+  <div class="wiki-body"><strong>KPR, kardiyak arrestten hayatta kalma oranını iki ila üç katına çıkarabilir.</strong><br>
 KPR yapılmayan her dakika hayatta kalma ihtimalini %10 düşürür.<br><br>
 <strong>Kardiyak arresti tanı:</strong><br>
 • Vurmalara ve seslere tepki yok<br>
@@ -1166,11 +1243,11 @@ KPR yapılmayan her dakika hayatta kalma ihtimalini %10 düşürür.<br><br>
 7. <strong>AED:</strong><br>
    • Aç ve sesli talimatları izle<br>
    • Şok vermeden önce herkesi uzaklaştır<br>
-   • Şoktan hemen sonra KPR'a devam et<br>
-</div></details>
-
-<details class="card"><summary><span>🩸 Kanama Kontrolü</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Şiddetli kanama 3–5 dakikada ölümcül olabilir. Hemen harekete geç.</strong><br><br>
+   • Şoktan hemen sonra KPR'a devam et<br></div>
+</article>
+<article class="wiki-article" id="t-tr-7" data-index="7">
+  <h2 class="wiki-title">Kanama Kontrolü</h2>
+  <div class="wiki-body"><strong>Şiddetli kanama 3–5 dakikada ölümcül olabilir. Hemen harekete geç.</strong><br><br>
 <strong>Adım 1 — Doğrudan bası:</strong><br>
 • Mevcut en temiz malzemeyle (ideal: steril gazlı bez) sürekli güçlü bası uygula<br>
 • Malzemeyi KALDIRMA — kan pıhtılaşmak için zamana ihtiyaç duyar<br>
@@ -1186,11 +1263,11 @@ KPR yapılmayan her dakika hayatta kalma ihtimalini %10 düşürür.<br><br>
 • Kanama duruncaya kadar sık<br>
 • Uygulama saatini not et — deriye veya turnikeye yaz<br>
 • Sahada ÇIKARMA veya GEVŞETME — yalnızca sağlık uzmanları gevşetir<br>
-• Doğru uygulanan turnike ağrı verir — bu kabul edilebilir, çalıştığını gösterir<br>
-</div></details>
-
-<details class="card"><summary><span>🩹 Yanık — Tam Kılavuz</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Isı kaynağından uzaklaştır. HEMEN 10–20 dakika soğuk akan su altında soğut.</strong><br><br>
+• Doğru uygulanan turnike ağrı verir — bu kabul edilebilir, çalıştığını gösterir<br></div>
+</article>
+<article class="wiki-article" id="t-tr-8" data-index="8">
+  <h2 class="wiki-title">Yanık — Tam Kılavuz</h2>
+  <div class="wiki-body"><strong>Isı kaynağından uzaklaştır. HEMEN 10–20 dakika soğuk akan su altında soğut.</strong><br><br>
 <strong>ASLA yapma:</strong><br>
 • Buz veya buzlu su — doku hasarını artırır<br>
 • Tereyağı, yağ, krem veya diş macunu — enfeksiyon riskini artırır<br>
@@ -1207,11 +1284,11 @@ KPR yapılmayan her dakika hayatta kalma ihtimalini %10 düşürür.<br><br>
 • Kirlenmiş kıyafetleri çıkar (eldivenle veya su geçirmez koruma ile)<br>
 • 20–30 dakika bol akan suyla yıka<br>
 • Asidi baz veya bazı asit ile nötralize etmeye çalışma<br>
-• Göz maruziyeti: 15–20 dakika gözü suyla yıka<br>
-</div></details>
-
-<details class="card"><summary><span>🥶 Hipotermi</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Hipotermi, vücut çekirdek sıcaklığı 35°C'nin altına düştüğünde oluşur.</strong><br>
+• Göz maruziyeti: 15–20 dakika gözü suyla yıka<br></div>
+</article>
+<article class="wiki-article" id="t-tr-9" data-index="9">
+  <h2 class="wiki-title">Hipotermi</h2>
+  <div class="wiki-body"><strong>Hipotermi, vücut çekirdek sıcaklığı 35°C'nin altına düştüğünde oluşur.</strong><br>
 Sıfırın üzerindeki sıcaklıklarda da oluşabilir — özellikle ıslak giysi ve rüzgarla.<br><br>
 <strong>Kritik işaret: Titreyen birinin titremesinin durması — durumun iyileştiğini değil, kötüleştiğini gösterir.</strong><br><br>
 <strong>Tedavi:</strong><br>
@@ -1223,11 +1300,11 @@ Sıfırın üzerindeki sıcaklıklarda da oluşabilir — özellikle ıslak giys
 • Bilinci yerindeyse ve yutabiliyorsa: sıcak tatlı içecekler (ALKOL DEĞİL — alkol ısı kaybını artırır)<br>
 • Boyun, koltuk altı ve kasıklara hafif ısı uygula (vücudun çekirdek bölgeleri)<br>
 • Uzuvları kuvvetlice ovma — soğuk kanı merkeze gönderir<br>
-• Uzuvlara doğrudan ısı uygulama (ısıtma pedi, sıcak su)<br>
-</div></details>
-
-<details class="card"><summary><span>🌡️ Isı Çarpması & Isı Tükenmesi</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Isı çarpması hayatı tehdit eder. Isı tükenmesi, ısı çarpmasından önceki uyarıdır.</strong><br><br>
+• Uzuvlara doğrudan ısı uygulama (ısıtma pedi, sıcak su)<br></div>
+</article>
+<article class="wiki-article" id="t-tr-10" data-index="10">
+  <h2 class="wiki-title">Isı Çarpması & Isı Tükenmesi</h2>
+  <div class="wiki-body"><strong>Isı çarpması hayatı tehdit eder. Isı tükenmesi, ısı çarpmasından önceki uyarıdır.</strong><br><br>
 <strong>Isı Tükenmesi:</strong><br>
 Belirtiler: bol terleme, soğuk soluk yapışkan cilt, hızlı zayıf nabız, bulantı, halsizlik, baş ağrısı<br>
 • Hemen serin yere git<br>
@@ -1242,11 +1319,11 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
   — Boyun, koltuk altı ve kasıklara buz paketi uygula<br>
   — Soğuk suyla ıslatıp vantilatörle serinlet<br>
 • Kişi tam bilinçli değilse sıvı verme<br>
-• Aspirin veya parasetamol verme — karaciğer hasarını kötüleştirebilir<br>
-</div></details>
-
-<details class="card"><summary><span>🎒 72 Saatlik Acil Çanta — Tam Liste</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Kişi başı 72 saatlik öz-yeterlilik. Her 6 ayda bir güncelle.</strong><br><br>
+• Aspirin veya parasetamol verme — karaciğer hasarını kötüleştirebilir<br></div>
+</article>
+<article class="wiki-article" id="t-tr-11" data-index="11">
+  <h2 class="wiki-title">72 Saatlik Acil Çanta — Tam Liste</h2>
+  <div class="wiki-body"><strong>Kişi başı 72 saatlik öz-yeterlilik. Her 6 ayda bir güncelle.</strong><br><br>
 <strong>Su:</strong><br>
 • Kişi başı günlük minimum 4 litre<br>
 • Yedek olarak arıtma tableti veya filtre saman<br><br>
@@ -1298,11 +1375,11 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 • Şarj edilmiş güç bankası (şarjlı tut)<br>
 • Telefon şarj kabloları<br>
 • Önemli telefon numaralarının yazılı listesi<br>
-• El çevirişli acil durum radyosu<br>
-</div></details>
-
-<details class="card"><summary><span>🚰 Acil Su — Bulma ve Arıtma</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Yiyeceksiz 3 hafta hayatta kalabilirsin. Susuz yalnızca 3 gün.</strong><br><br>
+• El çevirişli acil durum radyosu<br></div>
+</article>
+<article class="wiki-article" id="t-tr-12" data-index="12">
+  <h2 class="wiki-title">Acil Su — Bulma ve Arıtma</h2>
+  <div class="wiki-body"><strong>Yiyeceksiz 3 hafta hayatta kalabilirsin. Susuz yalnızca 3 gün.</strong><br><br>
 <strong>Evde saklı su kaynakları:</strong><br>
 • Su ısıtıcısı tankı: altındaki valften boşalt (60-80 litre genellikle)<br>
 • Tuvalet sarnıcı (çanaktan değil): temiz su<br>
@@ -1322,11 +1399,11 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 <strong>İÇME:</strong><br>
 • Deniz suyu (susuzluğu artırır)<br>
 • Arıtılmamış sel suyu<br>
-• Görünür şekilde kirlenmiş su (yağ, köpük, kimyasal koku)<br>
-</div></details>
-
-<details class="card"><summary><span>📡 Güç Olmadan Acil İletişim</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Telefonlar ve internet çalışmayınca bunlar hâlâ işe yarar:</strong><br><br>
+• Görünür şekilde kirlenmiş su (yağ, köpük, kimyasal koku)<br></div>
+</article>
+<article class="wiki-article" id="t-tr-13" data-index="13">
+  <h2 class="wiki-title">Güç Olmadan Acil İletişim</h2>
+  <div class="wiki-body"><strong>Telefonlar ve internet çalışmayınca bunlar hâlâ işe yarar:</strong><br><br>
 <strong>Radyo:</strong><br>
 • AM/FM: acil yayınlar, resmi bilgi<br>
 • El çevirişli radyo: elektrik veya pil olmadan çalışır<br><br>
@@ -1349,11 +1426,11 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 • 999: Birleşik Krallık<br>
 • 000: Avustralya<br>
 • 110: Japonya (polis), Çin (polis)<br>
-• 119: Japonya (yangın/sağlık), Çin (yangın)<br>
-</div></details>
-
-<details class="card"><summary><span>🏃 Tahliye — Planlama ve Uygulama</span><span class="c-arr">&#9662;</span></summary><div class="card-body">
-<strong>Acil öncesi plan yapmak kritik dakikalar kazandırır.</strong><br><br>
+• 119: Japonya (yangın/sağlık), Çin (yangın)<br></div>
+</article>
+<article class="wiki-article" id="t-tr-14" data-index="14">
+  <h2 class="wiki-title">Tahliye — Planlama ve Uygulama</h2>
+  <div class="wiki-body"><strong>Acil öncesi plan yapmak kritik dakikalar kazandırır.</strong><br><br>
 <strong>Acil öncesi bilinmesi gerekenler:</strong><br>
 • Toplumunun tahliye güzergahları (en az 2 güzergah)<br>
 • Yerel barınak konumları<br>
@@ -1372,10 +1449,9 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 • Unutulan eşyalar için geri dönme<br><br>
 <strong>Eve dönüş:</strong><br>
 • Yalnızca resmi olarak güvenli ilan edilince geri dön<br>
-• Tehlikeleri izle: devrilmiş elektrik hatları, hasarlı yollar, gaz sızıntıları<br>
-</div></details>
-</div>
-<div class="ib">
+• Tehlikeleri izle: devrilmiş elektrik hatları, hasarlı yollar, gaz sızıntıları<br></div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Cihazınıza Kurun</h2>
   <p class="ib-note">&#10003; Kurulduktan sonra internetsiz açılır.</p>
   <div class="ib-grid">
@@ -1402,12 +1478,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; Yalnızca eğitim amaçlıdır. Mümkün olduğunda yerel acil servisleri arayın.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-ar" data-dir="rtl" data-title="دليل الاستعداد للكوارث">
-<div class="hero"><h1 class="hero-title">دليل الاستعداد للكوارث</h1><p class="hero-sub">كن مستعداً. ابق آمناً.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">دليل شامل دون اتصال للزلازل والفيضانات والحرائق وحالات الطوارئ. يعمل دون إنترنت.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">الدولي: 112 | السعودية: 911 | مصر: 123 | الإمارات: 999</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">دليل الاستعداد للكوارث</h1><p class="hero-sub">كن مستعداً. ابق آمناً. ساعد الآخرين.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">دليل شامل للطوارئ يعمل دون اتصال بالإنترنت.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-ar-0" data-anchor="t-ar-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-ar-1" data-anchor="t-ar-1">Flood</a></li>
+<li><a class="sb-link" href="#t-ar-2" data-anchor="t-ar-2">Fire</a></li>
+<li><a class="sb-link" href="#t-ar-3" data-anchor="t-ar-3">CPR</a></li>
+<li><a class="sb-link" href="#t-ar-4" data-anchor="t-ar-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-ar-5" data-anchor="t-ar-5">Burns</a></li>
+<li><a class="sb-link" href="#t-ar-6" data-anchor="t-ar-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-ar-7" data-anchor="t-ar-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-ar-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-ar-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-ar-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-ar-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-ar-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-ar-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-ar-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-ar-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">الدولي: 112 | السعودية: 911 | مصر: 123 | الإمارات: 999</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">ثبّت على جهازك</h2>
   <p class="ib-note">&#10003; يفتح فوراً بدون إنترنت.</p>
   <div class="ib-grid">
@@ -1434,12 +1558,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-es" data-dir="ltr" data-title="Guía de Preparación ante Desastres">
-<div class="hero"><h1 class="hero-title">Guía de Preparación ante Desastres</h1><p class="hero-sub">Prepárate. Mantente seguro.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Guía offline completa para terremotos, inundaciones, incendios y emergencias. Funciona sin internet.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">España: 112 | México: 911 | Argentina: 911 | Colombia: 123 | Internacional: 112</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">Guía de Preparación ante Desastres</h1><p class="hero-sub">Prepárate. Mantente seguro. Ayuda a otros.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Una guía offline completa para terremotos, inundaciones, incendios y emergencias.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-es-0" data-anchor="t-es-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-es-1" data-anchor="t-es-1">Flood</a></li>
+<li><a class="sb-link" href="#t-es-2" data-anchor="t-es-2">Fire</a></li>
+<li><a class="sb-link" href="#t-es-3" data-anchor="t-es-3">CPR</a></li>
+<li><a class="sb-link" href="#t-es-4" data-anchor="t-es-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-es-5" data-anchor="t-es-5">Burns</a></li>
+<li><a class="sb-link" href="#t-es-6" data-anchor="t-es-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-es-7" data-anchor="t-es-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-es-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-es-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-es-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-es-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-es-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-es-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-es-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-es-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">España: 112 | México: 911 | Argentina: 911 | Colombia: 123 | Internacional: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Instala en tu Dispositivo</h2>
   <p class="ib-note">&#10003; Tras instalar, abre sin internet.</p>
   <div class="ib-grid">
@@ -1466,12 +1638,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-pt" data-dir="ltr" data-title="Guia de Preparação para Desastres">
-<div class="hero"><h1 class="hero-title">Guia de Preparação para Desastres</h1><p class="hero-sub">Esteja pronto. Fique seguro.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Guia offline completo para terremotos, enchentes, incêndios e emergências. Funciona sem internet.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Brasil: 192/193/190 | Portugal: 112 | Internacional: 112</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">Guia de Preparação para Desastres</h1><p class="hero-sub">Esteja preparado. Fique seguro. Ajude os outros.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Um guia offline completo para terremotos, inundações, incêndios e emergências.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-pt-0" data-anchor="t-pt-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-pt-1" data-anchor="t-pt-1">Flood</a></li>
+<li><a class="sb-link" href="#t-pt-2" data-anchor="t-pt-2">Fire</a></li>
+<li><a class="sb-link" href="#t-pt-3" data-anchor="t-pt-3">CPR</a></li>
+<li><a class="sb-link" href="#t-pt-4" data-anchor="t-pt-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-pt-5" data-anchor="t-pt-5">Burns</a></li>
+<li><a class="sb-link" href="#t-pt-6" data-anchor="t-pt-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-pt-7" data-anchor="t-pt-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-pt-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-pt-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-pt-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-pt-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-pt-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-pt-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-pt-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-pt-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">Brasil: 192/193/190 | Portugal: 112 | Internacional: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Instale no Seu Dispositivo</h2>
   <p class="ib-note">&#10003; Após instalar, abre sem internet.</p>
   <div class="ib-grid">
@@ -1498,12 +1718,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
-<div class="ls" id="l-ru" data-dir="ltr" data-title="Руководство по готовности к бедствиям">
-<div class="hero"><h1 class="hero-title">Руководство по готовности к бедствиям</h1><p class="hero-sub">Будьте готовы. Оставайтесь в безопасности.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Комплексное офлайн-руководство по землетрясениям, наводнениям, пожарам и ЧС. Работает без интернета.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Россия: 112 | Международный: 112</div></details></div>
-<div class="ib">
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
+<div class="ls" id="l-ru" data-dir="ltr" data-title="Руководство по подготовке к катастрофам">
+<div class="hero"><h1 class="hero-title">Руководство по подготовке к катастрофам</h1><p class="hero-sub">Будьте готовы. Оставайтесь в безопасности.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Полное офлайн-руководство для землетрясений, наводнений, пожаров и чрезвычайных ситуаций.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-ru-0" data-anchor="t-ru-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-ru-1" data-anchor="t-ru-1">Flood</a></li>
+<li><a class="sb-link" href="#t-ru-2" data-anchor="t-ru-2">Fire</a></li>
+<li><a class="sb-link" href="#t-ru-3" data-anchor="t-ru-3">CPR</a></li>
+<li><a class="sb-link" href="#t-ru-4" data-anchor="t-ru-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-ru-5" data-anchor="t-ru-5">Burns</a></li>
+<li><a class="sb-link" href="#t-ru-6" data-anchor="t-ru-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-ru-7" data-anchor="t-ru-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-ru-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-ru-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-ru-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-ru-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-ru-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-ru-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-ru-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-ru-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">Россия: 112 | Международный: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Установите на устройство</h2>
   <p class="ib-note">&#10003; После установки открывается без интернета.</p>
   <div class="ib-grid">
@@ -1530,12 +1798,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
-<div class="ls" id="l-zh" data-dir="ltr" data-title="灾难准备指南">
-<div class="hero"><h1 class="hero-title">灾难准备指南</h1><p class="hero-sub">做好准备。保持安全。</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">地震、洪水、火灾和紧急情况的全面离线指南。无需网络。</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">中国: 110/119/120 | 国际: 112</div></details></div>
-<div class="ib">
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
+<div class="ls" id="l-zh" data-dir="ltr" data-title="灾害准备指南">
+<div class="hero"><h1 class="hero-title">灾害准备指南</h1><p class="hero-sub">做好准备。保持安全。帮助他人。</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">地震、洪水、火灾和紧急情况的综合离线指南。</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-zh-0" data-anchor="t-zh-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-zh-1" data-anchor="t-zh-1">Flood</a></li>
+<li><a class="sb-link" href="#t-zh-2" data-anchor="t-zh-2">Fire</a></li>
+<li><a class="sb-link" href="#t-zh-3" data-anchor="t-zh-3">CPR</a></li>
+<li><a class="sb-link" href="#t-zh-4" data-anchor="t-zh-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-zh-5" data-anchor="t-zh-5">Burns</a></li>
+<li><a class="sb-link" href="#t-zh-6" data-anchor="t-zh-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-zh-7" data-anchor="t-zh-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-zh-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-zh-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-zh-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-zh-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-zh-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-zh-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-zh-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-zh-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">中国: 110/119/120 | 国际: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">安装到您的设备</h2>
   <p class="ib-note">&#10003; 安装后无网络即可打开。</p>
   <div class="ib-grid">
@@ -1562,12 +1878,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-de" data-dir="ltr" data-title="Katastrophenschutz-Leitfaden">
-<div class="hero"><h1 class="hero-title">Katastrophenschutz-Leitfaden</h1><p class="hero-sub">Sei vorbereitet. Bleib sicher.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle. Funktioniert offline.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Deutschland: 110/112 | Österreich: 112 | Schweiz: 117/118 | International: 112</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">Katastrophenschutz-Leitfaden</h1><p class="hero-sub">Sei vorbereitet. Bleib sicher. Hilf anderen.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Ein umfassender Offline-Leitfaden für Erdbeben, Überschwemmungen, Brände und Notfälle.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-de-0" data-anchor="t-de-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-de-1" data-anchor="t-de-1">Flood</a></li>
+<li><a class="sb-link" href="#t-de-2" data-anchor="t-de-2">Fire</a></li>
+<li><a class="sb-link" href="#t-de-3" data-anchor="t-de-3">CPR</a></li>
+<li><a class="sb-link" href="#t-de-4" data-anchor="t-de-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-de-5" data-anchor="t-de-5">Burns</a></li>
+<li><a class="sb-link" href="#t-de-6" data-anchor="t-de-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-de-7" data-anchor="t-de-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-de-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-de-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-de-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-de-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-de-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-de-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-de-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-de-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">Deutschland: 110/112 | Österreich: 112 | Schweiz: 117/118 | International: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Auf Gerät installieren</h2>
   <p class="ib-note">&#10003; Nach Installation ohne Internet nutzbar.</p>
   <div class="ib-grid">
@@ -1594,12 +1958,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-fr" data-dir="ltr" data-title="Guide de Préparation aux Catastrophes">
-<div class="hero"><h1 class="hero-title">Guide de Préparation aux Catastrophes</h1><p class="hero-sub">Soyez prêt. Restez en sécurité.</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Guide hors ligne complet pour séismes, inondations, incendies et urgences. Fonctionne hors ligne.</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">France: 15/17/18 | Belgique: 112 | Suisse: 144/117 | International: 112</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">Guide de Préparation aux Catastrophes</h1><p class="hero-sub">Soyez prêt. Restez en sécurité. Aidez les autres.</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">Un guide hors ligne complet pour les tremblements de terre, inondations, incendies et urgences.</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-fr-0" data-anchor="t-fr-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-fr-1" data-anchor="t-fr-1">Flood</a></li>
+<li><a class="sb-link" href="#t-fr-2" data-anchor="t-fr-2">Fire</a></li>
+<li><a class="sb-link" href="#t-fr-3" data-anchor="t-fr-3">CPR</a></li>
+<li><a class="sb-link" href="#t-fr-4" data-anchor="t-fr-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-fr-5" data-anchor="t-fr-5">Burns</a></li>
+<li><a class="sb-link" href="#t-fr-6" data-anchor="t-fr-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-fr-7" data-anchor="t-fr-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-fr-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-fr-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-fr-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-fr-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-fr-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-fr-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-fr-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-fr-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">France: 15/17/18 | Belgique: 112 | Suisse: 144/117 | International: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">Installer sur votre Appareil</h2>
   <p class="ib-note">&#10003; Après installation, ouvre sans internet.</p>
   <div class="ib-grid">
@@ -1626,12 +2038,60 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
+  </div>
+</div>
+</div>
 <div class="ls" id="l-ja" data-dir="ltr" data-title="災害対策ガイド">
-<div class="hero"><h1 class="hero-title">災害対策ガイド</h1><p class="hero-sub">備えよう。安全でいよう。</p><div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">地震・洪水・火災・緊急事態の総合オフラインガイド。インターネット不要。</p></div>
-<p class="sec-h">Topics</p>
-<div class="cards"><details class="card"><summary><span>Earthquake</span><span class="c-arr">&#9662;</span></summary><div class="card-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div></details><details class="card"><summary><span>Flood</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div></details><details class="card"><summary><span>Fire</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div></details><details class="card"><summary><span>CPR</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div></details><details class="card"><summary><span>Bleeding</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div></details><details class="card"><summary><span>Burns</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div></details><details class="card"><summary><span>Emergency Kit</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div></details><details class="card"><summary><span>Emergency Numbers</span><span class="c-arr">&#9662;</span></summary><div class="card-body">日本: 110/119 | 国際: 112</div></details></div>
-<div class="ib">
+<div class="hero"><h1 class="hero-title">災害対策ガイド</h1><p class="hero-sub">備えよう。安全でいよう。他の人を助けよう。</p><div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div><p class="hero-about">地震、洪水、火災、緊急事態のための包括的なオフラインガイド。</p></div>
+
+<div class="wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Topics">
+    <div class="sb-header">Contents</div>
+    <ul class="sb-list"><li><a class="sb-link" href="#t-ja-0" data-anchor="t-ja-0">Earthquake</a></li>
+<li><a class="sb-link" href="#t-ja-1" data-anchor="t-ja-1">Flood</a></li>
+<li><a class="sb-link" href="#t-ja-2" data-anchor="t-ja-2">Fire</a></li>
+<li><a class="sb-link" href="#t-ja-3" data-anchor="t-ja-3">CPR</a></li>
+<li><a class="sb-link" href="#t-ja-4" data-anchor="t-ja-4">Bleeding</a></li>
+<li><a class="sb-link" href="#t-ja-5" data-anchor="t-ja-5">Burns</a></li>
+<li><a class="sb-link" href="#t-ja-6" data-anchor="t-ja-6">Emergency Kit</a></li>
+<li><a class="sb-link" href="#t-ja-7" data-anchor="t-ja-7">Emergency Numbers</a></li></ul>
+  </nav>
+  <div class="wiki-content">
+    <article class="wiki-article" id="t-ja-0" data-index="0">
+  <h2 class="wiki-title">Earthquake</h2>
+  <div class="wiki-body">DROP · COVER · HOLD ON. Away from windows. After: expect aftershocks, don't enter damaged buildings.</div>
+</article>
+<article class="wiki-article" id="t-ja-1" data-index="1">
+  <h2 class="wiki-title">Flood</h2>
+  <div class="wiki-body">Never walk/drive in floodwater. Move to higher ground. Turn off utilities.</div>
+</article>
+<article class="wiki-article" id="t-ja-2" data-index="2">
+  <h2 class="wiki-title">Fire</h2>
+  <div class="wiki-body">Get out immediately. Stay low. Test door before opening. STOP DROP ROLL if clothing ignites.</div>
+</article>
+<article class="wiki-article" id="t-ja-3" data-index="3">
+  <h2 class="wiki-title">CPR</h2>
+  <div class="wiki-body">Call 112. Push hard and fast center of chest 100-120/min. If trained: 30 compressions + 2 breaths.</div>
+</article>
+<article class="wiki-article" id="t-ja-4" data-index="4">
+  <h2 class="wiki-title">Bleeding</h2>
+  <div class="wiki-body">Firm direct pressure. Don't remove first cloth. Tourniquet for life-threatening limb bleeding.</div>
+</article>
+<article class="wiki-article" id="t-ja-5" data-index="5">
+  <h2 class="wiki-title">Burns</h2>
+  <div class="wiki-body">Cool with running cold water 10-20 min. No ice. Cover loosely.</div>
+</article>
+<article class="wiki-article" id="t-ja-6" data-index="6">
+  <h2 class="wiki-title">Emergency Kit</h2>
+  <div class="wiki-body">Water 4L/person/day×3 days · Food · First aid · Flashlight · Radio · Whistle · Documents · Power bank</div>
+</article>
+<article class="wiki-article" id="t-ja-7" data-index="7">
+  <h2 class="wiki-title">Emergency Numbers</h2>
+  <div class="wiki-body">日本: 110/119 | 国際: 112</div>
+</article>
+    <div class="ib">
   <h2 class="ib-h">デバイスにインストール</h2>
   <p class="ib-note">&#10003; インストール後はオフラインで即座に開きます。</p>
   <div class="ib-grid">
@@ -1658,15 +2118,13 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
       </button>
     </div>
   </div>
-</div><p class="disc">&#9888; For education only. Call local emergency services.</p></div>
-
-<div class="share-section" id="share-section">
-  <p class="share-label" id="share-label">Share</p>
-  <div class="share-grid" id="share-grid">
-    <!-- share buttons injected by JS -->
+</div>
+    <p class="disc">&#9888; For educational purposes only. Not a substitute for professional emergency services. Call local emergency services when possible.</p>
   </div>
 </div>
 </div>
+</div>
+
 <footer class="foot">
   <div class="foot-wrap">
     <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> &#8212; built for humanity, free forever</p>
@@ -1682,437 +2140,229 @@ Belirtiler: YÜKSEK vücut sıcaklığı (39.4°C'nin üstü), sıcak kuru VEYA 
 </footer>
 <script>
 (function(){
-  "use strict";
-  var LANGS   = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
-  var FLAGS   = {"en": {"flag": "🇬🇧", "name": "English"}, "tr": {"flag": "🇹🇷", "name": "Türkçe"}, "ar": {"flag": "🇸🇦", "name": "العربية"}, "es": {"flag": "🇪🇸", "name": "Español"}, "pt": {"flag": "🇧🇷", "name": "Português"}, "ru": {"flag": "🇷🇺", "name": "Русский"}, "zh": {"flag": "🇨🇳", "name": "中文"}, "de": {"flag": "🇩🇪", "name": "Deutsch"}, "fr": {"flag": "🇫🇷", "name": "Français"}, "ja": {"flag": "🇯🇵", "name": "日本語"}};
-  var DOMAIN  = "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/";
-  var REPO    = "disaster-guide";
-  var KEY     = REPO + "-lang";
+  // ---- Dil dropdown ----
+  var SITE='disaster-guide';
+  var btn=document.getElementById('ldrop-btn-'+SITE);
+  var menu=document.getElementById('ldrop-menu-'+SITE);
+  var flagEl=document.getElementById('ldrop-flag-'+SITE);
+  var nameEl=document.getElementById('ldrop-name-'+SITE);
+  var saved=localStorage.getItem('lang-'+SITE)||'en';
+  var LANGS={
+    en:{flag:'&#127468;&#127463;',name:'English'},
+    tr:{flag:'&#127481;&#127479;',name:'Türkçe'},
+    ar:{flag:'&#127480;&#127462;',name:'العربية'},
+    es:{flag:'&#127466;&#127480;',name:'Español'},
+    pt:{flag:'&#127463;&#127479;',name:'Português'},
+    ru:{flag:'&#127479;&#127482;',name:'Русский'},
+    zh:{flag:'&#127464;&#127475;',name:'中文'},
+    de:{flag:'&#127465;&#127466;',name:'Deutsch'},
+    fr:{flag:'&#127467;&#127479;',name:'Français'},
+    ja:{flag:'&#127471;&#127477;',name:'日本語'}
+  };
 
-  var dropBtn  = document.getElementById("ldrop-btn-" + REPO);
-  var dropMenu = document.getElementById("ldrop-menu-" + REPO);
-  var dropFlag = document.getElementById("ldrop-flag-" + REPO);
-  var dropName = document.getElementById("ldrop-name-" + REPO);
-  var secs     = document.querySelectorAll(".ls");
-
-  function closeDrop(){
-    if(!dropMenu) return;
-    dropMenu.classList.remove("open");
-    if(dropBtn){ dropBtn.classList.remove("open"); dropBtn.setAttribute("aria-expanded","false"); }
-  }
-  if(dropBtn){
-    dropBtn.addEventListener("click", function(e){
-      e.stopPropagation();
-      var open = dropMenu.classList.toggle("open");
-      dropBtn.classList.toggle("open", open);
-      dropBtn.setAttribute("aria-expanded", open);
-    });
-  }
-  document.addEventListener("click", closeDrop);
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrop(); });
-
-  function show(code){
-    if(LANGS.indexOf(code)===-1) code="en";
-    secs.forEach(function(s){ s.classList.remove("show"); });
-    var sec = document.getElementById("l-" + code);
-    if(sec){
-      sec.classList.add("show");
-      document.documentElement.lang = code;
-      document.documentElement.dir  = sec.dataset.dir || "ltr";
+  function showLang(lang){
+    document.querySelectorAll('.ls').forEach(function(el){el.classList.remove('show')});
+    var el=document.getElementById('l-'+lang);
+    if(!el) lang='en', el=document.getElementById('l-en');
+    el.classList.add('show');
+    var dir=el.getAttribute('data-dir')||'ltr';
+    document.documentElement.setAttribute('dir',dir);
+    document.documentElement.setAttribute('lang',lang);
+    var t=el.getAttribute('data-title')||'';
+    document.getElementById('nav-t').textContent=t;
+    if(LANGS[lang]){
+      flagEl.innerHTML=LANGS[lang].flag;
+      nameEl.textContent=LANGS[lang].name;
     }
-    var nt = document.getElementById("nav-t");
-    if(nt && sec) nt.textContent = sec.dataset.title || "";
-    var fl = FLAGS[code];
-    if(fl){
-      if(dropFlag) dropFlag.textContent = fl.flag;
-      if(dropName) dropName.textContent = fl.name;
-    }
-    document.querySelectorAll(".ldrop-item").forEach(function(item){
-      item.classList.toggle("active", item.dataset.lang === code);
+    document.querySelectorAll('.ldrop-item').forEach(function(it){
+      it.classList.toggle('active',it.getAttribute('data-lang')===lang);
     });
-    if(window.updateShareLinks) window.updateShareLinks(code);
-    closeDrop();
-    try{ localStorage.setItem(KEY, code); } catch(e){}
+    localStorage.setItem('lang-'+SITE,lang);
+    // Arama temizle
+    var si=document.getElementById('search-input');
+    if(si){si.value='';clearSearch();}
+    // Sidebar ilk elementi aktif et
+    activateSidebar(lang, 0);
+    // RTL search placeholder
+    updateSearchPlaceholder(lang);
   }
 
-  document.querySelectorAll(".ldrop-item").forEach(function(item){
-    item.addEventListener("click",   function(){ show(item.dataset.lang); });
-    item.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(item.dataset.lang); } });
-  });
-
-  var saved = null;
-  try{ saved = localStorage.getItem(KEY); } catch(e){}
-  var br = (navigator.language || "en").split("-")[0];
-  show(LANGS.indexOf(saved)>-1 ? saved : LANGS.indexOf(br)>-1 ? br : "en");
-
-  // ── PWA Install ──────────────────────────────────────────────
-  var _prompt = null;
-
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault();
-    _prompt = e;
-    document.querySelectorAll(".pwa-btn").forEach(function(b){
-      b.disabled = false;
-      b.style.opacity = "1";
-      b.style.cursor  = "pointer";
-    });
-    console.log("[PWA] Ready to install");
-  });
-
-  window.addEventListener("appinstalled", function(){
-    _prompt = null;
-    document.querySelectorAll(".pwa-btn").forEach(function(b){
-      b.textContent = "\u2713 Installed";
-      b.disabled = true;
-      b.style.background = "#22c55e";
-      b.style.color = "#000";
-    });
-  });
-
-  window.doPWAInstall = function(btn){
-    if(_prompt){
-      _prompt.prompt();
-      _prompt.userChoice.then(function(r){
-        _prompt = null;
-        if(r.outcome === "accepted"){
-          document.querySelectorAll(".pwa-btn").forEach(function(b){
-            b.textContent = "\u2713 Added to Home Screen";
-            b.disabled = true;
-            b.style.background = "#22c55e";
-            b.style.color = "#000";
-          });
-        }
-      });
-    } else {
-      var orig = btn.textContent;
-      btn.textContent = "Open in Chrome / Edge \u2192 \u229e in address bar";
-      btn.style.fontSize = ".7rem";
-      btn.style.background = "#1a1a1a";
-      btn.style.color = "#888";
-      setTimeout(function(){
-        btn.textContent = orig;
-        btn.style.fontSize = "";
-        btn.style.background = "";
-        btn.style.color = "";
-      }, 4000);
-    }
-  };
-
-  // ── Service Worker ───────────────────────────────────────────
-  if("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(){});
-    });
-  }
-})();
-
-// ── SHARE BAR ─────────────────────────────────────────────────────
-(function(SHARE_T, DOMAIN, REPO, GH_USER_VAL){
-  var ICONS = {
-    wa:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.099 1.508 5.818L0 24l6.335-1.654A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>',
-    tg:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.026 9.546c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.889.675z"/></svg>',
-    tw:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
-    li:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
-    fb:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
-    rd:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701z"/></svg>',
-    em:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>',
-    ms:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.26L19.752 8l-6.561 6.963z"/></svg>',
-    dc:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>',
-    sl:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.123 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.521V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>',
-    sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    vi:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.4 0C6.39.09 2.57 1.72.95 5.25.09 7.1-.06 9.19.02 11.44c.13 3.26.95 6.08 3.63 8.14 1.11.84 2.37 1.34 3.76 1.49.68.07 1.37.1 2.1.13v2.49c0 .35.19.67.49.84.3.17.67.14.95-.06l2.52-1.72c.63-.43 1.26-.87 1.89-1.31 3.42-.27 6.52-1.58 7.74-5.44.44-1.4.6-2.9.6-4.37.07-7.09-4.5-11.49-11.3-11.63z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>',
-    tt:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
-    gh:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>',
-    na:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
-    cp:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    line:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771z"/></svg>',
-    vk:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.862-.523-2.049-1.709-1.033-1.032-1.49-.975-1.49.316v1.391c0 .502-.16.804-1.49.804-2.082 0-4.398-1.254-6.027-3.584C4.518 11.588 4 9.218 4 8.816c0-.312.094-.608.57-.608h1.746c.44 0 .6.207.77.65 1.021 2.924 2.726 5.482 3.428 5.482.267 0 .39-.123.39-.797V11.09c-.094-1.421-.832-1.543-.832-2.049 0-.25.205-.502.533-.502h2.746c.371 0 .502.195.502.629v3.382c0 .369.164.504.267.504.267 0 .492-.135 1.004-.647 1.544-1.734 2.65-4.4 2.65-4.4.145-.312.413-.604.864-.604h1.746c.525 0 .644.273.525.645-.219.814-2.418 4.137-2.418 4.137-.19.308-.262.44 0 .779.192.248.822.76 1.24 1.221.766.871 1.354 1.602 1.509 2.106.164.512-.106.775-.645.775"/></svg>',
-  };
-
-  var PLATFORMS = [
-    {k:'wa',  l:'WhatsApp'},
-    {k:'tg',  l:'Telegram'},
-    {k:'tw',  l:'X/Twitter'},
-    {k:'li',  l:'LinkedIn'},
-    {k:'fb',  l:'Facebook'},
-    {k:'rd',  l:'Reddit'},
-    {k:'em',  l:'Email'},
-    {k:'sms', l:'SMS'},
-    {k:'ms',  l:'Messenger'},
-    {k:'dc',  l:'Discord'},
-    {k:'sl',  l:'Slack'},
-    {k:'vi',  l:'Viber'},
-    {k:'line',l:'LINE'},
-    {k:'vk',  l:'VKontakte'},
-    {k:'tt',  l:'TikTok'},
-    {k:'pin', l:'Pinterest'},
-    {k:'gh',  l:'GitHub'},
-    {k:'na',  l:'Share'},
-    {k:'cp',  l:'Copy Link'},
-  ];
-
-  var SHARE_LABELS = {
-    en:'Share',tr:'Paylaş',ar:'شارك',es:'Compartir',
-    pt:'Compartilhar',ru:'Поделиться',zh:'分享',
-    de:'Teilen',fr:'Partager',ja:'シェア'
-  };
-  var COPY_LABELS = {
-    en:'Copy Link',tr:'Linki Kopyala',ar:'نسخ الرابط',
-    es:'Copiar enlace',pt:'Copiar link',ru:'Копировать',
-    zh:'复制链接',de:'Link kopieren',fr:'Copier le lien',ja:'リンクコピー'
-  };
-  var COPIED = {
-    en:'Copied!',tr:'Kopyalandı!',ar:'تم النسخ',
-    es:'¡Copiado!',pt:'Copiado!',ru:'Скопировано!',
-    zh:'已复制！',de:'Kopiert!',fr:'Copié !',ja:'コピーしました！'
-  };
-
-  // Build grid
-  var grid = document.getElementById('share-grid');
-  if(!grid) return;
-
-  PLATFORMS.forEach(function(p){
-    var el = document.createElement('a');
-    el.className = 'sh sh-' + p.k;
-    el.dataset.sh = p.k;
-    el.href = '#';
-    el.setAttribute('role','button');
-    el.setAttribute('aria-label', p.l);
-    el.innerHTML = (ICONS[p.k] || '') + '<span>' + p.l + '</span>';
-    grid.appendChild(el);
-  });
-
-  // Update links based on language
-  window.updateShareLinks = function(lang){
-    var text = SHARE_T[lang] || SHARE_T['en'];
-    var enc  = encodeURIComponent(text + '\n' + DOMAIN);
-    var url  = encodeURIComponent(DOMAIN);
-
-    var ACTIONS = {
-      wa:   'https://wa.me/?text=' + enc,
-      tg:   'https://t.me/share/url?url=' + url + '&text=' + encodeURIComponent(text),
-      tw:   'https://twitter.com/intent/tweet?text=' + enc,
-      li:   'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
-      fb:   'https://www.facebook.com/sharer/sharer.php?u=' + url,
-      rd:   'https://reddit.com/submit?url=' + url + '&title=' + encodeURIComponent(text),
-      em:   'mailto:?subject=' + encodeURIComponent(text) + '&body=' + enc,
-      sms:  'sms:?body=' + enc,
-      ms:   'https://www.messenger.com/t/?link=' + url,
-      dc:   'https://discord.com/channels/@me',
-      sl:   'https://slack.com/',
-      vi:   'viber://forward?text=' + enc,
-      line: 'https://social-plugins.line.me/lineit/share?url=' + url,
-      vk:   'https://vk.com/share.php?url=' + url,
-      tt:   'https://www.tiktok.com/',
-      pin:  'https://pinterest.com/pin/create/button/?url=' + url + '&description=' + encodeURIComponent(text),
-      gh:   'https://github.com/' + GH_USER_VAL + '/' + REPO,
-      na:   null,
-      cp:   null,
+  function updateSearchPlaceholder(lang){
+    var ph={
+      en:'Search topics...',tr:'Konularda ara...',ar:'ابحث في المواضيع...',
+      es:'Buscar temas...',pt:'Pesquisar tópicos...',ru:'Поиск тем...',
+      zh:'搜索主题...',de:'Themen suchen...',fr:'Rechercher des sujets...',ja:'トピックを検索...'
     };
+    var si=document.getElementById('search-input');
+    if(si) si.placeholder=ph[lang]||ph.en;
+  }
 
-    document.querySelectorAll('.sh[data-sh]').forEach(function(el){
-      var k = el.dataset.sh;
-      if(k === 'na'){
-        if(navigator.share){
-          el.style.display = '';
-          el.onclick = function(e){
-            e.preventDefault();
-            navigator.share({title:text, url:DOMAIN}).catch(function(){});
-          };
-        } else {
-          el.style.display = 'none';
+  // ---- Sidebar aktif ----
+  function activateSidebar(lang, idx){
+    var ls=document.getElementById('l-'+lang);
+    if(!ls) return;
+    var links=ls.querySelectorAll('.sb-link');
+    var articles=ls.querySelectorAll('.wiki-article');
+    links.forEach(function(l,i){
+      l.classList.toggle('active', i===idx);
+    });
+    // Masaüstünde ilk article'ı scroll et
+    if(articles[idx]){
+      articles[idx].scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  // Sidebar link tıklama
+  document.addEventListener('click', function(e){
+    var link=e.target.closest('.sb-link');
+    if(link){
+      e.preventDefault();
+      var anchor=link.getAttribute('data-anchor');
+      var article=document.getElementById(anchor);
+      if(article){
+        // Mobile: aç
+        if(window.innerWidth <= 900){
+          article.classList.add('open');
         }
-      } else if(k === 'cp'){
-        el.onclick = function(e){
-          e.preventDefault();
-          var lang2 = document.documentElement.lang || 'en';
-          var span = el.querySelector('span');
-          var orig = p.l || 'Copy Link';
-          navigator.clipboard
-            ? navigator.clipboard.writeText(DOMAIN).then(function(){
-                if(span) span.textContent = COPIED[lang2] || 'Copied!';
-                el.classList.add('copied');
-                setTimeout(function(){
-                  if(span) span.textContent = COPY_LABELS[lang2] || 'Copy Link';
-                  el.classList.remove('copied');
-                }, 2500);
-              })
-            : (function(){
-                var ta=document.createElement('textarea');
-                ta.value=DOMAIN;
-                document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-                if(span) span.textContent = COPIED[lang2] || 'Copied!';
-                setTimeout(function(){ if(span) span.textContent = COPY_LABELS[lang2]||'Copy Link'; },2500);
-              })();
-        };
-      } else if(ACTIONS[k]){
-        el.href = ACTIONS[k];
-        el.target = '_blank';
-        el.rel = 'noopener';
-        el.onclick = null;
+        article.scrollIntoView({behavior:'smooth', block:'start'});
+        // Sidebar aktif
+        var ls=article.closest('.ls');
+        if(ls){
+          ls.querySelectorAll('.sb-link').forEach(function(l){
+            l.classList.remove('active');
+          });
+          link.classList.add('active');
+        }
+      }
+    }
+  });
+
+  // Mobile: article title tıklama (accordion)
+  document.addEventListener('click', function(e){
+    if(window.innerWidth > 900) return;
+    var title=e.target.closest('.wiki-title');
+    if(title){
+      var article=title.closest('.wiki-article');
+      if(article) article.classList.toggle('open');
+    }
+  });
+
+  // Scroll spy — masaüstü sidebar aktif
+  var ticking=false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      if(window.innerWidth <= 900) return;
+      var active=document.querySelector('.ls.show');
+      if(!active) return;
+      var articles=active.querySelectorAll('.wiki-article');
+      var links=active.querySelectorAll('.sb-link');
+      var scrollY=window.scrollY + 160;
+      var current=0;
+      articles.forEach(function(a,i){
+        if(a.getBoundingClientRect().top + window.scrollY <= scrollY) current=i;
+      });
+      links.forEach(function(l,i){ l.classList.toggle('active', i===current); });
+    });
+  });
+
+  // Dropdown
+  if(btn && menu){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open=menu.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', function(e){
+      var item=e.target.closest('.ldrop-item');
+      if(item){
+        showLang(item.getAttribute('data-lang'));
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
       }
     });
-
-    // Update labels
-    var lbl = document.getElementById('share-label');
-    if(lbl) lbl.textContent = SHARE_LABELS[lang] || SHARE_LABELS['en'];
-
-    // Update copy button label
-    document.querySelectorAll('.sh-cp span').forEach(function(s){
-      s.textContent = COPY_LABELS[lang] || COPY_LABELS['en'];
+    document.addEventListener('click', function(){
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
     });
+  }
 
-    // Update native share label
-    document.querySelectorAll('.sh-na span').forEach(function(s){
-      s.textContent = SHARE_LABELS[lang] || SHARE_LABELS['en'];
+  // ---- Arama ----
+  var searchInput=document.getElementById('search-input');
+  var searchClear=document.getElementById('search-clear');
+  var searchResults=document.getElementById('search-results');
+
+  function clearSearch(){
+    if(searchResults) searchResults.textContent='';
+    if(searchClear) searchClear.classList.remove('show');
+    // Tüm article'ları göster
+    document.querySelectorAll('.ls.show .wiki-article').forEach(function(a){
+      a.style.display='';
     });
+  }
+
+  function doSearch(q){
+    q=q.trim().toLowerCase();
+    if(!q){clearSearch();return;}
+    if(searchClear) searchClear.classList.add('show');
+    var active=document.querySelector('.ls.show');
+    if(!active) return;
+    var articles=active.querySelectorAll('.wiki-article');
+    var found=0;
+    articles.forEach(function(a){
+      var text=(a.textContent||'').toLowerCase();
+      var match=text.indexOf(q)!==-1;
+      a.style.display=match?'':'none';
+      if(match){
+        found++;
+        if(window.innerWidth<=900) a.classList.add('open');
+      }
+    });
+    if(searchResults) searchResults.textContent=found+' result'+(found!==1?'s':'');
+  }
+
+  if(searchInput){
+    searchInput.addEventListener('input', function(){doSearch(this.value);});
+    if(searchClear){
+      searchClear.addEventListener('click', function(){
+        searchInput.value='';
+        clearSearch();
+        searchInput.focus();
+      });
+    }
+  }
+
+  // ---- PWA install ----
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    document.querySelectorAll('.pwa-btn-and,.pwa-btn-pc').forEach(function(b){b.disabled=false;});
+  });
+  window.doPWAInstall=function(btn){
+    if(!deferredPrompt){btn.disabled=true;return;}
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
   };
 
-  // Initial call
-  window.updateShareLinks(document.documentElement.lang || 'en');
-
-}({"en": "Free offline disaster guide — earthquake, flood, fire, CPR. 10 languages. No ads.", "tr": "Ücretsiz çevrimdışı afet rehberi — deprem, sel, yangın, CPR. 10 dil. Reklam yok.", "ar": "دليل كوارث مجاني يعمل دون إنترنت. 10 لغات. بلا إعلانات.", "es": "Guía gratuita offline para desastres. 10 idiomas. Sin anuncios.", "pt": "Guia gratuito offline para desastres. 10 idiomas. Sem anúncios.", "ru": "Бесплатное офлайн-руководство. 10 языков. Без рекламы.", "zh": "免费离线灾害指南。10种语言。无广告。", "de": "Kostenloser Offline-Katastrophenschutz-Leitfaden. 10 Sprachen.", "fr": "Guide offline gratuit sur les catastrophes. 10 langues.", "ja": "無料オフライン災害ガイド。10言語。広告なし。"}, "https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/", "disaster-guide", "mustafa-soylu-full-stack-developer"));
-
-</script>
-<script>
-// ═══ GELIŞMIŞ ARAMA ════════════════════════════════════════════
-(function(){
-  var searchInput  = document.getElementById('search-input');
-  var searchClear  = document.getElementById('search-clear');
-  var searchRes    = document.getElementById('search-results');
-  if (!searchInput) return;
-
-  function getActiveCards() {
-    // Aktif dil bölümündeki kartları bul
-    var activeLS = document.querySelector('.ls.show');
-    if (!activeLS) activeLS = document.body;
-    return Array.from(activeLS.querySelectorAll('details.card'));
+  // iOS modal
+  var iosOpen=document.getElementById('ios-install-open');
+  var iosOverlay=document.getElementById('ios-modal-overlay');
+  var iosClose=document.getElementById('ios-modal-close');
+  if(iosOpen && iosOverlay){
+    iosOpen.addEventListener('click',function(){iosOverlay.classList.add('open');});
+    if(iosClose) iosClose.addEventListener('click',function(){iosOverlay.classList.remove('open');});
+    iosOverlay.addEventListener('click',function(e){if(e.target===iosOverlay)iosOverlay.classList.remove('open');});
   }
 
-  function runSearch() {
-    var query = searchInput.value.toLowerCase().trim();
-    var cards = getActiveCards();
-    var total = cards.length;
-    if (total === 0) return;
-
-    if (!query) {
-      cards.forEach(function(c){ c.style.display = ''; });
-      searchClear.classList.remove('show');
-      searchRes.textContent = '';
-      return;
-    }
-    searchClear.classList.add('show');
-
-    var matchCount = 0;
-    cards.forEach(function(card) {
-      var text = card.textContent.toLowerCase();
-      if (text.includes(query)) {
-        card.style.display = '';
-        matchCount++;
-        // Eşleşen kartı aç
-        if (card.hasAttribute) card.removeAttribute('open');
-      } else {
-        card.style.display = 'none';
-      }
-    });
-
-    // Kategori başlıklarını gizle/göster
-    var activeLS2 = document.querySelector('.ls.show') || document.body;
-    activeLS2.querySelectorAll('.sec-h').forEach(function(h) {
-      var cardsDiv = h.nextElementSibling;
-      if (!cardsDiv) return;
-      var visible = cardsDiv.querySelectorAll('details.card:not([style*="none"])');
-      h.style.display = visible.length === 0 ? 'none' : '';
-    });
-
-    var label = '';
-    if (matchCount === 0) label = 'Sonuç bulunamadı';
-    else label = matchCount + ' / ' + total + ' sonuç';
-    searchRes.textContent = label;
-  }
-
-  searchInput.addEventListener('input', runSearch);
-  searchInput.addEventListener('keyup', function(e){
-    if (e.key === 'Escape') { searchInput.value = ''; runSearch(); }
-  });
-  searchClear.addEventListener('click', function(){
-    searchInput.value = ''; runSearch(); searchInput.focus();
-  });
-
-  // Dil değiştiğinde aramayı sıfırla
-  document.addEventListener('click', function(e){
-    if (e.target.closest && e.target.closest('.ldrop-item')) {
-      setTimeout(function(){
-        searchInput.value = '';
-        runSearch();
-      }, 80);
-    }
-  });
+  // Init
+  showLang(saved);
 })();
 </script>
-<script>
-// iOS install modal
-(function(){
-  var btn = document.getElementById('ios-install-open');
-  var overlay = document.getElementById('ios-modal-overlay');
-  var closeBtn = document.getElementById('ios-modal-close');
-  if (!btn || !overlay) return;
-  
-  btn.addEventListener('click', function(){
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-  
-  function closeModal(){
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  
-  closeBtn && closeBtn.addEventListener('click', closeModal);
-  overlay.addEventListener('click', function(e){
-    if (e.target === overlay) closeModal();
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeModal();
-  });
-  
-  // iOS cihaz tespiti - butonu göster/gizle
-  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  var isMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  if (isIOS || isMac) {
-    btn.style.display = 'block';
-  }
-})();
-</script>
-
-<!-- iOS Install Modal -->
-<div class="ios-modal-overlay" id="ios-modal-overlay">
-  <div class="ios-modal">
-    <div class="ios-modal-header">
-      <span class="ios-modal-title">Install on iPhone / iPad</span>
-      <button class="ios-modal-close" id="ios-modal-close">✕</button>
-    </div>
-    <div class="ios-step">
-      <span class="ios-step-num">1</span>
-      
-      <div class="ios-step-text"><strong>Open in Safari</strong><br>Open this page in Safari — Chrome and other browsers do not support installation</div>
-    </div>
-    <div class="ios-step">
-      <span class="ios-step-num">2</span>
-      
-      <div class="ios-step-text"><strong>Tap the Share button</strong><br>Tap the <strong>Share</strong> icon at the bottom of Safari (box with arrow)</div>
-    </div>
-    <div class="ios-step">
-      <span class="ios-step-num">3</span>
-      
-      <div class="ios-step-text"><strong>Tap Add to Home Screen</strong><br>Scroll down in the share sheet and tap <strong>"Add to Home Screen"</strong>, then tap <strong>"Add"</strong></div>
-    </div>
-    <div class="ios-share-hint">
-      ✅ Uygulama ana ekranında <strong>internetsiz</strong> çalışır<br>
-      Safari → <strong>⬆</strong> → <strong>Ana Ekrana Ekle</strong> → <strong>Ekle</strong>
-    </div>
-  </div>
-</div>
 </body>
 </html>
