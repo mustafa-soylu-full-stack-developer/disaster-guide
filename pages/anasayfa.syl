@@ -1,0 +1,98 @@
+SITE_ADI Disaster Guide
+TEMA afet
+ICON 🆘
+DILLER tr, en, de, fr, ar, ja
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/disaster-guide
+
+NAV_ITEM Deprem | #deprem
+NAV_ITEM Sel | #sel
+NAV_ITEM Yangın | #yangin
+NAV_ITEM Acil Çanta | #canta
+
+BOLUM_BASI hero
+BASLIK Afet Anı Rehberi
+
+LANG_BASLA tr
+METIN Deprem, sel, yangın, kasırga için kapsamlı afet rehberi. İnternetsiz çalışır, telefonunuza yükleyin. Acil durumda elinizin altında olsun.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Comprehensive emergency guide for earthquake, flood, fire, hurricane. Works offline, install on your phone. Keep it at hand in emergencies.
+LANG_BITIS
+
+LANG_BASLA de
+METIN Umfassender Notfallführer für Erdbeben, Überschwemmungen, Brände, Hurrikane. Funktioniert offline, auf Ihrem Telefon installierbar.
+LANG_BITIS
+
+UYARI Bu bir acil durum rehberidir. Türkiye: 112 Acil · 155 Polis · 110 İtfaiye · 156 Jandarma
+
+STAT_GRID_BASI
+STAT 6 | Afet Türü
+STAT 6 | Dil
+STAT ✓ | İnternetsiz
+STAT 0 | Reklam
+STAT_GRID_SONU
+
+DUGME 🆘 Rehbere Başla | #deprem | primary
+PWA_YUKLE Telefonuna Yükle — Çevimdışı Çalışır
+
+BOLUM_SONU
+
+BOLUM_BASI deprem
+ALT_BASLIK 🏚 Deprem — Anında Yapılacaklar
+
+BOLUM Sarsıntı Başladığında
+
+OZELLIK_GRID_BASI
+OZELLIK Çök-Kapan-Tutun | Masanın altına çök, başını kapat, sağlam bir yere tutun | 1️⃣
+OZELLIK Camlardan Uzak Dur | Pencereler, raflar ve ağır mobilyalardan uzak durun | 2️⃣
+OZELLIK İçerde Kal | Binalar genellikle içeriden daha güvenlidir | 3️⃣
+OZELLIK Asansör Kullanma | Merdivenden çıkın, asansör yasak | 4️⃣
+OZELLIK Gaz Kontrolü | Sarsıntı durduğunda gaz kaçağı kontrol edin | 5️⃣
+OZELLIK Artçılara Hazır Ol | Açık alana çıkın, artçı sarsıntıları bekleyin | 6️⃣
+OZELLIK_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI sel
+ALT_BASLIK 🌊 Sel & Taşkın
+
+OZELLIK_GRID_BASI
+OZELLIK Yüksek Kata Çık | Hemen üst katlara veya yüksek araziye çıkın | 1️⃣
+OZELLIK Yürüme — Yüzme | 15 cm akan su sizi yıkabilir. Yürümeyin. | 2️⃣
+OZELLIK Araç Kullanma | 60 cm su aracı sürükler. Araçta kalmayın. | 3️⃣
+OZELLIK Elektriğe Dokunma | Elektrik panolarına ve kablolara dokunmayın | 4️⃣
+OZELLIK_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI yangin
+ALT_BASLIK 🔥 Yangın
+
+OZELLIK_GRID_BASI
+OZELLIK Kapı Kontrolü | Tokmak sıcaksa kapıyı açmayın. Duman geliyorsa bekleyin. | 1️⃣
+OZELLIK Alçak Kal | Yere çökün — duman yukarıda birikir. Sürünerek ilerleyin. | 2️⃣
+OZELLIK Kapıları Kapat | Kapı altlarını ıslak bez veya kıyafetle kapatın | 3️⃣
+OZELLIK PASS Tekniği | Çek → Nişan Al → Sık → Süpür (yangın söndürücü) | 4️⃣
+OZELLIK_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI canta
+ALT_BASLIK 🧰 72 Saatlik Acil Durum Çantası
+
+LISTE
+MADDE Su: kişi başı günlük 2 litre × 3 gün = 6 litre
+MADDE İlaçlar: reçeteli ilaçlar + temel ilk yardım malzemeleri
+MADDE Belgeler: kimlik fotokopileri, sigorta, önemli belgeler
+MADDE Fener + yedek pil veya şarj edilebilir el feneri
+MADDE Pilli veya krank radyo — enerji kesintisinde haber al
+MADDE Nakit para (küçük banknotlar)
+MADDE Battaniye veya termal ısıtıcı örtü
+MADDE Düdük — mahsur kalırsanız sinyal ver
+MADDE Yedek kıyafet ve sağlam ayakkabı
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/
+FOOTER
