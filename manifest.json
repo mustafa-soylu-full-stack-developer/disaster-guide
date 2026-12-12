@@ -1,18 +1,19 @@
 {
   "name": "Disaster Guide",
-  "short_name": "Disaster",
-  "description": "Disaster Guide — SYL Ekosistemi",
+  "short_name": "DisasterGuide",
+  "description": "Afet ani rehberi — 6 dil, offline PWA",
   "start_url": "/disaster-guide/",
   "scope": "/disaster-guide/",
   "display": "standalone",
   "background_color": "#0a0000",
   "theme_color": "#ef4444",
+  "lang": "tr",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
