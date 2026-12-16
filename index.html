@@ -1,158 +1,171 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Ana Sayfa — Disaster Guide — SYL Ekosistemi">
-<meta name="theme-color" content="#ef4444">
+<!DOCTYPE html><html lang="tr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Afet anında ne yapmalı: deprem, sel, yangın, kasırga için adım adım rehber. PWA, çevrimdışı."><meta name="theme-color" content="#ef4444">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Ana Sayfa — Disaster Guide</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo.png">
+<title>Afet Anı Rehberi — Deprem, Sel, Yangın, Kasırga</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
 <style>
-:root{--bg:#0a0000;--bg2:color-mix(in srgb,#0a0000 70%,#1a1a2e);--bg3:color-mix(in srgb,#0a0000 50%,#1a1a2e);
-  --fg:#e2e8f0;--muted:#8b9bb4;--acc:#ef4444;--acc2:#7c3aed;--ok:#22c55e;--err:#ef4444;--border:#1e293b}
+:root{--bg:#0a0000;--bg2:#1a0505;--bg3:#2a0808;--fg:#fef2f2;--muted:#c4a4a4;
+  --acc:#ef4444;--acc2:#f97316;--warn:#f59e0b;--ok:#22c55e;
+  --border:rgba(239,68,68,.2);--radius:13px}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
-code,pre{font-family:'Cascadia Code',Consolas,monospace}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);
+  color:var(--fg);line-height:1.8;min-height:100vh}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px;
-  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin-bottom:12px;color:var(--fg)}
-h3{font-size:1.1rem;font-weight:700;margin-bottom:9px;color:var(--acc)}
-p{color:var(--muted);margin-bottom:14px;line-height:1.8;max-width:760px}
-ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:14px}
-li{margin-bottom:4px}
-strong{color:var(--fg)}
-em{color:var(--acc);font-style:normal}
-pre{background:var(--bg2);border:1px solid var(--border);border-radius:11px;
-  padding:18px;overflow-x:auto;font-size:.88rem;line-height:1.75;color:#22c55e;margin:14px 0}
-code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.8rem;text-transform:uppercase;color:var(--muted)}
-td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--bg2)}
-.section{padding:52px 0;border-bottom:1px solid var(--border)}
-.section:last-child{border-bottom:none}
-/* Topbar */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
-.brand:hover{text-decoration:none;color:var(--acc)}
-.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
-.navlinks{display:flex;gap:4px;flex-wrap:wrap}
-.navl-a{color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;transition:all .15s;text-decoration:none;border:1px solid transparent}
-.navl-a:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
-.navl-anavl-active{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
-@media(max-width:760px){.navlinks{gap:2px}.navl-a{font-size:.8rem;padding:5px 9px}}
-/* Logo pulse */
-.logo-hero{display:block;width:90px;height:90px;border-radius:50%;border:3px solid var(--acc);
-  box-shadow:0 0 28px rgba(0,212,255,.3);object-fit:contain;margin:0 auto 20px;
-  animation:lp 3s ease-in-out infinite}
-@keyframes lp{0%,100%{box-shadow:0 0 28px rgba(0,212,255,.3)}50%{box-shadow:0 0 56px rgba(0,212,255,.55)}}
-/* Page hero */
-.page-hero{padding:52px 0 36px;text-align:center}
-.page-hero .breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:16px}
-.page-hero .breadcrumb a{color:var(--acc);text-decoration:none}
-/* Kartlar */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-3px)}
-.card h3{margin-bottom:8px}
-.card p{font-size:.91rem}
-/* Buton */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-2px);text-decoration:none;opacity:.92}
-.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
-.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.btn-g:hover{border-color:var(--acc)}
-.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
-/* İletişim formu */
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}
-input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 14px;border-radius:9px;font-size:.9rem;outline:none;transition:border-color .2s;font-family:inherit}
-input:focus,textarea:focus,select:focus{border-color:var(--acc)}
-textarea{resize:vertical;min-height:100px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
-.out{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:12px;font-family:monospace;font-size:.85rem;min-height:44px;margin-top:12px;white-space:pre-wrap}
-.out-ok{color:var(--ok)}.out-err{color:var(--err)}
-/* Demo kutu */
-.demo-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px}
-.demo-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--bg3);border-bottom:1px solid var(--border)}
-.demo-title{font-weight:700;font-size:.93rem}
-.demo-body{padding:22px}
-.d-btn{padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;border:none;font-size:.88rem;transition:transform .12s;margin:3px}
-.d-btn:hover{transform:translateY(-1px)}
-.d-btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
-.d-btn-s{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
-/* Footer */
-footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2);margin-top:0}
-.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin-bottom:14px;
+  background:linear-gradient(90deg,#ef4444,#f97316);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin-bottom:12px}
+h3{font-size:1.05rem;font-weight:700;color:#ef4444;margin-bottom:7px}
+h4{font-size:.95rem;font-weight:700;color:var(--fg);margin-bottom:6px}
+p{color:var(--muted);max-width:820px;margin-bottom:12px;line-height:1.85}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:12px}
+li{margin-bottom:4px}strong{color:var(--fg)}
+.sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.cat-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:#ef4444;font-weight:700;margin-bottom:10px;display:block}
+.topbar{position:sticky;top:0;z-index:200;background:rgba(10,0,0,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;
+  height:62px;max-width:1120px;margin:0 auto;padding:0 22px;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;
+  color:var(--fg);text-decoration:none}
+.brand:hover{color:#ef4444;text-decoration:none}
+.nav{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.nl{color:var(--muted);font-size:.84rem;padding:6px 11px;border-radius:8px;
+  border:1px solid transparent;transition:all .15s}
+.nl:hover{color:#ef4444;background:rgba(239,68,68,.08);text-decoration:none}
+.nl-on{color:#ef4444;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}
+.nl-lang{border:1px solid rgba(239,68,68,.4);color:#ef4444;border-radius:999px;
+  padding:5px 12px;font-size:.8rem;font-weight:700;margin-left:6px}
+.nl-lang:hover{background:#ef4444;color:#fff;text-decoration:none}
+.hero{padding:72px 0 54px;background:
+  radial-gradient(ellipse 700px 400px at 10% 50%,rgba(239,68,68,.1),transparent),
+  radial-gradient(ellipse 500px 300px at 85% 20%,rgba(249,115,22,.08),transparent)}
+.warn-banner{background:rgba(239,68,68,.12);border:2px solid rgba(239,68,68,.5);
+  border-radius:var(--radius);padding:13px 18px;margin-bottom:22px;
+  font-size:.9rem;color:#fca5a5;line-height:1.6}
+.warn-banner strong{color:#fca5a5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
+.stat{background:var(--bg2);padding:16px;text-align:center}
+.stat .v{font-size:1.7rem;font-weight:900;color:#ef4444;font-family:monospace}
+.stat .l{font-size:.72rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#ef4444;transform:translateY(-3px)}
+.cat-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
+.cat-btn{padding:7px 14px;border-radius:8px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--muted);font-size:.82rem;
+  cursor:pointer;transition:all .15s;text-decoration:none}
+.cat-btn:hover{border-color:#ef4444;color:#ef4444;text-decoration:none}
+.acc-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;background:var(--bg2);transition:background .15s;user-select:none}
+.acc-head:hover{background:var(--bg3)}
+.acc-head h3{margin:0;font-size:.97rem}
+.acc-arrow{color:#ef4444;font-size:1.1rem;transition:transform .2s}
+.acc-body{display:none;padding:16px 18px;background:var(--bg);border-top:1px solid var(--border)}
+.acc-body.open{display:block}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:var(--bg3);padding:9px 13px;text-align:left;
+  border-bottom:2px solid var(--border);font-size:.77rem;text-transform:uppercase;color:var(--muted)}
+td{padding:9px 13px;border-bottom:1px solid var(--border);font-size:.88rem}
+tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg2)}
+.box{border-radius:var(--radius);padding:13px 17px;margin:12px 0;font-size:.9rem;line-height:1.75}
+.box-red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+.box-green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.box-yellow{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+.box-blue{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.3);color:#7dd3fc}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;
+  font-weight:700;font-size:.9rem;text-decoration:none;border:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.bp{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff}
+.bg{background:transparent;color:var(--fg);border:1px solid rgba(239,68,68,.35)}
+.bg:hover{border-color:#ef4444}
+.priority{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:700;margin-bottom:6px}
+.p1{background:rgba(239,68,68,.2);color:#f87171}
+.p2{background:rgba(245,158,11,.2);color:#fcd34d}
+.p3{background:rgba(34,197,94,.2);color:#86efac}
+footer{border-top:1px solid var(--border);padding:30px 0 24px;background:var(--bg2)}
+.foot-in{max-width:1120px;margin:0 auto;padding:0 22px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .foot-links{display:flex;gap:14px;flex-wrap:wrap}
-.foot-links a{color:var(--muted);font-size:.87rem;text-decoration:none}
-.foot-links a:hover{color:var(--acc)}
-.foot-note{font-size:.82rem;color:var(--muted)}
-@media(max-width:620px){.section{padding:36px 0}.page-hero{padding:36px 0 24px}}
-</style>
-</head>
-<body>
-<div class="syl-lang-pill" style="position:fixed;right:16px;bottom:16px;z-index:300;background:#0f0f24;border:1px solid #ef4444;border-radius:999px;padding:8px 16px;font-size:.84rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)"><a href="en/index.html" style="color:#ef4444;text-decoration:none">EN — English version</a></div>
-
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="logo.png" alt="Disaster Guide Logo" onerror="this.style.display='none'">
-      Disaster Guide
-    </a>
-    <nav class="navlinks">
-      <a href="index.html" class="navl-anavl-active">Ana Sayfa</a><a href="icerik.html" class="navl-a">Rehber</a><a href="kurulum.html" class="navl-a">Yukle</a><a href="hakkimizda.html" class="navl-a">Hakkimizda</a><a href="iletisim.html" class="navl-a">Iletisim</a>
-    </nav>
-  </div>
-</header>
-
-<div class="page-hero">
-  <div class="container">
-    <img src="logo.png" alt="Logo" class="logo-hero" onerror="this.style.display='none'">
-    <div class="breadcrumb"><a href="index.html">Disaster Guide</a> / Ana Sayfa</div>
-    <h1>Ana Sayfa</h1>
-  </div>
+.foot-links a,.foot-note{color:var(--muted);font-size:.85rem}
+.foot-links a:hover{color:#ef4444}
+.pill{position:fixed;right:16px;bottom:16px;z-index:300;
+  background:var(--bg2);border:1px solid #ef4444;color:#ef4444;
+  border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:700;
+  box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.pill:hover{background:#ef4444;color:#fff;text-decoration:none}
+.pwa{display:none;position:fixed;right:16px;bottom:60px;z-index:300;
+  background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;border:none;
+  border-radius:999px;padding:9px 18px;font-size:.82rem;font-weight:700;cursor:pointer}
+@media(max-width:620px){.sec{padding:36px 0}.hero{padding:48px 0 36px}}
+</style></head><body>
+<header class="topbar"><div class="top-in"><a class="brand" href="index.html">🆘 Afet Rehberi</a><nav class="nav"><a href="index.html" class="nl nl-on">Ana Sayfa</a><a href="icerik.html" class="nl">Tam Rehber</a><a href="kurulum.html" class="nl">Kurulum</a><a href="hakkimizda.html" class="nl">Hakkımızda</a><a href="iletisim.html" class="nl">İletişim</a><a href="en/index.html" class="nl nl-lang">EN</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<div class="warn-banner"><strong>⚠ Aktif acil durumda ÖNCE 112'yi arayın.</strong>
+Türkiye: 112 Acil · 155 Polis · 110 İtfaiye · 156 Jandarma · 158 Sahil Güvenlik.
+Bu rehber iletişim koptuğunda ve teknoloji çalışmadığında kullanılmak içindir.</div>
+<h1>Afet Anı Rehberi</h1>
+<p style="font-size:1.07rem;max-width:680px">Deprem, sel, yangın, kasırga, patlama, çığ ve salgın hastalık için adım adım eylem planları.
+Önceden telefonuna kaydet — internetsiz çalışır.</p>
+<div class="stats">
+  <div class="stat"><div class="v">112</div><div class="l">Türkiye Acil</div></div>
+  <div class="stat"><div class="v">72sa</div><div class="l">Çanta Hedefi</div></div>
+  <div class="stat"><div class="v">8+</div><div class="l">Afet Türü</div></div>
+  <div class="stat"><div class="v">CPR</div><div class="l">İlk Yardım</div></div>
+  <div class="stat"><div class="v">PWA</div><div class="l">Çevrimdışı</div></div>
 </div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+  <a class="btn bp" href="icerik.html">📖 Tam Rehberi Aç</a>
+  <a class="btn bg" href="kurulum.html">📲 Telefona Yükle</a>
+</div></div></section>
 
-<main>
-  <div class="container">
-    
-<div style="background:rgba(239,68,68,.1);border:2px solid rgba(239,68,68,.4);border-radius:12px;padding:14px 18px;margin-bottom:28px">
-  <strong style="color:#fca5a5">Acil Durum Uyarisi</strong><br>
-  <span style="font-size:.88rem;color:var(--muted)">Aktif acil durumda once 112'yi arayin. Turkiye: 112 · 155 · 110 · 156</span>
-</div>
-<div class="section">
-  <h2>Disaster Guide</h2>
-  <div class="card-grid">
-    <div class='card'><h3>Deprem</h3><p>Ilk 72 saat kritik. Cok-Kapan-Tutun tekniği.</p></div><div class='card'><h3>Sel</h3><p>15 cm akan su sizi yikabilir.</p></div><div class='card'><h3>Yangin</h3><p>Duman dumani oluturmadan once gelir.</p></div><div class='card'><h3>Acil Canta</h3><p>72 saatlik hazirlik.</p></div>
-  </div>
-  <div class="btn-row">
-    <a class="btn btn-p" href="icerik.html">Tam Rehberi Oku</a>
-    <a class="btn btn-g" href="kurulum.html">Telefona Yukle</a>
-  </div>
-</div>
-  </div>
-</main>
-
-<footer>
-  <div class="foot-inner">
-    <div class="foot-links">
-      <a href="index.html">Ana Sayfa</a> <a href="icerik.html">Rehber</a> <a href="kurulum.html">Yukle</a> <a href="hakkimizda.html">Hakkimizda</a> <a href="iletisim.html">Iletisim</a>
-    </div>
-    <div class="foot-note">Mustafa SOYLU · MIT Lisansi · Reklam yok · Veri toplanmaz</div>
-  </div>
-</footer>
-
+<section class="sec"><div class="wrap">
+<span class="cat-label">Hızlı Erişim</span>
+<h2>Hangi Afet?</h2>
+<div class="cards">
+  <div class="card"><h3>🏚 Deprem</h3><p>Çök-Kapan-Tutun tekniği, bina güvenliği, enkaz altı prosedürü.</p>
+    <a class="btn bp" href="icerik.html#deprem" style="margin-top:10px">Deprem →</a></div>
+  <div class="card"><h3>🌊 Sel / Taşkın</h3><p>Tahliye rotaları, araç güvenliği, kirlenen su prosedürleri.</p>
+    <a class="btn bp" href="icerik.html#sel" style="margin-top:10px">Sel →</a></div>
+  <div class="card"><h3>🔥 Yangın</h3><p>PASS tekniği, bina tahliyesi, duman altı kaçış, orman yangını.</p>
+    <a class="btn bp" href="icerik.html#yangin" style="margin-top:10px">Yangın →</a></div>
+  <div class="card"><h3>🌪 Kasırga / Hortum</h3><p>Güvenli oda, otomobil güvenliği, fırtına öncesi hazırlık.</p>
+    <a class="btn bp" href="icerik.html#kasirga" style="margin-top:10px">Kasırga →</a></div>
+  <div class="card"><h3>🩺 CPR / İlk Yardım</h3><p>Temel yaşam desteği, boğulma, elektrik çarpması.</p>
+    <a class="btn bp" href="icerik.html#cpr" style="margin-top:10px">İlk Yardım →</a></div>
+  <div class="card"><h3>🧰 72 Saatlik Çanta</h3><p>Neler olmalı, ne kadar, nasıl hazırlanır.</p>
+    <a class="btn bp" href="icerik.html#canta" style="margin-top:10px">Çanta →</a></div>
+</div></div></section>
+<footer><div class="foot-in"><div class="foot-links">
+    <a href="index.html">Ana Sayfa</a><a href="icerik.html">Tam Rehber</a>
+    <a href="kurulum.html">Kurulum</a><a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a></div>
+    <div class="foot-note">Mustafa SOYLU · MIT · Reklam yok ·
+    <a href="https://github.com/mustafa-soylu-full-stack-developer/disaster-guide" target="_blank" rel="noopener">GitHub</a>
+    </div></div></footer>
+<button class="pwa" id="pwaBtn">📲 Telefona Yükle</button>
+<a class="pill" href="en/index.html">EN →</a>
 <script>
+document.querySelectorAll('.acc-head').forEach(function(h){
+  h.addEventListener('click',function(){
+    var item=h.parentElement,body=item.querySelector('.acc-body'),open=item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(function(i){i.classList.remove('open');i.querySelector('.acc-body').classList.remove('open');});
+    if(!open){item.classList.add('open');body.classList.add('open');}
+  });
+});
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('pwaBtn');if(b)b.style.display='block';});
+var pb=document.getElementById('pwaBtn');
+if(pb)pb.addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;pb.style.display='none';});}});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
-</script>
-</body>
-</html>
+</script></body></html>
